@@ -1,0 +1,246 @@
+/*--- HEADER ---*/
+#goHome_luxe {
+    position: absolute;
+    display: none;
+    background: url(../images/goHome_luxe.png);
+    width: 220px;
+    height: 90px;
+}
+
+/*--- Checkout_success ---*/
+#titreGauche, #titreDroite{
+		height: 50px;
+		line-height: 50px;
+		text-align: center;
+		font-size: 14px;
+}
+#titreGauche{
+		width: 525px;
+		color: #4079b2;
+		background : url(../images/bgTitreGauche.jpg) no-repeat;
+}
+#titreDroite{
+		width: 430px;
+		color: #363636;
+		background : url(../images/bgTitreDroite.jpg) no-repeat;
+}
+#confirmation2{
+		width: 525px;
+		height: 140px;
+		background : url(../images/confirmation.jpg) no-repeat;
+}
+#checkPoints{
+		float: left;
+		width: 525px;
+		height: auto;
+		background: url(../images/points.jpg) left top no-repeat;
+}
+#logosServices{
+		float: left;
+		width: 430px;
+		height: 300px;
+		background : url(../images/logos_services.jpg) no-repeat;
+}
+#checkSignature{
+		float: left;
+		width: 955px;
+		height: 100px;
+		background : url(../images/signature.jpg) center center no-repeat;
+}
+#confirmPieds{
+		float: left;
+		width: 955px;
+		height: 90px;
+		background: url(../images/confirmPieds.jpg) center center no-repeat;
+		border-bottom: 1px solid #ffd687;
+}
+
+/*--- Paiement ---*/
+#maxicheque {
+		width: 455px;
+		margin: 10px 0 0;
+		padding: 45px 0 0;
+		height: 340px;
+		background: url(../images/paymentTitle8.gif) left top no-repeat;
+}
+#windowBank {
+		display: none;
+		position: absolute;
+		width: 515px;
+		height: 345px;
+		left: 50%;
+		margin: 0 0 0 -257px;
+		padding: 0;
+		top: 190px;
+		z-index: 110;
+		background-image: url(../images/windowBank.png) center top no-repeat;
+}
+
+/*--- kiala ---*/
+.kialaSelectionReturnIE{
+		position: absolute;
+		left: 10px;
+		top: 30px;
+		margin: 0;
+		padding: 20px 0 0;
+		width: 480px;
+		z-index: 200;
+		background-image: url(../images/kialaBg.gif) left top no-repeat;
+}
+#formFlou{
+		position: absolute;
+		z-index: 410;
+		width: 1000px;
+		top: 80px;
+}
+#titreJM {
+		position: absolute;
+		top: -35px;
+		left: 365px;
+}
+
+/*----------------------- NetPromoterScore -------------------*/
+#netPromoterScore_fondHome, #netPromoterScore_fondHome2, #netPromoterScore_fondHome3 {
+		position: absolute;
+		width: 800px;
+		height: 185px;
+		padding: 0;
+		margin: 0 auto;
+		background-position: top center;
+		background-repeat:no-repeat;
+		text-align: center;
+}
+
+/*   ----- GESTION HOME PAGE TEXTILE -----   */
+.contener_textile {
+		float: left;
+		width: 733px;
+		height: 378px;
+		margin-bottom: 20px;
+		margin-left: 0px;
+}
+#annul_bg li {background: none;}
+
+.menu_textile {
+		float: right;
+		width: 320px;
+		height: 378px;
+		left: 425px;
+		margin: 0;
+		padding: 0;
+		text-align: center;
+}
+.menu_textile  small {font-size: 14px;}
+
+ .titre4, .titre5, .titre6 {
+	 	width: 300px;
+		height: auto;
+		padding-top: 10px;
+		text-transform: uppercase;
+		font: bold 18px/25px var(--font-main);
+		color: #363636;
+		letter-spacing: 0.03em;
+ }
+
+.titre4 {margin: 55px auto 20px;}
+.titre5 {margin: 30px auto 20px;}
+.titre6 {margin: 15px auto 20px;}
+
+.menu_textile ul {
+		margin: 0 auto;
+		padding: 0;
+}
+.menu_textile li {
+		margin: 0 0 5px;
+		padding: 0;
+		list-style-type: none;
+}
+a.bt_textile:link, a.bt_textile:active,a.bt_textile:visited{
+		display: block;
+		margin: auto;
+		width: 295px;
+		height: 38px;
+		text-decoration: none;
+		font: 13px/35px var(--font-main);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		background-color: #707070;
+		background: url(../images/cursor_white.png) right no-repeat;
+		color: #fff;
+		opacity: 0.5;
+		-ms-filter: "prodig:DXImageTransform.Microsoft.Alpha(Opacity=50)"; /* Hack IE8 */
+    filter: alpha(opacity = 50); /* Hack IE 5-7 */
+    -webkit-transition: opacity 0.2s ease-in-out;/* transition pour Chrome et Safari */
+    -moz-transition: opacity 0.2s ease-in-out;/* transition pour Firefox */
+    -o-transition: opacity 0.2s ease-in-out;/* transition pour Opéra */
+    transition: opacity 0.2s ease-in-out;
+}
+a.bt_textile:hover {
+		background-color: #363636;
+		opacity: 1.0;
+		-ms-filter: "prodig:DXImageTransform.Microsoft.Alpha(Opacity=100)"; /* Hack IE8 */
+    filter: alpha(opacity = 100); /* Hack IE 5-7 */
+    -webkit-transition: opacity 0.2s ease-in-out;/* transition pour Chrome et Safari */
+    -moz-transition: opacity 0.2s ease-in-out;/* transition pour Firefox */
+    -o-transition: opacity 0.2s ease-in-out;/* transition pour Opéra */
+    transition: opacity 0.2s ease-in-out;
+}
+
+/*   -------- code-reduction-spartoo.php --------- */
+#contener_code_reduction {
+	width: 100%;
+	height: auto;
+}
+
+#contener_code_reduction ol {
+	width: 100%;
+	list-style-type:arabic-numbers;
+	font-family: 14px var(--font-main);
+}
+#contener_code_reduction h1 {font-size: 25px;}
+
+#contener_code_reduction .panierEngagements {margin-top: 55px;}
+
+.div_code_reduction {
+		float: left;
+		margin: 5px auto 15px;
+		width: 725px;
+		height: 140px;
+		border: 1px solid #c0c0c0;
+		font: bold 22px var(--font-main);
+		color: #363636;
+ }
+.div_code_reduction  .pourcent_reduc {
+		font: bold 35px var(--font-main);
+		color: #c30040;
+}
+.div_code_reduction_right {
+		float: right;
+		width: 455px;
+		height: 140px;
+		text-align: center;
+}
+.with_code {font: 12px var(--font-main);}
+
+.with_code b {
+		font-size: 15px;
+		color: #c30040;
+}
+
+a.bt_code_reduc:link, a.bt_code_reduc:active, a.bt_code_reduc:visited {
+		display: block;
+		margin: 10px auto 0;
+		width: 150px;
+		height: 35px;
+		background-color: #363636;
+		background: url(../images/cursor_white.png) right no-repeat;
+		font: 13px/35px var(--font-main);
+		text-transform: uppercase;
+		color: #fff;
+}
+a.bt_code_reduc:hover {background-color: #000;}
+
+#code_reduc_conditions {
+		font-size: 11px;
+		margin-bottom: 20px;
+}

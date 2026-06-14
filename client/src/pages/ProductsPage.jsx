@@ -1,0 +1,28 @@
+import { useState, useEffect } from 'react'
+import { getProducts } from '../api/products'
+import ProductGrid from '../components/ProductGrid'
+
+function ProductsPage() {
+  const [products, setProducts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    getProducts()
+      .then(setProducts)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false))
+  }, [])
+
+  if (loading) return <div className="loading">Loading products...</div>
+  if (error) return <div className="error">Failed to load products.</div>
+
+  return (
+    <div className="products-page">
+      <h1>All Products</h1>
+      <ProductGrid products={products} />
+    </div>
+  )
+}
+
+export default ProductsPage
