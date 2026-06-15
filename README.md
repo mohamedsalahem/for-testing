@@ -29,9 +29,9 @@
 | ORM | Not detected |
 | Database | Not detected |
 
-## 🟢 Migration Update (15 Jun 2026)
+## Daily Progress — 15 Jun 2026
 
-### Prisma + PostgreSQL Migration
+### Architecture Migration (Prisma + PostgreSQL)
 
 - **Major architecture change:** Backend migrated from in-memory/hardcoded data arrays to PostgreSQL database managed by Prisma ORM.
 - **Database:** PostgreSQL hosted on Aiven Cloud (`family-spirit-family-spirit.g.aivencloud.com:23942`).
@@ -49,31 +49,21 @@
 - **New project structure:** `prisma/schema.prisma`, `prisma/seed.js`, `prisma/migrations/`, `prisma.config.ts`, `src/db/prisma.js`, `.env`, `.env.example`.
 - **Architecture status:** Backend is now fully database-driven.
 
-### Tech Stack (updated)
-
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React 19, Vite 8, react-router-dom 7 |
-| Backend | Node.js, Express 5 |
-| Data | PostgreSQL (Aiven Cloud) |
-| ORM | Prisma 7.8.0 |
-| Database | PostgreSQL 16 |
-
-## Daily Progress — 15 Jun 2026
-
-### What was implemented
+### Phase 1.5 Implementation
 
 - **GET /api/categories:** Created `routes/categories.js` — queries Prisma Category model, returns nested parent/children tree (3 root categories: Women, Men, Children, each with Shoes + Clothing subcategories).
 - **GET /api/health:** Added health check endpoint verifying PostgreSQL connectivity via Prisma (`$queryRaw`). Returns `{ status, database, timestamp }`.
 - **Category + Brand seeding:** Updated `prisma/seed.js` — seeds 9 categories (hierarchical) and 10 brands (Nike, Adidas, Puma, Zara, H&M, Gucci, Louis Vuitton, Converse, Vans, Birkenstock) with proper parentId lookups.
 - **AGENTS.md updated:** Removed "no database" statement, added Prisma commands (generate, migrate dev/deploy, seed, studio), documented PostgreSQL/Prisma requirement.
 - **DATABASE_URL SSL fix:** Removed `?sslmode=require` from `.env` and `.env.example` — SSL is configured via PrismaPg adapter (`rejectUnauthorized: false`), and the query param conflicted causing ECONNREFUSED.
+- **ProductCard brand fix:** Changed `product.brand` to `product.brandName` in `client/src/components/ProductCard.jsx` to match backend response shape.
 
 ### Bug fixes
 
 - Fixed DATABASE_URL `?sslmode=require` causing `SELF_SIGNED_CERT_IN_CHAIN` rejection with Aiven PostgreSQL self-signed certificate. Removed query param — SSL config is fully handled in `src/db/prisma.js`.
+- Fixed ProductCard rendering blank brand names — `product.brand` was undefined (backend returns `brandName`).
 
-### Tech Stack (unchanged)
+### Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
