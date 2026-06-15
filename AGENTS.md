@@ -18,12 +18,19 @@ cd client && npm install && npm run dev
 
 # backend
 cd server && npm install && npm start
+
+# prisma
+cd server && npx prisma generate
+cd server && npx prisma migrate dev
+cd server && npx prisma migrate deploy
+cd server && npm run seed
+cd server && npx prisma studio
 ```
 
 - **Ports:** Vite dev = `5173` (default), Express = `3001`
 - **No proxy** configured in vite.config.js. API calls go directly to `http://localhost:3001/api` (hardcoded in `client/src/api/client.js`).
 - **No lint/typecheck/test** commands exist for the server. Client lint: `cd client && npm run lint`.
-- **No database** — all data is hardcoded arrays in `server/src/routes/*.js`. No models, no ORM.
+- **Database:** PostgreSQL (Aiven Cloud) via Prisma 7.8.0 ORM. All data is stored in PostgreSQL — no in-memory arrays. All routes use Prisma queries. Do not add raw SQL or hardcoded data.
 
 ## Conventions
 
