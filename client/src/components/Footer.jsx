@@ -1,9 +1,10 @@
 function Footer() {
   return (
-    <div id="footer">
+    <div id="footer" style={{ width: '100vw' }}>
       <div className="footer_services">
-        <div><i className="icon-livraisonGratuite"></i><div>fast delivery *<br />Guaranteed 5 working days from dispatch</div></div>
-        <div><i className="icon-telephone"></i>Need help </div>
+        <div><i className="icon-livraisonGratuite"></i><div>fast delivery*<br /></div></div>
+        <div><i className="icon-retourGratuit"></i><div>free  returns*<br />for up to 30 days</div></div>
+        <div><i className="icon-telephone"></i>Need help</div>
       </div>
       <div className="blocks_footer">
         <div className="block_footer">
@@ -95,6 +96,25 @@ function Footer() {
         <a href="https://www.facebook.com/Spartoo" target="_blank" title="Facebook" rel="noopener"><i className="icon-facebook"></i></a>
         <a href="https://twitter.com/spartoo" target="_blank" title="Twitter" rel="noopener"><i className="icon-twitter"></i></a>
         <a href="https://instagram.com/spartoogram/" target="_blank" title="Instagram" rel="noopener"><i className="icon-instagram"></i></a>
+      </div>
+      <div className="footerInfos_ref"></div>
+      <div id="topBrands4footer">
+        <div className="home_title">Our brands</div>
+        <a href="/brands/birkenstock" className="bestBrand">BIRKENSTOCK</a>
+        <a href="/brands/adidas">adidas</a>
+        <a href="/brands/converse">Converse</a>
+        <a href="/brands/crocs" className="bestBrand">Crocs</a>
+        <a href="/brands/geox">Geox</a>
+        <a href="/brands/puma">Puma</a>
+        <a href="/brands/vans">Vans</a>
+        <a href="/brands/timberland" className="bestBrand">Timberland</a>
+        <a href="/brands/nike">Nike</a>
+        <a href="/brands/new-balance">New Balance</a>
+      </div>
+      <div id="liens_footer">
+        <a className="link_footer" href="/mobile/women">Mobile</a>
+        <span className="pipe_footer">|</span>
+        <b><span className="link_footer">Classic</span></b>
       </div>
       <div className="flags">
         <a href="https://www.spartoo.com"><img className="lazy" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/flags_alt/flag_fr.png" alt="Spartoo FR" title="France" /></a>

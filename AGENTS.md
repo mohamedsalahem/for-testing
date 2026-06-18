@@ -30,7 +30,7 @@ cd server && npx prisma studio
 - **Ports:** Vite dev = `5173` (default), Express = `3001`
 - **No proxy** configured in vite.config.js. API calls go directly to `http://localhost:3001/api` (hardcoded in `client/src/api/client.js`).
 - **No lint/typecheck/test** commands exist for the server. Client lint: `cd client && npm run lint`.
-- **Database:** PostgreSQL (Aiven Cloud) via Prisma 7.8.0 ORM. All data is stored in PostgreSQL — no in-memory arrays. All routes use Prisma queries. Do not add raw SQL or hardcoded data.
+- **Database:** MySQL (Aiven Cloud) via Prisma 7.8.0 ORM (@prisma/adapter-mariadb). All data is stored in MySQL — no in-memory arrays. All routes use Prisma queries. Do not add raw SQL or hardcoded data.
 
 ## Conventions
 

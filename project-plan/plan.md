@@ -1,23 +1,24 @@
-## 🚀 Post-Migration Update (Prisma + PostgreSQL)
+## 🚀 Post-Migration Update (Prisma + MySQL)
 
-### What changed (15 Jun 2026)
+### What changed (15-16 Jun 2026)
 
-- **Data layer replaced:** All in-memory hardcoded arrays in `server/src/routes/home.js` and `server/src/routes/products.js` were replaced with Prisma queries against a PostgreSQL database (Aiven Cloud).
-- **ORM integrated:** Prisma 7.8.0 installed with `prisma-client-js` generator and `@prisma/adapter-pg` driver.
+- **First migration (15 Jun):** In-memory data replaced with Prisma queries against MySQL.
+- **Second migration (16 Jun):** Database migrated to MySQL (Aiven Cloud). All schema, adapter, and seed code updated.
+- **ORM integrated:** Prisma 7.8.0 installed with `prisma-client-js` generator and `@prisma/adapter-mariadb` driver.
 - **11 database models created:** Product, Banner, Influencer, Trend, HomeBrand, Category, Brand, Cart, CartItem, User, Order, WishlistItem — all with proper relations and indexes.
-- **Initial migration applied:** All tables, indexes, unique constraints, and foreign keys created in PostgreSQL.
+- **Initial MySQL migration applied:** All tables, indexes, unique constraints, and foreign keys created in MySQL.
 - **Seed completed:** 75 records inserted across 5 tables from the original hardcoded data.
-- **All endpoints verified:** 6 route handlers (4 home + 2 products) return data from PostgreSQL with identical response shapes.
+- **All endpoints verified:** 6 route handlers (4 home + 2 products) return data from MySQL with identical response shapes.
 
 ### Obsolete assumptions in original plan
 
 | Original Statement | Status |
 |-------------------|--------|
-| "No database — all data is hardcoded arrays in server/src/routes/*.js" | ❌ Superseded — data is now in PostgreSQL |
+| "No database — all data is hardcoded arrays in server/src/routes/*.js" | ❌ Superseded — data is now in MySQL |
 | "No models, no ORM" | ❌ Superseded — 11 Prisma models exist |
 | "Use flat JSON files in server/src/data/ for initial development (MVP)" | ❌ Superseded — seed data lives in `prisma/seed.js` |
 | "Empty directories server/src/data/ and server/src/middleware/ — do not add files" | 🟡 Data directory approach obsolete; middleware still pending |
-| "Database can be added later" | ✅ Done — PostgreSQL active and seeded |
+| "Database can be added later" | ✅ Done — MySQL active and seeded |
 
 ### New tasks introduced by database migration
 
@@ -380,7 +381,7 @@ server/
 │   Express Router → Route Handlers → Data Layer           │
 │                                                          │
 │   ┌──────────────┐    ┌────────────────┐                │
-│   │ JSON files   │    │ PostgreSQL     │                │
+│   │ JSON files   │    │ MySQL          │                │
 │   │ (Phase 1)    │    │ (Phase 2+)     │                │
 │   └──────────────┘    └────────────────┘                │
 │                                                          │
@@ -655,7 +656,7 @@ server/
 
 ### Overview
 
-The Prisma + PostgreSQL migration is complete. The database schema already includes models for all future features (Cart, User, Order, WishlistItem, Brand, Category). This means future backend tasks only need route files — no schema design, no migrations, no data structure decisions.
+The Prisma + MySQL migration is complete. The database schema already includes models for all future features (Cart, User, Order, WishlistItem, Brand, Category). This means future backend tasks only need route files — no schema design, no migrations, no data structure decisions.
 
 ### Phase 1.5 — Prisma Completion (NEW — 0.5 day)
 

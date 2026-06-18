@@ -1,5 +1,5 @@
 const { PrismaClient } = require('@prisma/client')
-const { PrismaPg } = require('@prisma/adapter-pg')
+const { PrismaMariaDb } = require('@prisma/adapter-mariadb')
 
 const connectionString = process.env.DATABASE_URL
 
@@ -7,12 +7,19 @@ if (!connectionString) {
   throw new Error('DATABASE_URL environment variable is required')
 }
 
-const adapter = new PrismaPg({
-  connectionString,
-  ssl: {
-    rejectUnauthorized: false,
-  },
-})
+const url = new URL(connectionString)
+
+const config = {
+  host: url.hostname,
+  port: Number(url.port) || 3306,
+  user: decodeURIComponent(url.username),
+  password: decodeURIComponent(url.password),
+  database: url.pathname.replace(/^\//, ''),
+  ssl: { rejectUnauthorized: false },
+  connectTimeout: 5000,
+}
+
+const adapter = new PrismaMariaDb(config, {})
 
 const prisma = new PrismaClient({ adapter })
 

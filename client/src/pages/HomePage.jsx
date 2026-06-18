@@ -129,7 +129,8 @@ function HomePage() {
   if (error) return <div className="error">Failed to load content. Please try again.</div>
   if (!carousels) return null
 
-  const { influencers, trends, carouselProducts, carouselClothes } = carousels
+  const { influencers, trends, products: carouselProducts } = carousels
+  const carouselClothes = []
   const { brands, brands2 } = brandsData || { brands: [], brands2: [] }
 
   return (

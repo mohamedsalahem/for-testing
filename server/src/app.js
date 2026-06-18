@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -11,15 +12,17 @@ app.use(express.json());
 const homeRoutes = require('./routes/home');
 const productRoutes = require('./routes/products');
 const categoryRoutes = require('./routes/categories');
+const brandRoutes = require('./routes/brands');
 const prisma = require('./db/prisma');
 
 app.use('/api/home', homeRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
+app.use('/api/brands', brandRoutes);
 
 app.get('/api/health', async (req, res) => {
   try {
-    await prisma.$queryRaw`SELECT 1`;
+    await prisma.product.count();
     res.json({
       status: 'ok',
       database: 'connected',

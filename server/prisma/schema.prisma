@@ -3,153 +3,68 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
 }
 
 model Product {
-  id          Int       @id
-  name        String
-  brandName   String
-  brandId     Int?
-  category    String?
-  image       String?
-  imageMobile String?
-  price       Float
-  gender      String?
-  link        String?
-  description String?
-  isNew       Boolean   @default(false)
-  isEco       Boolean   @default(false)
-  isLuxury    Boolean   @default(false)
-  slug        String?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  wishlistItems WishlistItem[]
-}
+  id             String         @id
+  name           String
+  slug           String         @unique
+  description    String?
+  price          Float
+  compareAtPrice Float?
+  isVisible      Boolean        @default(true)
+  gender         String?
+  isNew          Boolean        @default(false)
+  isEco          Boolean        @default(false)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  brandId        String
+  categoryId     String
+  Brand          Brand          @relation(fields: [brandId], references: [id])
+  Category       Category       @relation(fields: [categoryId], references: [id])
+  ProductImage   ProductImage[]
 
-model Banner {
-  id          Int    @id @default(autoincrement())
-  image       String?
-  imageMobile String?
-  title       String
-  subtitle    String?
-  buttonText  String?
-  buttonColor String?
-  link        String?
-  sortOrder   Int    @default(0)
-}
-
-model Influencer {
-  id        Int     @id @default(autoincrement())
-  image     String?
-  username  String?
-  brand     String?
-  link      String?
-  hasVideo  Boolean @default(false)
-}
-
-model Trend {
-  id       Int    @id
-  title    String
-  image    String?
-  subtitle String?
-}
-
-model HomeBrand {
-  id        Int    @id @default(autoincrement())
-  name      String
-  image     String?
-  link      String?
-  groupName String @default("brands")
-  sortOrder Int    @default(0)
+  @@index([brandId], map: "Product_brandId_fkey")
+  @@index([categoryId], map: "Product_categoryId_fkey")
 }
 
 model Category {
-  id           Int        @id @default(autoincrement())
-  name         String
-  slug         String     @unique
-  parentId     Int?
-  iconClass    String?
-  productCount Int        @default(0)
-  parent       Category?  @relation("CategoryTree", fields: [parentId], references: [id])
-  children     Category[] @relation("CategoryTree")
+  id        String    @id
+  name      String
+  slug      String    @unique
+  imageUrl  String?
+  isVisible Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  Product   Product[]
 }
 
 model Brand {
-  id          Int       @id
-  name        String
-  slug        String    @unique
-  logoUrl     String?
-  heroImage   String?
-  description String?
-  isFeatured  Boolean   @default(false)
-  image       String?
-  link        String?
-}
-
-model Cart {
-  id         Int        @id @default(autoincrement())
-  userId     Int?       @unique
-  subtotal   Float      @default(0)
-  shipping   Float      @default(0)
-  total      Float      @default(0)
-  couponCode String?
-  discount   Float      @default(0)
-  createdAt  DateTime   @default(now())
-  updatedAt  DateTime   @updatedAt
-  items      CartItem[]
-  user       User?    @relation(fields: [userId], references: [id])
-}
-
-model CartItem {
-  id           Int    @id @default(autoincrement())
-  cartId       Int
-  productId    Int?
-  productName  String
-  productImage String?
-  brandName    String?
-  size         String?
-  color        String?
-  quantity     Int    @default(1)
-  unitPrice    Float
-  cart         Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  id        String    @id
+  name      String
+  slug      String    @unique
+  logoUrl   String?
+  isVisible Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  Product   Product[]
 }
 
 model User {
-  id         Int           @id @default(autoincrement())
-  email      String        @unique
-  firstName  String?
-  lastName   String?
-  gender     String?
-  isGuest    Boolean       @default(false)
-  password   String?
-  addresses  Json?
-  createdAt  DateTime      @default(now())
-  updatedAt  DateTime      @updatedAt
-  cart       Cart?
-  orders     Order[]
-  wishlist   WishlistItem[]
+  id        String   @id
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
-model Order {
-  id              Int      @id @default(autoincrement())
-  userId          Int?
-  items           Json?
-  subtotal        Float    @default(0)
-  shipping        Float    @default(0)
-  total           Float    @default(0)
-  status          String   @default("pending")
-  shippingAddress Json?
-  paymentMethod   String?
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  user            User?    @relation(fields: [userId], references: [id])
-}
+model ProductImage {
+  id        String  @id
+  url       String
+  alt       String?
+  sortOrder Int     @default(0)
+  productId String
+  Product   Product @relation(fields: [productId], references: [id])
 
-model WishlistItem {
-  id        Int     @id @default(autoincrement())
-  userId    Int
-  productId Int?
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  product   Product? @relation(fields: [productId], references: [id])
+  @@index([productId], map: "ProductImage_productId_fkey")
 }

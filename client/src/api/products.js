@@ -8,3 +8,19 @@ export async function getProducts(params) {
 export async function getProduct(id) {
   return apiGet('/products/' + id)
 }
+
+export async function getProductBySlug(slug) {
+  return apiGet('/products/slug/' + slug)
+}
+
+export async function getRelatedProducts(productId) {
+  return apiGet('/products/' + productId + '/related')
+}
+
+export async function getProductFilters() {
+  return apiGet('/products/filters')
+}
+
+export async function getFeaturedProducts() {
+  return apiGet('/products/featured')
+}

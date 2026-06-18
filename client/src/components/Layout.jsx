@@ -33,11 +33,10 @@ function Layout() {
         </div>
       </div>
       )}
-      <div id="parent">
-        <Header />
-        <div id="skip-link-anchor"></div>
-        <Outlet />
-      </div>
+      <Header />
+      <div id="skip-link-anchor"></div>
+      <div id="skip-link-anchor"></div>
+      <Outlet />
       <Footer />
     </>
   )

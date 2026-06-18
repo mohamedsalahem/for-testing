@@ -1,0 +1,56 @@
+const productsService = require('../services/products.service')
+const { productToDTO, productListToDTO } = require('../dto/product.dto')
+
+async function list(req, res) {
+  try {
+    const { products, total, page, limit } = await productsService.getProducts(req.query)
+    res.json(productListToDTO(products, total, page, limit))
+  } catch (err) {
+    console.error('Error listing products:', err)
+    res.status(500).json({ error: 'Failed to load products' })
+  }
+}
+
+async function getById(req, res) {
+  try {
+    const product = await productsService.getProductById(req.params.id)
+    if (!product) return res.status(404).json({ error: 'Product not found' })
+    res.json(productToDTO(product))
+  } catch (err) {
+    console.error('Error fetching product:', err)
+    res.status(500).json({ error: 'Failed to load product' })
+  }
+}
+
+async function getBySlug(req, res) {
+  try {
+    const product = await productsService.getProductBySlug(req.params.slug)
+    if (!product) return res.status(404).json({ error: 'Product not found' })
+    res.json(productToDTO(product))
+  } catch (err) {
+    console.error('Error fetching product by slug:', err)
+    res.status(500).json({ error: 'Failed to load product' })
+  }
+}
+
+async function getFeatured(req, res) {
+  try {
+    const products = await productsService.getFeaturedProducts()
+    res.json(products.map(productToDTO))
+  } catch (err) {
+    console.error('Error fetching featured products:', err)
+    res.status(500).json({ error: 'Failed to load featured products' })
+  }
+}
+
+async function getFilters(req, res) {
+  try {
+    const filters = await productsService.getFilters()
+    res.json(filters)
+  } catch (err) {
+    console.error('Error fetching filters:', err)
+    res.status(500).json({ error: 'Failed to load filters' })
+  }
+}
+
+module.exports = { list, getById, getBySlug, getFeatured, getFilters }
