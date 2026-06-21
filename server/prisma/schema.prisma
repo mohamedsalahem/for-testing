@@ -17,6 +17,7 @@ model Product {
   gender         String?
   isNew          Boolean        @default(false)
   isEco          Boolean        @default(false)
+  stock          Int            @default(0)
   color          String?
   size           String?
   createdAt      DateTime       @default(now())
@@ -187,6 +188,8 @@ model Order {
   OrderItem       OrderItem[]
 
   @@index([userId])
+  @@index([status])
+  @@index([createdAt])
 }
 
 model OrderItem {
@@ -203,6 +206,26 @@ model OrderItem {
   totalPrice   Float
 
   @@index([orderId])
+}
+
+model Notification {
+  id        String   @id
+  userId    String?
+  type      String
+  title     String
+  message   String?
+  orderId   String?
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model IdempotencyRecord {
+  id        String   @id
+  key       String   @unique
+  userId    String?
+  orderId   String?
+  response  String?  @db.Text
+  createdAt DateTime @default(now())
 }
 
 model WishlistItem {

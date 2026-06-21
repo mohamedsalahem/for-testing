@@ -53,4 +53,14 @@ async function getFilters(req, res) {
   }
 }
 
-module.exports = { list, getById, getBySlug, getFeatured, getFilters }
+async function getRelated(req, res) {
+  try {
+    const products = await productsService.getRelatedProducts(req.params.id)
+    res.json({ products: products.map(productToDTO) })
+  } catch (err) {
+    console.error('Error fetching related products:', err)
+    res.status(500).json({ error: 'Failed to load related products' })
+  }
+}
+
+module.exports = { list, getById, getBySlug, getFeatured, getFilters, getRelated }

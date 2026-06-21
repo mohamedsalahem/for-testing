@@ -2,7 +2,27 @@ const { PrismaClient } = require('@prisma/client')
 const { PrismaMariaDb } = require('@prisma/adapter-mariadb')
 require('dotenv').config()
 
-const adapter = new PrismaMariaDb(process.env.DATABASE_URL, {})
+const connectionString = process.env.DATABASE_URL
+if (!connectionString) {
+  console.error('DATABASE_URL is required')
+  process.exit(1)
+}
+
+const url = new URL(connectionString)
+const sslMode = url.searchParams.get('ssl-mode') || url.searchParams.get('sslmode')
+const sslConfig = sslMode === 'require' ? {} : { rejectUnauthorized: false }
+
+const config = {
+  host: url.hostname,
+  port: Number(url.port) || 3306,
+  user: decodeURIComponent(url.username),
+  password: decodeURIComponent(url.password),
+  database: url.pathname.replace(/^\//, ''),
+  ssl: sslConfig,
+  connectTimeout: 5000,
+}
+
+const adapter = new PrismaMariaDb(config, {})
 const prisma = new PrismaClient({ adapter })
 
 async function main() {
@@ -134,7 +154,7 @@ async function main() {
   ]
 
   for (const p of productsData) {
-    await prisma.product.create({ data: p })
+    await prisma.product.create({ data: { ...p, stock: 50 } })
   }
   console.log(`  ✓ ${productsData.length} products seeded`)
 

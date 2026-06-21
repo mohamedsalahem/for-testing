@@ -15,6 +15,11 @@ async function addItem(req, res) {
     const item = await wishlistService.addItem(req.user.id, req.body)
     res.status(201).json(item)
   } catch (err) {
+    if (err.status === 400 || err.status === 404) {
+      const body = { error: err.message }
+      if (err.code) body.code = err.code
+      return res.status(err.status).json(body)
+    }
     console.error('Error adding to wishlist:', err)
     res.status(500).json({ error: 'Failed to add item' })
   }

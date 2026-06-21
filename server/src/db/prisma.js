@@ -9,13 +9,20 @@ if (!connectionString) {
 
 const url = new URL(connectionString)
 
+const sslMode = url.searchParams.get('ssl-mode') || url.searchParams.get('sslmode')
+const sslConfig = sslMode === 'require'
+  ? {}
+  : sslMode === 'disabled'
+    ? false
+    : { rejectUnauthorized: false }
+
 const config = {
   host: url.hostname,
   port: Number(url.port) || 3306,
   user: decodeURIComponent(url.username),
   password: decodeURIComponent(url.password),
   database: url.pathname.replace(/^\//, ''),
-  ssl: { rejectUnauthorized: false },
+  ssl: sslConfig,
   connectTimeout: 5000,
 }
 

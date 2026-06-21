@@ -19,8 +19,10 @@ function buildWhereClause(filters) {
   }
   if (filters.search) {
     where.OR = [
-      { name: { contains: filters.search } },
-      { Brand: { name: { contains: filters.search } } },
+      { name: { contains: filters.search, mode: 'insensitive' } },
+      { description: { contains: filters.search, mode: 'insensitive' } },
+      { Brand: { name: { contains: filters.search, mode: 'insensitive' } } },
+      { Category: { name: { contains: filters.search, mode: 'insensitive' } } },
     ]
   }
   if (filters.minPrice || filters.maxPrice) {
@@ -225,4 +227,30 @@ async function deleteProduct(id) {
   return { message: 'Product deleted' }
 }
 
-module.exports = { getProducts, getProductById, getProductBySlug, getFeaturedProducts, getFilters, createProduct, updateProduct, deleteProduct }
+async function getRelatedProducts(id) {
+  const product = await prisma.product.findUnique({
+    where: { id },
+    select: { categoryId: true, brandId: true },
+  })
+
+  if (!product) return []
+
+  return prisma.product.findMany({
+    where: {
+      id: { not: id },
+      isVisible: true,
+      OR: [
+        { categoryId: product.categoryId },
+        { brandId: product.brandId },
+      ],
+    },
+    take: 8,
+    include: {
+      Brand: true,
+      Category: true,
+      ProductImage: { orderBy: { sortOrder: 'asc' }, take: 1 },
+    },
+  })
+}
+
+module.exports = { getProducts, getProductById, getProductBySlug, getFeaturedProducts, getFilters, createProduct, updateProduct, deleteProduct, getRelatedProducts }

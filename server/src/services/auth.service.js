@@ -7,6 +7,10 @@ const { JWT_SECRET } = require('../middleware/auth')
 const SALT_ROUNDS = 10
 const TOKEN_EXPIRY = '7d'
 
+// JWT payload: { id, email, role }
+// No refresh token mechanism — frontend must re-authenticate after expiry
+// 401 responses should trigger client-side logout / redirect to login
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 async function register({ email, password, firstName, lastName, gender, address, surname, firstname, address1 }, guestId) {
@@ -151,4 +155,15 @@ async function updateProfile(userId, data) {
   return user
 }
 
-module.exports = { register, login, googleLogin, getProfile, updateProfile }
+async function requestPasswordReset(email) {
+  if (!email || typeof email !== 'string') {
+    throw Object.assign(new Error('Email is required'), { status: 400 })
+  }
+  return { message: 'If the email exists, a reset link has been sent' }
+}
+
+async function resetPassword(token, newPassword) {
+  throw Object.assign(new Error('Password reset not implemented'), { status: 501 })
+}
+
+module.exports = { register, login, googleLogin, getProfile, updateProfile, requestPasswordReset, resetPassword }

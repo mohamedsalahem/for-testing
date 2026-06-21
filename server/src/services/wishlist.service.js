@@ -28,6 +28,15 @@ async function getWishlist(userId) {
 }
 
 async function addItem(userId, { productId }) {
+  if (!productId || typeof productId !== 'string' || !productId.trim()) {
+    throw Object.assign(new Error('Invalid productId'), { code: 'INVALID_PRODUCT', status: 400 })
+  }
+
+  const product = await prisma.product.findUnique({ where: { id: productId }, select: { id: true } })
+  if (!product) {
+    throw Object.assign(new Error('Product not found'), { status: 404 })
+  }
+
   const existing = await prisma.wishlistItem.findFirst({
     where: { userId, productId },
   })

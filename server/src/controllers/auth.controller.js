@@ -71,4 +71,26 @@ async function updateMe(req, res) {
   }
 }
 
-module.exports = { register, login, googleLogin, logout, getMe, updateMe }
+async function requestPasswordReset(req, res) {
+  try {
+    const result = await authService.requestPasswordReset(req.body.email)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 400) return res.status(400).json({ error: err.message })
+    console.error('Error requesting password reset:', err)
+    res.status(500).json({ error: 'Failed to process request' })
+  }
+}
+
+async function resetPassword(req, res) {
+  try {
+    const result = await authService.resetPassword(req.body.token, req.body.password)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 501) return res.status(501).json({ error: err.message })
+    console.error('Error resetting password:', err)
+    res.status(500).json({ error: 'Failed to reset password' })
+  }
+}
+
+module.exports = { register, login, googleLogin, logout, getMe, updateMe, requestPasswordReset, resetPassword }

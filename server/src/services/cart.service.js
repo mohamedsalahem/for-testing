@@ -127,40 +127,50 @@ async function mergeGuestCart(userId, guestId) {
 
   const userCart = await getCart({ userId })
 
-  for (const guestItem of guestCart.CartItem) {
-    const existing = userCart.CartItem.find(
-      item => item.productId === guestItem.productId &&
-              item.size === guestItem.size &&
-              item.color === guestItem.color
-    )
+  await prisma.$transaction(async (tx) => {
+    for (const guestItem of guestCart.CartItem) {
+      const existing = userCart.CartItem.find(
+        item => item.productId === guestItem.productId &&
+                item.size === guestItem.size &&
+                item.color === guestItem.color
+      )
 
-    if (existing) {
-      await prisma.cartItem.update({
-        where: { id: existing.id },
-        data: { quantity: existing.quantity + guestItem.quantity },
-      })
-    } else {
-      await prisma.cartItem.create({
-        data: {
-          id: `ci-${userCart.id}-${guestItem.productId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-          cartId: userCart.id,
-          productId: guestItem.productId,
-          productName: guestItem.productName,
-          productImage: guestItem.productImage,
-          brandName: guestItem.brandName,
-          size: guestItem.size,
-          color: guestItem.color,
-          quantity: guestItem.quantity,
-          unitPrice: guestItem.unitPrice,
-        },
-      })
+      if (existing) {
+        await tx.cartItem.update({
+          where: { id: existing.id },
+          data: { quantity: existing.quantity + guestItem.quantity },
+        })
+      } else {
+        await tx.cartItem.create({
+          data: {
+            id: `ci-${userCart.id}-${guestItem.productId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            cartId: userCart.id,
+            productId: guestItem.productId,
+            productName: guestItem.productName,
+            productImage: guestItem.productImage,
+            brandName: guestItem.brandName,
+            size: guestItem.size,
+            color: guestItem.color,
+            quantity: guestItem.quantity,
+            unitPrice: guestItem.unitPrice,
+          },
+        })
+      }
     }
-  }
 
-  await prisma.cartItem.deleteMany({ where: { cartId: guestCart.id } })
-  await prisma.cart.delete({ where: { id: guestCart.id } })
+    await tx.cartItem.deleteMany({ where: { cartId: guestCart.id } })
+    await tx.cart.delete({ where: { id: guestCart.id } })
 
-  await recalcCart(userCart.id)
+    const items = await tx.cartItem.findMany({ where: { cartId: userCart.id } })
+    const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0)
+    const shipping = subtotal >= 50 ? 0 : 5.99
+    const total = subtotal + shipping
+
+    await tx.cart.update({
+      where: { id: userCart.id },
+      data: { subtotal, shipping, total },
+    })
+  })
 }
 
 async function recalcCart(cartId) {

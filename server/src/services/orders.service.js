@@ -1,11 +1,36 @@
 const prisma = require('../db/prisma')
+const notificationService = require('./notification.service')
 
-async function getOrders(userId) {
-  return prisma.order.findMany({
-    where: { userId },
-    orderBy: { createdAt: 'desc' },
-    include: { OrderItem: true },
-  })
+async function getOrders(userId, { page = 1, limit = 10, status, from, to } = {}) {
+  page = Math.max(1, parseInt(page) || 1)
+  limit = Math.min(100, Math.max(1, parseInt(limit) || 10))
+  const skip = (page - 1) * limit
+
+  const where = { userId }
+  if (status && typeof status === 'string') {
+    where.status = status
+  }
+  if (from || to) {
+    where.createdAt = {}
+    if (from) where.createdAt.gte = new Date(from)
+    if (to) where.createdAt.lte = new Date(to)
+  }
+
+  const [orders, total] = await Promise.all([
+    prisma.order.findMany({
+      where,
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take: limit,
+      include: { OrderItem: true },
+    }),
+    prisma.order.count({ where }),
+  ])
+
+  return {
+    orders,
+    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+  }
 }
 
 async function getOrderById(userId, orderId) {
@@ -19,11 +44,21 @@ async function getOrderById(userId, orderId) {
   return order
 }
 
-async function getAllOrders() {
-  return prisma.order.findMany({
-    orderBy: { createdAt: 'desc' },
-    include: { OrderItem: true, User: { select: { id: true, email: true, firstName: true, lastName: true } } },
-  })
+async function getAllOrders({ page = 1, limit = 50 } = {}) {
+  page = Math.max(1, parseInt(page) || 1)
+  limit = Math.min(200, Math.max(1, parseInt(limit) || 50))
+  const skip = (page - 1) * limit
+
+  const [orders, total] = await Promise.all([
+    prisma.order.findMany({
+      orderBy: { createdAt: 'desc' },
+      skip,
+      take: limit,
+      include: { OrderItem: true, User: { select: { id: true, email: true, firstName: true, lastName: true } } },
+    }),
+    prisma.order.count(),
+  ])
+  return { orders, pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } }
 }
 
 async function getOrderByIdAdmin(orderId) {
@@ -39,19 +74,35 @@ async function getOrderByIdAdmin(orderId) {
 
 const VALID_STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled']
 
+const ALLOWED_TRANSITIONS = {
+  pending: ['confirmed', 'cancelled'],
+  confirmed: ['shipped'],
+  shipped: ['delivered'],
+  delivered: [],
+  cancelled: [],
+}
+
 async function updateOrderStatus(orderId, status) {
-  const order = await prisma.order.findUnique({ where: { id: orderId } })
+  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { User: true } })
   if (!order) {
     throw Object.assign(new Error('Order not found'), { status: 404 })
   }
   if (!status || typeof status !== 'string' || !VALID_STATUSES.includes(status)) {
     throw Object.assign(new Error(`Invalid status. Must be one of: ${VALID_STATUSES.join(', ')}`), { status: 400 })
   }
-  return prisma.order.update({
+  const allowed = ALLOWED_TRANSITIONS[order.status]
+  if (!allowed || !allowed.includes(status)) {
+    throw Object.assign(new Error('Invalid order status transition'), { code: 'INVALID_STATUS', status: 400 })
+  }
+  const updated = await prisma.order.update({
     where: { id: orderId },
     data: { status },
     include: { OrderItem: true },
   })
+
+  notificationService.sendOrderStatusUpdate({ id: order.userId }, updated)
+
+  return updated
 }
 
 module.exports = { getOrders, getOrderById, getAllOrders, getOrderByIdAdmin, updateOrderStatus }

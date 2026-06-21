@@ -2,8 +2,9 @@ const ordersService = require('../services/orders.service')
 
 async function list(req, res) {
   try {
-    const orders = await ordersService.getOrders(req.user.id)
-    res.json(orders)
+    const { page, limit, status, from, to } = req.query
+    const result = await ordersService.getOrders(req.user.id, { page, limit, status, from, to })
+    res.json(result)
   } catch (err) {
     console.error('Error fetching orders:', err)
     res.status(500).json({ error: 'Failed to load orders' })

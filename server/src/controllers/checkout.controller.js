@@ -15,10 +15,15 @@ async function createOrder(req, res) {
     if (!req.user) {
       return res.status(401).json({ error: 'Please login to place an order', code: 'LOGIN_REQUIRED' })
     }
-    const order = await checkoutService.createOrder(req.user.id, req.body)
+    const idempotencyKey = req.headers['x-idempotency-key'] || null
+    const order = await checkoutService.createOrder(req.user.id, req.body, idempotencyKey)
     res.status(201).json(order)
   } catch (err) {
-    if (err.status === 400) return res.status(400).json({ error: err.message })
+    if (err.status === 400) {
+      const body = { error: err.message }
+      if (err.code) body.code = err.code
+      return res.status(400).json(body)
+    }
     console.error('Error creating order:', err)
     res.status(500).json({ error: 'Failed to create order' })
   }
