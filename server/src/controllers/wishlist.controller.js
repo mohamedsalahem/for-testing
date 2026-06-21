@@ -1,0 +1,34 @@
+const wishlistService = require('../services/wishlist.service')
+
+async function getWishlist(req, res) {
+  try {
+    const items = await wishlistService.getWishlist(req.user.id)
+    res.json(items)
+  } catch (err) {
+    console.error('Error fetching wishlist:', err)
+    res.status(500).json({ error: 'Failed to load wishlist' })
+  }
+}
+
+async function addItem(req, res) {
+  try {
+    const item = await wishlistService.addItem(req.user.id, req.body)
+    res.status(201).json(item)
+  } catch (err) {
+    console.error('Error adding to wishlist:', err)
+    res.status(500).json({ error: 'Failed to add item' })
+  }
+}
+
+async function removeItem(req, res) {
+  try {
+    const result = await wishlistService.removeItem(req.user.id, req.params.id)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 404) return res.status(404).json({ error: err.message })
+    console.error('Error removing wishlist item:', err)
+    res.status(500).json({ error: 'Failed to remove item' })
+  }
+}
+
+module.exports = { getWishlist, addItem, removeItem }

@@ -1,4 +1,7 @@
+import { useApp } from '../context/AppContext'
+
 function Header() {
+  const { user } = useApp()
   return (
     <>
       <header id="header">
@@ -23,7 +26,7 @@ function Header() {
           </form>
           <div className="headerOptions">
             <div className="headerOption">
-              <a href="/account"><i className="icon-persoCompte"></i>My account</a>
+              <a href={user ? '/account' : '/login?redirect=%2Faccount'}><i className="icon-persoCompte"></i>{user ? 'My account' : 'Sign in'}</a>
             </div>
             <div className="headerOption">
               <a href="/wishlist"><i className="icon-coeur"></i>My Favourites</a>
@@ -99,7 +102,7 @@ function Header() {
                 <a href="/trends-fashion?tendance_id=33112">Mix of textures</a><br />
                 <a href="/trends-fashion?tendance_id=33064">New era</a><br />
                 <a href="/gift-card" className="header_carteKdo" style={{ marginTop: 20 }}>
-                  <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/header_menu_carteKdo.gif" alt="Give the gift of fashion" />
+                  <img className="lazyHeader" src="/images/trans.gif" data-original="/images/header_menu_carteKdo.gif" alt="Give the gift of fashion" />
                   Gift card
                 </a>
               </div>
@@ -189,7 +192,7 @@ function Header() {
                 <a href="/shoes-ecofriendly-women"><i className="icon-eco" style={{ color: '#428863' }}></i> Ecofriendly</a><br />
                 <div className="headerMenu_linkListTitle"><a href="/trends-fashion?filterGender=f">Inspirations</a></div>
                 <a href="/gift-card" className="header_carteKdo" style={{ marginTop: 20 }}>
-                  <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/header_menu_carteKdo.gif" alt="Give the gift of fashion" />
+                  <img className="lazyHeader" src="/images/trans.gif" data-original="/images/header_menu_carteKdo.gif" alt="Give the gift of fashion" />
                   Gift card
                 </a>
               </div>
@@ -279,7 +282,7 @@ function Header() {
                 <a href="/shoes-ecofriendly-men"><i className="icon-eco" style={{ color: '#428863' }}></i> Ecofriendly</a><br />
                 <div className="headerMenu_linkListTitle"><a href="/trends-fashion?filterGender=h">Inspirations</a></div>
                 <a href="/gift-card" className="header_carteKdo" style={{ marginTop: 20 }}>
-                  <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/header_menu_carteKdo.gif" alt="Give the gift of fashion" />
+                  <img className="lazyHeader" src="/images/trans.gif" data-original="/images/header_menu_carteKdo.gif" alt="Give the gift of fashion" />
                   Gift card
                 </a>
               </div>
@@ -357,10 +360,10 @@ function Header() {
               <div>
                 <div className="headerMenu_linkListTitle">Brand focus</div>
                 <a href="/Easy-Peasy-b7936.php">
-                  <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/header_kids_7936---20260507.jpg" alt="Easy Peasy" />
+                  <img className="lazyHeader" src="/images/trans.gif" data-original="/images/header_kids_7936---20260507.jpg" alt="Easy Peasy" />
                 </a>
                 <a href="/gift-card" className="header_carteKdo" style={{ marginTop: 20 }}>
-                  <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/header_menu_carteKdo.gif" alt="Give the gift of fashion" />
+                  <img className="lazyHeader" src="/images/trans.gif" data-original="/images/header_menu_carteKdo.gif" alt="Give the gift of fashion" />
                   Gift card
                 </a>
               </div>
@@ -511,7 +514,7 @@ function Header() {
               <div><div className="headerMenu_linkListTitle"><a href="/sneakers-brand337">See all styles <i className="icon-flecheDroite"></i></a></div></div>
               <div>
                 <div style={{ textAlign: 'center' }}>
-                  <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/logo-marque-63.jpg" alt="Asics" />
+                  <img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/logo-marque-63.jpg" alt="Asics" />
                 </div>
                 <a href="/model-67722287-Asics-GEL-VENTURE">Gel-venture 6 Gs</a><br />
                 <a href="/model-67579103-Asics-VENTURE">Venture 6 Gs</a><br />
@@ -521,7 +524,7 @@ function Header() {
               </div>
               <div>
                 <div style={{ textAlign: 'center' }}>
-                  <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/logo-marque-4.jpg" alt="Nike" />
+                  <img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/logo-marque-4.jpg" alt="Nike" />
                 </div>
                 <a href="/model-3498-Nike-Air-Max">Air Max Excee</a><br />
                 <a href="/model-66670422-Nike-WEARALLDAY">Wearallday</a><br />
@@ -531,7 +534,7 @@ function Header() {
               </div>
               <div>
                 <div style={{ textAlign: 'center' }}>
-                  <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/logo-marque-59.jpg" alt="Saucony" />
+                  <img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/logo-marque-59.jpg" alt="Saucony" />
                 </div>
                 <a href="/model-65843669-Saucony-JAZZ-ORIGINAL">Jazz Original</a><br />
                 <a href="/model-65909457-Saucony-JAZZ">Jazz Court</a><br />
@@ -558,16 +561,16 @@ function Header() {
               </div>
               <div>
                 <div>
-                  <a href="/Trail-st-12309-0"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/branding/U2_responsive/images/headerMenu_12309.jpg" alt="Trail" /><br />Trail</a>
+                  <a href="/Trail-st-12309-0"><img className="lazyHeader" src="/images/trans.gif" data-original="/branding/U2_responsive/images/headerMenu_12309.jpg" alt="Trail" /><br />Trail</a>
                 </div>
                 <div>
-                  <a href="/selection-indoor-sports-trainers-402"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/branding/U2_responsive/images/headerMenu_402.jpg" alt="Indoor sports trainers" /><br />Indoor sports trainers</a>
+                  <a href="/selection-indoor-sports-trainers-402"><img className="lazyHeader" src="/images/trans.gif" data-original="/branding/U2_responsive/images/headerMenu_402.jpg" alt="Indoor sports trainers" /><br />Indoor sports trainers</a>
                 </div>
                 <div>
-                  <a href="/selection-fitness-training-405"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/branding/U2_responsive/images/headerMenu_405.jpg" alt="Fitness / Training" /><br />Fitness / Training</a>
+                  <a href="/selection-fitness-training-405"><img className="lazyHeader" src="/images/trans.gif" data-original="/branding/U2_responsive/images/headerMenu_405.jpg" alt="Fitness / Training" /><br />Fitness / Training</a>
                 </div>
                 <div>
-                  <a href="/selection-tennis-403"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/branding/U2_responsive/images/headerMenu_403.jpg" alt="Tennis" /><br />Tennis</a>
+                  <a href="/selection-tennis-403"><img className="lazyHeader" src="/images/trans.gif" data-original="/branding/U2_responsive/images/headerMenu_403.jpg" alt="Tennis" /><br />Tennis</a>
                 </div>
               </div>
             </div>
@@ -600,24 +603,24 @@ function Header() {
           <li><a href="/exclusives">Exclusives</a>
             <div id="menuExclu">
               <div>
-                <div><a href="/Betty-London-b939"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_939---20260507.jpg" alt="Betty London" /></a></div>
-                <div><a href="/Casual-Attitude-b985"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_985---20260507.jpg" alt="Casual Attitude" /></a></div>
+                <div><a href="/Betty-London-b939"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_939---20260507.jpg" alt="Betty London" /></a></div>
+                <div><a href="/Casual-Attitude-b985"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_985---20260507.jpg" alt="Casual Attitude" /></a></div>
               </div>
               <div>
-                <div><a href="/Moony-Mood-b551"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_551---20260507.jpg" alt="Moony Mood" /></a></div>
-                <div><a href="/Dream-in-Green-b940"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_940---20260507.jpg" alt="Dream in Green" /></a></div>
+                <div><a href="/Moony-Mood-b551"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_551---20260507.jpg" alt="Moony Mood" /></a></div>
+                <div><a href="/Dream-in-Green-b940"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_940---20260507.jpg" alt="Dream in Green" /></a></div>
               </div>
               <div>
-                <div><a href="/Fericelli-b984"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_984---20260507.jpg" alt="Fericelli" /></a></div>
-                <div><a href="/Yurban-b1893"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_1893---20260507.jpg" alt="Yurban" /></a></div>
+                <div><a href="/Fericelli-b984"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_984---20260507.jpg" alt="Fericelli" /></a></div>
+                <div><a href="/Yurban-b1893"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_1893---20260507.jpg" alt="Yurban" /></a></div>
               </div>
               <div>
-                <div><a href="/Carlington-b472"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_472---20260507.jpg" alt="Carlington" /></a></div>
-                <div><a href="/BOTD-b29549"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_29549---20260507.jpg" alt="BOTD" /></a></div>
+                <div><a href="/Carlington-b472"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_472---20260507.jpg" alt="Carlington" /></a></div>
+                <div><a href="/BOTD-b29549"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_29549---20260507.jpg" alt="BOTD" /></a></div>
               </div>
               <div>
-                <div><a href="/Citrouille-et-Compagnie-b1154"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_1154---20260507.jpg" alt="Citrouille et Compagnie" /></a></div>
-                <div><a href="/So-Size-b1542"><img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/marques/headerMenu_1542---20260507.jpg" alt="So Size" /></a></div>
+                <div><a href="/Citrouille-et-Compagnie-b1154"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_1154---20260507.jpg" alt="Citrouille et Compagnie" /></a></div>
+                <div><a href="/So-Size-b1542"><img className="lazyHeader" src="/images/trans.gif" data-original="/images/marques/headerMenu_1542---20260507.jpg" alt="So Size" /></a></div>
               </div>
             </div>
           </li>
@@ -672,7 +675,7 @@ function Header() {
                 <a href="/Suitcase-st-10641-10215"><i className="icon-valise"></i> Suitcase</a><br />
                 <div><a href="/luxury-bags">All luxury leather goods <i className="icon-flecheDroite"></i></a></div>
               </div>
-              <img className="lazyHeader" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images//headerMenu_luxe.jpg" alt="" style={{ margin: '25px 0 0 50px', alignSelf: 'baseline' }} />
+              <img className="lazyHeader" src="/images/trans.gif" data-original="/images//headerMenu_luxe.jpg" alt="" style={{ margin: '25px 0 0 50px', alignSelf: 'baseline' }} />
             </div>
           </li>
           <div style={{ width: 'calc((100% - 1200px)/2)' }}></div>

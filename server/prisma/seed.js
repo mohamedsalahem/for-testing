@@ -8,32 +8,42 @@ const prisma = new PrismaClient({ adapter })
 async function main() {
   console.log('Seeding database...')
 
-  // ── Clean existing data ──
+  // ── Clean existing data (respect FK order) ──
+  await prisma.wishlistItem.deleteMany()
+  await prisma.orderItem.deleteMany()
+  await prisma.cartItem.deleteMany()
+  await prisma.cart.deleteMany()
+  await prisma.order.deleteMany()
   await prisma.productImage.deleteMany()
   await prisma.product.deleteMany()
   await prisma.category.deleteMany()
   await prisma.brand.deleteMany()
+  await prisma.user.deleteMany()
+  await prisma.banner.deleteMany()
+  await prisma.influencer.deleteMany()
+  await prisma.trend.deleteMany()
+  await prisma.homeBrand.deleteMany()
 
   // ── Brands ──
   const brandsData = [
-    { id: 'brand-nike', name: 'Nike', slug: 'nike', logoUrl: 'https://imgext.spartoo.net/images/brands/nike.png', isVisible: true },
-    { id: 'brand-reebok', name: 'Reebok', slug: 'reebok', logoUrl: 'https://imgext.spartoo.net/images/brands/reebok.png', isVisible: true },
-    { id: 'brand-puma', name: 'Puma', slug: 'puma', logoUrl: 'https://imgext.spartoo.net/images/brands/puma.png', isVisible: true },
-    { id: 'brand-adidas', name: 'Adidas', slug: 'adidas', logoUrl: 'https://imgext.spartoo.net/images/brands/adidas.png', isVisible: true },
-    { id: 'brand-nb', name: 'New Balance', slug: 'new-balance', logoUrl: 'https://imgext.spartoo.net/images/brands/new-balance.png', isVisible: true },
-    { id: 'brand-birkenstock', name: 'Birkenstock', slug: 'birkenstock', logoUrl: 'https://imgext.spartoo.net/images/brands/birkenstock.png', isVisible: true },
-    { id: 'brand-converse', name: 'Converse', slug: 'converse', logoUrl: 'https://imgext.spartoo.net/images/brands/converse.png', isVisible: true },
-    { id: 'brand-tamaris', name: 'Tamaris', slug: 'tamaris', logoUrl: 'https://imgext.spartoo.net/images/brands/tamaris.png', isVisible: true },
-    { id: 'brand-vans', name: 'Vans', slug: 'vans', logoUrl: 'https://imgext.spartoo.net/images/brands/vans.png', isVisible: true },
-    { id: 'brand-superga', name: 'Superga', slug: 'superga', logoUrl: 'https://imgext.spartoo.net/images/brands/superga.png', isVisible: true },
-    { id: 'brand-geox', name: 'Geox', slug: 'geox', logoUrl: 'https://imgext.spartoo.net/images/brands/geox.png', isVisible: true },
-    { id: 'brand-crocs', name: 'Crocs', slug: 'crocs', logoUrl: 'https://imgext.spartoo.net/images/brands/crocs.png', isVisible: true },
-    { id: 'brand-dr-martens', name: 'Dr. Martens', slug: 'dr-martens', logoUrl: 'https://imgext.spartoo.net/images/brands/drmartens.png', isVisible: true },
-    { id: 'brand-levis', name: "Levi's", slug: 'levis', logoUrl: 'https://imgext.spartoo.net/images/brands/levis.png', isVisible: true },
-    { id: 'brand-tommy', name: 'Tommy Hilfiger', slug: 'tommy-hilfiger', logoUrl: 'https://imgext.spartoo.net/images/brands/tommy.png', isVisible: true },
-    { id: 'brand-llbean', name: 'L.L.Bean', slug: 'llbean', logoUrl: 'https://imgext.spartoo.net/images/brands/llbean.png', isVisible: true },
-    { id: 'brand-only', name: 'Only', slug: 'only', logoUrl: 'https://imgext.spartoo.net/images/brands/only.png', isVisible: true },
-    { id: 'brand-desigual', name: 'Desigual', slug: 'desigual', logoUrl: 'https://imgext.spartoo.net/images/brands/desigual.png', isVisible: true },
+    { id: 'brand-nike', name: 'Nike', slug: 'nike', logoUrl: '/images/brands/nike.png', isVisible: true },
+    { id: 'brand-reebok', name: 'Reebok', slug: 'reebok', logoUrl: '/images/brands/reebok.png', isVisible: true },
+    { id: 'brand-puma', name: 'Puma', slug: 'puma', logoUrl: '/images/brands/puma.png', isVisible: true },
+    { id: 'brand-adidas', name: 'Adidas', slug: 'adidas', logoUrl: '/images/brands/adidas.png', isVisible: true },
+    { id: 'brand-nb', name: 'New Balance', slug: 'new-balance', logoUrl: '/images/brands/new-balance.png', isVisible: true },
+    { id: 'brand-birkenstock', name: 'Birkenstock', slug: 'birkenstock', logoUrl: '/images/brands/birkenstock.png', isVisible: true },
+    { id: 'brand-converse', name: 'Converse', slug: 'converse', logoUrl: '/images/brands/converse.png', isVisible: true },
+    { id: 'brand-tamaris', name: 'Tamaris', slug: 'tamaris', logoUrl: '/images/brands/tamaris.png', isVisible: true },
+    { id: 'brand-vans', name: 'Vans', slug: 'vans', logoUrl: '/images/brands/vans.png', isVisible: true },
+    { id: 'brand-superga', name: 'Superga', slug: 'superga', logoUrl: '/images/brands/superga.png', isVisible: true },
+    { id: 'brand-geox', name: 'Geox', slug: 'geox', logoUrl: '/images/brands/geox.png', isVisible: true },
+    { id: 'brand-crocs', name: 'Crocs', slug: 'crocs', logoUrl: '/images/brands/crocs.png', isVisible: true },
+    { id: 'brand-dr-martens', name: 'Dr. Martens', slug: 'dr-martens', logoUrl: '/images/brands/drmartens.png', isVisible: true },
+    { id: 'brand-levis', name: "Levi's", slug: 'levis', logoUrl: '/images/brands/levis.png', isVisible: true },
+    { id: 'brand-tommy', name: 'Tommy Hilfiger', slug: 'tommy-hilfiger', logoUrl: '/images/brands/tommy.png', isVisible: true },
+    { id: 'brand-llbean', name: 'L.L.Bean', slug: 'llbean', logoUrl: '/images/brands/llbean.png', isVisible: true },
+    { id: 'brand-only', name: 'Only', slug: 'only', logoUrl: '/images/brands/only.png', isVisible: true },
+    { id: 'brand-desigual', name: 'Desigual', slug: 'desigual', logoUrl: '/images/brands/desigual.png', isVisible: true },
   ]
 
   for (const brand of brandsData) {
@@ -43,13 +53,13 @@ async function main() {
 
   // ── Categories ──
   const categoriesData = [
-    { id: 'cat-shoes', name: 'Shoes', slug: 'shoes', imageUrl: 'https://imgext.spartoo.net/images/categories/shoes.webp', isVisible: true },
-    { id: 'cat-sneakers', name: 'Sneakers', slug: 'sneakers', imageUrl: 'https://imgext.spartoo.net/images/categories/sneakers.webp', isVisible: true },
-    { id: 'cat-boots', name: 'Boots', slug: 'boots', imageUrl: 'https://imgext.spartoo.net/images/categories/boots.webp', isVisible: true },
-    { id: 'cat-sandals', name: 'Sandals', slug: 'sandals', imageUrl: 'https://imgext.spartoo.net/images/categories/sandals.webp', isVisible: true },
-    { id: 'cat-clothes', name: 'Clothes', slug: 'clothes', imageUrl: 'https://imgext.spartoo.net/images/categories/clothes.webp', isVisible: true },
-    { id: 'cat-bags', name: 'Bags', slug: 'bags', imageUrl: 'https://imgext.spartoo.net/images/categories/bags.webp', isVisible: true },
-    { id: 'cat-accessories', name: 'Accessories', slug: 'accessories', imageUrl: 'https://imgext.spartoo.net/images/categories/accessories.webp', isVisible: true },
+    { id: 'cat-shoes', name: 'Shoes', slug: 'shoes', imageUrl: '/images/categories/shoes.webp', isVisible: true },
+    { id: 'cat-sneakers', name: 'Sneakers', slug: 'sneakers', imageUrl: '/images/categories/sneakers.webp', isVisible: true },
+    { id: 'cat-boots', name: 'Boots', slug: 'boots', imageUrl: '/images/categories/boots.webp', isVisible: true },
+    { id: 'cat-sandals', name: 'Sandals', slug: 'sandals', imageUrl: '/images/categories/sandals.webp', isVisible: true },
+    { id: 'cat-clothes', name: 'Clothes', slug: 'clothes', imageUrl: '/images/categories/clothes.webp', isVisible: true },
+    { id: 'cat-bags', name: 'Bags', slug: 'bags', imageUrl: '/images/categories/bags.webp', isVisible: true },
+    { id: 'cat-accessories', name: 'Accessories', slug: 'accessories', imageUrl: '/images/categories/accessories.webp', isVisible: true },
   ]
 
   for (const cat of categoriesData) {
@@ -59,34 +69,18 @@ async function main() {
 
   // ── Products ──
   const cat = {
-    shoes: 'cat-shoes',
-    sneakers: 'cat-sneakers',
-    boots: 'cat-boots',
-    sandals: 'cat-sandals',
-    clothes: 'cat-clothes',
-    bags: 'cat-bags',
+    shoes: 'cat-shoes', sneakers: 'cat-sneakers', boots: 'cat-boots',
+    sandals: 'cat-sandals', clothes: 'cat-clothes', bags: 'cat-bags',
     accessories: 'cat-accessories',
   }
 
   const brand = {
-    nike: 'brand-nike',
-    reebok: 'brand-reebok',
-    puma: 'brand-puma',
-    adidas: 'brand-adidas',
-    nb: 'brand-nb',
-    birkenstock: 'brand-birkenstock',
-    converse: 'brand-converse',
-    tamaris: 'brand-tamaris',
-    vans: 'brand-vans',
-    superga: 'brand-superga',
-    geox: 'brand-geox',
-    crocs: 'brand-crocs',
-    drmartens: 'brand-dr-martens',
-    levis: 'brand-levis',
-    tommy: 'brand-tommy',
-    llbean: 'brand-llbean',
-    only: 'brand-only',
-    desigual: 'brand-desigual',
+    nike: 'brand-nike', reebok: 'brand-reebok', puma: 'brand-puma',
+    adidas: 'brand-adidas', nb: 'brand-nb', birkenstock: 'brand-birkenstock',
+    converse: 'brand-converse', tamaris: 'brand-tamaris', vans: 'brand-vans',
+    superga: 'brand-superga', geox: 'brand-geox', crocs: 'brand-crocs',
+    drmartens: 'brand-dr-martens', levis: 'brand-levis', tommy: 'brand-tommy',
+    llbean: 'brand-llbean', only: 'brand-only', desigual: 'brand-desigual',
   }
 
   const productId = (prefix, num) => `prod-${prefix}-${num}`
@@ -146,42 +140,42 @@ async function main() {
 
   // ── Product Images ──
   const imageUrls = {
-    'w-1': ['https://photos6.spartoo.net/photos/801/8019/8019_350_B.jpg', 'https://photos6.spartoo.net/photos/801/8019/8019_350_C.jpg'],
-    'w-2': ['https://photos6.spartoo.net/photos/156/1562/1562_350_B.jpg', 'https://photos6.spartoo.net/photos/156/1562/1562_350_C.jpg'],
-    'w-3': ['https://photos6.spartoo.net/photos/600/6008/6008_350_B.jpg'],
-    'w-4': ['https://photos6.spartoo.net/photos/395/39512/39512_350_B.jpg'],
-    'w-5': ['https://photos6.spartoo.net/photos/291/29191725/29191725_350_B.jpg'],
-    'w-6': ['https://photos6.spartoo.net/photos/287/28720958/28720958_350_B.jpg'],
-    'w-7': ['https://photos6.spartoo.net/photos/287/28720958/28720958_350_A.jpg'],
-    'w-8': ['https://photos6.spartoo.net/photos/229/22916207/22916207_350_B.jpg'],
-    'w-9': ['https://photos6.spartoo.net/photos/269/26911085/26911085_350_B.jpg'],
-    'w-10': ['https://photos6.spartoo.net/photos/175/175733/175733_350_B.jpg'],
-    'w-11': ['https://photos6.spartoo.net/photos/213/21394263/21394263_350_A.jpg'],
-    'w-12': ['https://photos6.spartoo.net/photos/242/24278543/24278543_350_A.jpg'],
-    'w-13': ['https://photos6.spartoo.net/photos/288/28864899/28864899_350_B.jpg'],
-    'w-14': ['https://photos6.spartoo.net/photos/242/24270749/24270749_350_B.jpg'],
-    'w-15': ['https://photos6.spartoo.net/photos/290/29035619/29035619_350_B.jpg'],
-    'w-16': ['https://photos6.spartoo.net/photos/307/30725548/30725548_350_B.jpg'],
-    'w-17': ['https://photos6.spartoo.net/photos/229/22916207/22916207_350_A.jpg'],
-    'w-18': ['https://photos6.spartoo.net/photos/213/21394263/21394263_350_B.jpg'],
-    'm-1': ['https://photos6.spartoo.net/photos/600/6008/6008_350_A.jpg'],
-    'm-2': ['https://photos6.spartoo.net/photos/395/39512/39512_350_A.jpg'],
-    'm-3': ['https://photos6.spartoo.net/photos/269/26911085/26911085_350_A.jpg'],
-    'm-4': ['https://photos6.spartoo.net/photos/229/22916207/22916207_350_A.jpg'],
-    'm-5': ['https://photos6.spartoo.net/photos/156/1562/1562_350_A.jpg'],
-    'm-6': ['https://photos6.spartoo.net/photos/287/28720958/28720958_350_A.jpg'],
-    'm-7': ['https://photos6.spartoo.net/photos/213/21394263/21394263_350_B.jpg'],
-    'm-8': ['https://photos6.spartoo.net/photos/395/39512/39512_350_C.jpg'],
-    'm-9': ['https://photos6.spartoo.net/photos/242/24278543/24278543_350_B.jpg'],
-    'm-10': ['https://photos6.spartoo.net/photos/801/8019/8019_350_A.jpg'],
-    'm-11': ['https://photos6.spartoo.net/photos/290/29035619/29035619_350_A.jpg'],
-    'm-12': ['https://photos6.spartoo.net/photos/288/28864899/28864899_350_A.jpg'],
-    'm-13': ['https://photos6.spartoo.net/photos/307/30725548/30725548_350_A.jpg'],
-    'm-14': ['https://photos6.spartoo.net/photos/242/24250910/24250910_350_B.jpg'],
-    'm-15': ['https://photos6.spartoo.net/photos/229/22916207/22916207_350_C.jpg'],
-    'm-16': ['https://photos6.spartoo.net/photos/242/24278543/24278543_350_C.jpg'],
-    'u-1': ['https://photos6.spartoo.net/photos/395/39512/39512_350_B.jpg'],
-    'u-2': ['https://photos6.spartoo.net/photos/175/175733/175733_350_B.jpg'],
+    'w-1': ['/images/products/product-w-1.jpg', '/images/products/product-w-1alt.jpg'],
+    'w-2': ['/images/products/product-w-2.jpg', '/images/products/product-w-2alt.jpg'],
+    'w-3': ['/images/products/product-w-3.jpg'],
+    'w-4': ['/images/products/product-w-4.jpg'],
+    'w-5': ['/images/products/product-w-5.jpg'],
+    'w-6': ['/images/products/product-w-6.jpg'],
+    'w-7': ['/images/products/product-w-7.jpg'],
+    'w-8': ['/images/products/product-w-8.jpg'],
+    'w-9': ['/images/products/product-w-9.jpg'],
+    'w-10': ['/images/products/product-w-10.jpg'],
+    'w-11': ['/images/products/product-w-11.jpg'],
+    'w-12': ['/images/products/product-w-12.jpg'],
+    'w-13': ['/images/products/product-w-13.jpg'],
+    'w-14': ['/images/products/product-w-14.jpg'],
+    'w-15': ['/images/products/product-w-15.jpg'],
+    'w-16': ['/images/products/product-w-16.jpg'],
+    'w-17': ['/images/products/product-w-17.jpg'],
+    'w-18': ['/images/products/product-w-18.jpg'],
+    'm-1': ['/images/products/product-m-1.jpg'],
+    'm-2': ['/images/products/product-m-2.jpg'],
+    'm-3': ['/images/products/product-m-3.jpg'],
+    'm-4': ['/images/products/product-m-4.jpg'],
+    'm-5': ['/images/products/product-m-5.jpg'],
+    'm-6': ['/images/products/product-m-6.jpg'],
+    'm-7': ['/images/products/product-m-7.jpg'],
+    'm-8': ['/images/products/product-m-8.jpg'],
+    'm-9': ['/images/products/product-m-9.jpg'],
+    'm-10': ['/images/products/product-m-10.jpg'],
+    'm-11': ['/images/products/product-m-11.jpg'],
+    'm-12': ['/images/products/product-m-12.jpg'],
+    'm-13': ['/images/products/product-m-13.jpg'],
+    'm-14': ['/images/products/product-m-14.jpg'],
+    'm-15': ['/images/products/product-m-15.jpg'],
+    'm-16': ['/images/products/product-m-16.jpg'],
+    'u-1': ['/images/products/product-u-1.jpg'],
+    'u-2': ['/images/products/product-u-2.jpg'],
   }
 
   let imgCount = 0
@@ -201,6 +195,73 @@ async function main() {
     }
   }
   console.log(`  ✓ ${imgCount} product images seeded`)
+
+  // ── Banners (homepage hero banners) ──
+  const bannersData = [
+    { id: 'banner-1', title: 'Bags Collection', subtitle: 'Discover our latest arrivals', image: '/images/banners/bags.jpg', buttonText: 'Shop Now', buttonColor: '#c30040', link: '/women/bags', sortOrder: 0 },
+    { id: 'banner-2', title: 'Dream in Green', subtitle: 'Eco-friendly fashion', image: '/images/banners/green.jpg', buttonText: 'Discover', buttonColor: '#363636', link: '/women/clothes', sortOrder: 1 },
+    { id: 'banner-3', title: 'EMINENCE', subtitle: 'Premium selection', image: '/images/banners/eminence.jpg', buttonText: 'Explore', buttonColor: '#c30040', link: '/men', sortOrder: 2 },
+    { id: 'banner-4', title: 'Moony Mood', subtitle: 'New season styles', image: '/images/banners/moony.jpg', buttonText: 'Shop', buttonColor: '#363636', link: '/women', sortOrder: 3 },
+    { id: 'banner-5', title: 'Carlington', subtitle: 'Timeless elegance', image: '/images/banners/carlington.jpg', buttonText: 'View', buttonColor: '#c30040', link: '/men/shoes', sortOrder: 4 },
+  ]
+
+  for (const banner of bannersData) {
+    await prisma.banner.create({ data: banner })
+  }
+  console.log(`  ✓ ${bannersData.length} banners seeded`)
+
+  // ── Influencers (homepage carousel) ──
+  const influencersData = [
+    { id: 'inf-1', image: '/images/influencers/influencer-1.jpg', username: '@sarah_style', brand: 'Nike', link: '/brands/nike', hasVideo: false },
+    { id: 'inf-2', image: '/images/influencers/influencer-2.jpg', username: '@james_fashion', brand: 'Adidas', link: '/brands/adidas', hasVideo: false },
+    { id: 'inf-3', image: '/images/influencers/influencer-3.jpg', username: '@emma_trends', brand: 'Puma', link: '/brands/puma', hasVideo: true },
+    { id: 'inf-4', image: '/images/influencers/influencer-4.jpg', username: '@luca_wear', brand: 'Vans', link: '/brands/vans', hasVideo: false },
+    { id: 'inf-5', image: '/images/influencers/influencer-5.jpg', username: '@mia_shoes', brand: 'Birkenstock', link: '/brands/birkenstock', hasVideo: false },
+    { id: 'inf-6', image: '/images/influencers/influencer-6.jpg', username: '@noah_urban', brand: 'Converse', link: '/brands/converse', hasVideo: false },
+    { id: 'inf-7', image: '/images/influencers/influencer-7.jpg', username: '@olivia_eco', brand: 'Reebok', link: '/brands/reebok', hasVideo: true },
+    { id: 'inf-8', image: '/images/influencers/influencer-8.jpg', username: '@liam_street', brand: 'New Balance', link: '/brands/new-balance', hasVideo: false },
+  ]
+
+  for (const inf of influencersData) {
+    await prisma.influencer.create({ data: inf })
+  }
+  console.log(`  ✓ ${influencersData.length} influencers seeded`)
+
+  // ── Trends (homepage inspirations) ──
+  const trendsData = [
+    { id: 'trend-1', title: 'Summer Essentials', subtitle: 'Light and breezy', image: '/images/trends/summer.jpg' },
+    { id: 'trend-2', title: 'Street Style', subtitle: 'Urban looks', image: '/images/trends/street.jpg' },
+    { id: 'trend-3', title: 'Eco Friendly', subtitle: 'Sustainable choices', image: '/images/trends/eco.jpg' },
+    { id: 'trend-4', title: 'Premium Leather', subtitle: 'Crafted quality', image: '/images/trends/leather.jpg' },
+    { id: 'trend-5', title: 'Sport Chic', subtitle: 'Active lifestyle', image: '/images/trends/sport.jpg' },
+    { id: 'trend-6', title: 'Evening Elegance', subtitle: 'Dress to impress', image: '/images/trends/evening.jpg' },
+    { id: 'trend-7', title: 'Minimalist', subtitle: 'Clean lines', image: '/images/trends/minimal.jpg' },
+    { id: 'trend-8', title: 'Bold Colors', subtitle: 'Make a statement', image: '/images/trends/bold.jpg' },
+    { id: 'trend-9', title: 'Vintage Revival', subtitle: 'Retro vibes', image: '/images/trends/vintage.jpg' },
+    { id: 'trend-10', title: 'Beach Ready', subtitle: 'Vacation mode', image: '/images/trends/beach.jpg' },
+  ]
+
+  for (const trend of trendsData) {
+    await prisma.trend.create({ data: trend })
+  }
+  console.log(`  ✓ ${trendsData.length} trends seeded`)
+
+  // ── Home Brands (brand logo carousel) ──
+  const homeBrandsData = [
+    { id: 'hb-1', name: 'Nike', image: '/images/brands/nike.png', link: '/brands/nike', groupName: 'brands', sortOrder: 0 },
+    { id: 'hb-2', name: 'Adidas', image: '/images/brands/adidas.png', link: '/brands/adidas', groupName: 'brands', sortOrder: 1 },
+    { id: 'hb-3', name: 'Puma', image: '/images/brands/puma.png', link: '/brands/puma', groupName: 'brands', sortOrder: 2 },
+    { id: 'hb-4', name: 'Reebok', image: '/images/brands/reebok.png', link: '/brands/reebok', groupName: 'brands', sortOrder: 3 },
+    { id: 'hb-5', name: 'Vans', image: '/images/brands/vans.png', link: '/brands/vans', groupName: 'brands', sortOrder: 4 },
+    { id: 'hb-6', name: 'Converse', image: '/images/brands/converse.png', link: '/brands/converse', groupName: 'brands', sortOrder: 5 },
+    { id: 'hb-7', name: 'Birkenstock', image: '/images/brands/birkenstock.png', link: '/brands/birkenstock', groupName: 'brands', sortOrder: 6 },
+    { id: 'hb-8', name: 'New Balance', image: '/images/brands/new-balance.png', link: '/brands/new-balance', groupName: 'brands', sortOrder: 7 },
+  ]
+
+  for (const hb of homeBrandsData) {
+    await prisma.homeBrand.create({ data: hb })
+  }
+  console.log(`  ✓ ${homeBrandsData.length} home brands seeded`)
 
   console.log('Database seeded successfully!')
 }

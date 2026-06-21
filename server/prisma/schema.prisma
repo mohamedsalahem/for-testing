@@ -17,6 +17,8 @@ model Product {
   gender         String?
   isNew          Boolean        @default(false)
   isEco          Boolean        @default(false)
+  color          String?
+  size           String?
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
   brandId        String
@@ -24,38 +26,44 @@ model Product {
   Brand          Brand          @relation(fields: [brandId], references: [id])
   Category       Category       @relation(fields: [categoryId], references: [id])
   ProductImage   ProductImage[]
+  CartItem       CartItem[]
+  OrderItem      OrderItem[]
+  WishlistItem   WishlistItem[]
 
-  @@index([brandId], map: "Product_brandId_fkey")
-  @@index([categoryId], map: "Product_categoryId_fkey")
+  @@index([brandId])
+  @@index([categoryId])
 }
 
 model Category {
-  id        String    @id
-  name      String
-  slug      String    @unique
-  imageUrl  String?
-  isVisible Boolean   @default(true)
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  Product   Product[]
+  id            String         @id
+  name          String
+  slug          String         @unique
+  imageUrl      String?
+  isVisible     Boolean        @default(true)
+  parentId      String?
+  iconClass     String?
+  productCount  Int            @default(0)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  Parent        Category?      @relation("CategoryTree", fields: [parentId], references: [id])
+  Children      Category[]     @relation("CategoryTree")
+  Product       Product[]
 }
 
 model Brand {
-  id        String    @id
-  name      String
-  slug      String    @unique
-  logoUrl   String?
-  isVisible Boolean   @default(true)
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-  Product   Product[]
-}
-
-model User {
-  id        String   @id
-  email     String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         String    @id
+  name       String
+  slug       String    @unique
+  logoUrl    String?
+  isVisible  Boolean   @default(true)
+  isFeatured Boolean   @default(false)
+  heroImage  String?
+  description String?
+  image      String?
+  link       String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  Product    Product[]
 }
 
 model ProductImage {
@@ -66,5 +74,143 @@ model ProductImage {
   productId String
   Product   Product @relation(fields: [productId], references: [id])
 
-  @@index([productId], map: "ProductImage_productId_fkey")
+  @@index([productId])
+}
+
+model User {
+  id           String         @id
+  email        String         @unique
+  firstName    String?
+  lastName     String?
+  gender       String?
+  password     String?
+  googleId     String?        @unique
+  role         String         @default("customer")
+  isGuest      Boolean        @default(false)
+  address      String?   @db.Text
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  Cart         Cart?
+  Order        Order[]
+  WishlistItem WishlistItem[]
+}
+
+model Banner {
+  id          String  @id
+  image       String?
+  imageMobile String?
+  title       String
+  subtitle    String?
+  buttonText  String?
+  buttonColor String?
+  link        String?
+  sortOrder   Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Influencer {
+  id       String  @id
+  image    String?
+  username String?
+  brand    String?
+  link     String?
+  hasVideo Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Trend {
+  id       String  @id
+  title    String
+  subtitle String?
+  image    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeBrand {
+  id        String  @id
+  name      String
+  image     String?
+  link      String?
+  groupName String  @default("brands")
+  sortOrder Int     @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Cart {
+  id         String     @id
+  userId     String?    @unique
+  guestId    String?    @unique
+  User       User?      @relation(fields: [userId], references: [id])
+  subtotal   Float      @default(0)
+  shipping   Float      @default(0)
+  total      Float      @default(0)
+  couponCode String?
+  discount   Float      @default(0)
+  CartItem   CartItem[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model CartItem {
+  id           String  @id
+  cartId       String
+  Cart         Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId    String?
+  Product      Product? @relation(fields: [productId], references: [id])
+  productName  String
+  productImage String?
+  brandName    String?
+  size         String?
+  color        String?
+  quantity     Int     @default(1)
+  unitPrice    Float
+
+  @@index([cartId])
+}
+
+model Order {
+  id              String      @id
+  userId          String?
+  User            User?       @relation(fields: [userId], references: [id])
+  subtotal        Float       @default(0)
+  shipping        Float       @default(0)
+  total           Float       @default(0)
+  status          String      @default("pending")
+  shippingAddress String?  @db.Text
+  paymentMethod   String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  OrderItem       OrderItem[]
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id           String   @id
+  orderId      String
+  Order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String?
+  Product      Product? @relation(fields: [productId], references: [id])
+  productName  String
+  productImage String?
+  brandName    String?
+  quantity     Int
+  unitPrice    Float
+  totalPrice   Float
+
+  @@index([orderId])
+}
+
+model WishlistItem {
+  id        String   @id
+  userId    String
+  User      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String?
+  Product   Product? @relation(fields: [productId], references: [id])
+
+  @@index([userId])
 }

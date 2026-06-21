@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { getProductBySlug, getRelatedProducts } from '../api/products'
 import { useApp, useAppDispatch } from '../context/AppContext'
+import { addToCart as apiAddToCart } from '../api/cart'
 import LazyImage from '../components/LazyImage'
 
 const PHOTO_LETTERS = ['A', 'B', 'C', 'D', 'E']
@@ -62,6 +63,7 @@ function ProductDetailPage({ product: propProduct }) {
         sizeId: selectedSize.id,
       },
     })
+    apiAddToCart(product.id, selectedSize.name, null, 1).catch(() => {})
   }, [product, selectedSize, dispatch])
 
   const handleWishlistToggle = useCallback(() => {
@@ -240,7 +242,7 @@ function ProductDetailPage({ product: propProduct }) {
           <div className="logo_marque">
             <Link to={'/brands/' + (product.brandSlug || encodeURIComponent(product.brandName))}>
               <img
-                src={product.brandLogo || 'https://imgext.spartoo.net/images/marques/logo-marque-2.jpg'}
+                src={product.brandLogo || '/images/fallback.png'}
                 border="0"
                 alt={product.brandName}
               />

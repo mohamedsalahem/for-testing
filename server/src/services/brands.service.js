@@ -1,4 +1,5 @@
 const prisma = require('../db/prisma')
+const crypto = require('crypto')
 
 async function getAllBrands() {
   return prisma.brand.findMany({
@@ -40,4 +41,27 @@ async function getBrandsBySegment(segment) {
   })
 }
 
-module.exports = { getAllBrands, getFeaturedBrands, getBrandBySlug, getBrandsBySegment }
+async function createBrand(data) {
+  if (!data.name || typeof data.name !== 'string' || !data.name.trim()) {
+    throw Object.assign(new Error('Brand name is required'), { status: 400 })
+  }
+  if (!data.slug || typeof data.slug !== 'string' || !data.slug.trim()) {
+    throw Object.assign(new Error('Brand slug is required'), { status: 400 })
+  }
+  return prisma.brand.create({
+    data: {
+      id: `brand-${crypto.randomUUID().slice(0, 8)}`,
+      name: data.name.trim(),
+      slug: data.slug.trim(),
+      logoUrl: data.logoUrl || null,
+      isVisible: data.isVisible !== undefined ? data.isVisible : true,
+      isFeatured: data.isFeatured || false,
+      heroImage: data.heroImage || null,
+      description: data.description || null,
+      image: data.image || null,
+      link: data.link || null,
+    },
+  })
+}
+
+module.exports = { getAllBrands, getFeaturedBrands, getBrandBySlug, getBrandsBySegment, createBrand }

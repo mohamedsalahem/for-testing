@@ -1,4 +1,5 @@
 const prisma = require('../db/prisma')
+const crypto = require('crypto')
 
 async function getAll() {
   return prisma.category.findMany({
@@ -34,4 +35,24 @@ async function getWithProductCount() {
   })
 }
 
-module.exports = { getAll, getBySlug, getWithProductCount }
+async function createCategory(data) {
+  if (!data.name || typeof data.name !== 'string' || !data.name.trim()) {
+    throw Object.assign(new Error('Category name is required'), { status: 400 })
+  }
+  if (!data.slug || typeof data.slug !== 'string' || !data.slug.trim()) {
+    throw Object.assign(new Error('Category slug is required'), { status: 400 })
+  }
+  return prisma.category.create({
+    data: {
+      id: `cat-${crypto.randomUUID().slice(0, 8)}`,
+      name: data.name.trim(),
+      slug: data.slug.trim(),
+      imageUrl: data.imageUrl || null,
+      isVisible: data.isVisible !== undefined ? data.isVisible : true,
+      parentId: data.parentId || null,
+      iconClass: data.iconClass || null,
+    },
+  })
+}
+
+module.exports = { getAll, getBySlug, getWithProductCount, createCategory }

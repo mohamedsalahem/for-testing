@@ -1,15 +1,79 @@
-import { Link } from 'react-router-dom'
+import { useState, useEffect, useCallback } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { useApp, useAppDispatch } from '../context/AppContext'
+import { getCart, updateCartItem, removeCartItem } from '../api/cart'
 
 function CartPage() {
-  const { cart } = useApp()
+  const { user } = useApp()
   const dispatch = useAppDispatch()
+  const navigate = useNavigate()
 
-  if (!cart || cart.length === 0) {
+  const [items, setItems] = useState([])
+  const [loading, setLoading] = useState(true)
+
+  const fetchCart = useCallback(async () => {
+    try {
+      const data = await getCart()
+      const cartItems = (data.CartItem || []).map(item => ({
+        id: item.id,
+        productId: item.productId,
+        name: item.productName,
+        brandName: item.brandName,
+        price: item.unitPrice,
+        image: item.productImage,
+        size: item.size,
+        color: item.color,
+        quantity: item.quantity,
+      }))
+      setItems(cartItems)
+      dispatch({ type: 'SET_CART', payload: cartItems })
+    } catch {
+      setItems([])
+    } finally {
+      setLoading(false)
+    }
+  }, [dispatch])
+
+  useEffect(() => {
+    fetchCart()
+  }, [fetchCart])
+
+  async function handleQuantity(item, change) {
+    const newQty = Math.max(1, item.quantity + change)
+    try {
+      await updateCartItem(item.id, newQty)
+      await fetchCart()
+    } catch {}
+  }
+
+  async function handleRemove(id) {
+    try {
+      await removeCartItem(id)
+      await fetchCart()
+    } catch {}
+  }
+
+  function handleCheckout() {
+    if (!user) {
+      navigate('/login?redirect=%2Fcart')
+      return
+    }
+    navigate('/checkout')
+  }
+
+  if (loading) {
+    return (
+      <div id="contentTop">
+        <h1>Shopping Bag</h1>
+      </div>
+    )
+  }
+
+  if (!items || items.length === 0) {
     return (
       <div id="emptyCart">
         <div className="panier_title"> Your shopping bag is empty </div>
-        <p>Did you already have something in your shopping bag ? <Link to="/account">Sign in</Link> to see.</p>
+        <p>Did you already have something in your shopping bag ? <Link to={user ? '/account' : '/login?redirect=%2Fcart'}>Sign in</Link> to see.</p>
         <p>
           Your shopping bag is here to serve you. Help it do it's job: fill it up with <Link to="/women/shoes">shoes</Link>, <Link to="/women/bags">handbags</Link>, <Link to="/women/clothing">clothing</Link>, or even <Link to="/women/accessories">fashion accessories</Link>.<br />
           Continue shopping on Family Spirit and check out our <Link to="/clearance">clearance items</Link>, discover our <Link to="/women/shoes">new arrivals</Link> or make your choice from among more than <Link to="/brands">5000 brands</Link>.
@@ -21,26 +85,17 @@ function CartPage() {
     )
   }
 
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
   const total = subtotal
-
-  function handleQuantity(item, change) {
-    const newQty = Math.max(1, item.quantity + change)
-    dispatch({ type: 'CART_UPDATE_QUANTITY', payload: { id: item.id, quantity: newQty } })
-  }
-
-  function handleRemove(id) {
-    dispatch({ type: 'CART_REMOVE', payload: id })
-  }
 
   return (
     <div id="parent">
     <div id="contenu" className="panier_contenu">
-      <div className="panier_title">My Shopping Bag ({cart.length} item{cart.length > 1 ? 's' : ''})</div>
+      <div className="panier_title">My Shopping Bag ({items.length} item{items.length > 1 ? 's' : ''})</div>
 
       <div id="panier_content">
         <div id="panier_gauche">
-          {cart.map((item) => (
+          {items.map((item) => (
             <div key={item.id} className="panier_product_line">
               <div className="panier_product_img">
                 <img src={item.image} alt={item.name} />
@@ -81,7 +136,7 @@ function CartPage() {
             <span>Total</span>
             <span>USD/${total.toFixed(2)}</span>
           </div>
-          <button className="btn btn-rouge btn_checkout">Proceed to Checkout</button>
+          <button className="btn btn-rouge btn_checkout" onClick={handleCheckout}>Proceed to Checkout</button>
         </div>
       </div>
 

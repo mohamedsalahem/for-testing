@@ -1,16 +1,102 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAppDispatch } from '../context/AppContext'
-import { loginUser } from '../api/auth'
+import { loginUser, googleLogin } from '../api/auth'
+import { getCart } from '../api/cart'
+
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 
 function LoginPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const redirectTo = searchParams.get('redirect') || '/account'
+  const googleBtnRef = useRef(null)
+  const initialized = useRef(false)
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [googleLoading, setGoogleLoading] = useState(false)
+
+  async function onSuccess(data) {
+    localStorage.setItem('token', data.token)
+    localStorage.setItem('user', JSON.stringify(data.user))
+    dispatch({ type: 'SET_TOKEN', payload: data.token })
+    dispatch({ type: 'SET_USER', payload: data.user })
+    try {
+      const cartData = await getCart()
+      const merged = (cartData.CartItem || []).map(item => ({
+        id: item.id,
+        productId: item.productId,
+        name: item.productName,
+        brandName: item.brandName,
+        price: item.unitPrice,
+        image: item.productImage,
+        size: item.size,
+        color: item.color,
+        quantity: item.quantity,
+      }))
+      dispatch({ type: 'SET_CART', payload: merged })
+      localStorage.setItem('cart', JSON.stringify(merged))
+    } catch {}
+    navigate(redirectTo, { replace: true })
+  }
+
+  useEffect(() => {
+    if (!GOOGLE_CLIENT_ID || initialized.current) return
+    initialized.current = true
+
+    function handleCredentialResponse(response) {
+      if (!response.credential) {
+        setError('Google sign-in failed')
+        setGoogleLoading(false)
+        return
+      }
+      setGoogleLoading(true)
+      setError('')
+      googleLogin(response.credential)
+        .then(onSuccess)
+        .catch((err) => {
+          setError(err.message || 'Google login failed')
+          setGoogleLoading(false)
+        })
+    }
+
+    const script = document.createElement('script')
+    script.src = 'https://accounts.google.com/gsi/client'
+    script.async = true
+    script.defer = true
+    script.onload = () => {
+      if (window.google?.accounts?.id) {
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleCredentialResponse,
+          cancel_on_tap_outside: false,
+        })
+      }
+    }
+    document.head.appendChild(script)
+
+    return () => {
+      const existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]')
+      if (existing) existing.remove()
+      initialized.current = false
+    }
+  }, [])
+
+  function handleGoogleClick(e) {
+    e.preventDefault()
+    if (!GOOGLE_CLIENT_ID) {
+      setError('Google sign-in is not configured')
+      return
+    }
+    if (window.google?.accounts?.id) {
+      setError('')
+      window.google.accounts.id.prompt()
+    }
+  }
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -19,9 +105,8 @@ function LoginPage() {
     if (!password) { setError('Please enter your password.'); return }
     setLoading(true)
     try {
-      const user = await loginUser({ email, password })
-      dispatch({ type: 'SET_USER', payload: user })
-      navigate('/account')
+      const data = await loginUser({ email, password })
+      onSuccess(data)
     } catch (err) {
       setError(err.message || 'Invalid email or password.')
     } finally {
@@ -103,10 +188,11 @@ function LoginPage() {
               Log in or create an account with:
             </div>
             <div style={{ display: 'flex', justifyContent: 'center', textAlign: 'center', gap: '0.5em' }}>
-              <a href="#" className="google-btn" id="google_connect">
+              <a href="#" className="google-btn" id="google_connect" ref={googleBtnRef} onClick={handleGoogleClick}>
                 <img src="/images/btn_google_signin_dark_normal_web.png" alt="Sign in with Google" />
               </a>
             </div>
+            {googleLoading && <div style={{ textAlign: 'center', marginTop: '0.5em', color: '#888' }}>Signing in with Google...</div>}
           </div>
 
           <div className="loginBottom"></div>

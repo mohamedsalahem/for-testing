@@ -1,4 +1,5 @@
 const prisma = require('../db/prisma')
+const crypto = require('crypto')
 
 function buildWhereClause(filters) {
   const where = {
@@ -146,4 +147,82 @@ async function getFilters() {
   }
 }
 
-module.exports = { getProducts, getProductById, getProductBySlug, getFeaturedProducts, getFilters }
+async function createProduct(data) {
+  if (!data.name || typeof data.name !== 'string' || !data.name.trim()) {
+    throw Object.assign(new Error('Product name is required'), { status: 400 })
+  }
+  if (!data.brandId || typeof data.brandId !== 'string') {
+    throw Object.assign(new Error('brandId is required'), { status: 400 })
+  }
+  if (!data.categoryId || typeof data.categoryId !== 'string') {
+    throw Object.assign(new Error('categoryId is required'), { status: 400 })
+  }
+  const price = parseFloat(data.price)
+  if (!Number.isFinite(price) || price <= 0) {
+    throw Object.assign(new Error('Price must be a positive number'), { status: 400 })
+  }
+
+  const id = `prod-${crypto.randomUUID().slice(0, 8)}`
+  return prisma.product.create({
+    data: {
+      id,
+      name: data.name.trim(),
+      slug: data.slug || id,
+      description: data.description || null,
+      price,
+      compareAtPrice: data.compareAtPrice ? parseFloat(data.compareAtPrice) : null,
+      isVisible: data.isVisible !== undefined ? data.isVisible : true,
+      gender: data.gender || null,
+      isNew: data.isNew || false,
+      isEco: data.isEco || false,
+      color: data.color || null,
+      size: data.size || null,
+      brandId: data.brandId,
+      categoryId: data.categoryId,
+    },
+    include: { Brand: true, Category: true, ProductImage: true },
+  })
+}
+
+async function updateProduct(id, data) {
+  const patch = {}
+  if (data.name !== undefined) {
+    if (typeof data.name !== 'string' || !data.name.trim()) {
+      throw Object.assign(new Error('Product name cannot be empty'), { status: 400 })
+    }
+    patch.name = data.name.trim()
+  }
+  if (data.slug !== undefined) patch.slug = data.slug
+  if (data.description !== undefined) patch.description = data.description
+  if (data.price !== undefined) {
+    const price = parseFloat(data.price)
+    if (!Number.isFinite(price) || price <= 0) {
+      throw Object.assign(new Error('Price must be a positive number'), { status: 400 })
+    }
+    patch.price = price
+  }
+  if (data.compareAtPrice !== undefined) patch.compareAtPrice = data.compareAtPrice ? parseFloat(data.compareAtPrice) : null
+  if (data.isVisible !== undefined) patch.isVisible = data.isVisible
+  if (data.gender !== undefined) patch.gender = data.gender
+  if (data.isNew !== undefined) patch.isNew = data.isNew
+  if (data.isEco !== undefined) patch.isEco = data.isEco
+  if (data.color !== undefined) patch.color = data.color
+  if (data.size !== undefined) patch.size = data.size
+  if (data.brandId !== undefined) patch.brandId = data.brandId
+  if (data.categoryId !== undefined) patch.categoryId = data.categoryId
+  return prisma.product.update({
+    where: { id },
+    data: patch,
+    include: { Brand: true, Category: true, ProductImage: true },
+  })
+}
+
+async function deleteProduct(id) {
+  await prisma.productImage.deleteMany({ where: { productId: id } })
+  await prisma.cartItem.deleteMany({ where: { productId: id } })
+  await prisma.wishlistItem.deleteMany({ where: { productId: id } })
+  await prisma.product.delete({ where: { id } })
+  return { message: 'Product deleted' }
+}
+
+module.exports = { getProducts, getProductById, getProductBySlug, getFeaturedProducts, getFilters, createProduct, updateProduct, deleteProduct }

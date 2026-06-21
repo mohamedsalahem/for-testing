@@ -1,6 +1,6 @@
 function Footer() {
   return (
-    <div id="footer" style={{ width: '100vw' }}>
+    <div id="footer">
       <div className="footer_services">
         <div><i className="icon-livraisonGratuite"></i><div>fast delivery*<br /></div></div>
         <div><i className="icon-retourGratuit"></i><div>free  returns*<br />for up to 30 days</div></div>
@@ -117,11 +117,11 @@ function Footer() {
         <b><span className="link_footer">Classic</span></b>
       </div>
       <div className="flags">
-        <a href="https://www.spartoo.com"><img className="lazy" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/flags_alt/flag_fr.png" alt="Spartoo FR" title="France" /></a>
-        <a href="https://www.spartoo.co.uk"><img className="lazy" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/flags_alt/flag_gb.png" alt="Spartoo UK" title="United Kingdom" /></a>
-        <a href="https://www.spartoo.it"><img className="lazy" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/flags_alt/flag_it.png" alt="Spartoo IT" title="Italia" /></a>
-        <a href="https://www.spartoo.es"><img className="lazy" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/flags_alt/flag_es.png" alt="Spartoo ES" title="España" /></a>
-        <a href="https://www.spartoo.de"><img className="lazy" src="/images/trans.gif" data-original="https://imgext.spartoo.net/images/flags_alt/flag_de.png" alt="Spartoo DE" title="Deutschland" /></a>
+        <a href="https://www.spartoo.com"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_fr.png" alt="Spartoo FR" title="France" /></a>
+        <a href="https://www.spartoo.co.uk"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_gb.png" alt="Spartoo UK" title="United Kingdom" /></a>
+        <a href="https://www.spartoo.it"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_it.png" alt="Spartoo IT" title="Italia" /></a>
+        <a href="https://www.spartoo.es"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_es.png" alt="Spartoo ES" title="España" /></a>
+        <a href="https://www.spartoo.de"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_de.png" alt="Spartoo DE" title="Deutschland" /></a>
       </div>
     </div>
   )

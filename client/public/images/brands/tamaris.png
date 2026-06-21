@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
+<rect width="200" height="100" fill="#34495e"/>
+<text x="100" y="42" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="8.333333333333334" fill="#fff" font-weight="bold">TAMARIS</text>
+<text x="100" y="70" text-anchor="middle" dominant-baseline="middle" font-family="Arial,sans-serif" font-size="5.555555555555555" fill="rgba(255,255,255,0.7)">Brand</text>
+</svg>

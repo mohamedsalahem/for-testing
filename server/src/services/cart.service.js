@@ -1,0 +1,178 @@
+const prisma = require('../db/prisma')
+const crypto = require('crypto')
+
+function cartWhere(ident) {
+  if (ident.userId) return { userId: ident.userId }
+  if (ident.guestId) return { guestId: ident.guestId }
+  throw Object.assign(new Error('userId or guestId required'), { status: 400 })
+}
+
+function cartCreateData(ident) {
+  const id = `cart-${ident.userId || ident.guestId}`
+  if (ident.userId) return { id, userId: ident.userId }
+  return { id, guestId: ident.guestId }
+}
+
+async function getCart(ident) {
+  const where = cartWhere(ident)
+  let cart = await prisma.cart.findFirst({
+    where,
+    include: { CartItem: true },
+  })
+
+  if (!cart) {
+    cart = await prisma.cart.create({
+      data: cartCreateData(ident),
+      include: { CartItem: true },
+    })
+  }
+
+  return cart
+}
+
+async function addItem(ident, { productId, size, color, quantity }) {
+  if (!productId || typeof productId !== 'string') {
+    throw Object.assign(new Error('productId is required'), { status: 400 })
+  }
+  const qty = !quantity ? 1 : (Number.isFinite(quantity) && quantity > 0 ? Math.floor(quantity) : NaN)
+  if (!Number.isFinite(qty)) {
+    throw Object.assign(new Error('quantity must be a positive integer'), { status: 400 })
+  }
+  if (size !== undefined && size !== null && typeof size !== 'string') {
+    throw Object.assign(new Error('size must be a string'), { status: 400 })
+  }
+  if (color !== undefined && color !== null && typeof color !== 'string') {
+    throw Object.assign(new Error('color must be a string'), { status: 400 })
+  }
+
+  const cart = await getCart(ident)
+  const product = await prisma.product.findUnique({
+    where: { id: productId },
+    include: { Brand: true, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } } },
+  })
+
+  if (!product) {
+    throw Object.assign(new Error('Product not found'), { status: 404 })
+  }
+
+  const existingItem = cart.CartItem.find(
+    item => item.productId === productId && item.size === size && item.color === color
+  )
+
+  if (existingItem) {
+    return prisma.cartItem.update({
+      where: { id: existingItem.id },
+      data: { quantity: existingItem.quantity + qty },
+    })
+  }
+
+  const item = await prisma.cartItem.create({
+    data: {
+      id: `ci-${cart.id}-${productId}-${Date.now()}`,
+      cartId: cart.id,
+      productId,
+      productName: product.name,
+      productImage: product.ProductImage?.[0]?.url || null,
+      brandName: product.Brand?.name || null,
+      size: size || null,
+      color: color || null,
+      quantity: qty,
+      unitPrice: product.price,
+    },
+  })
+
+  await recalcCart(cart.id)
+  return item
+}
+
+async function updateItem(ident, itemId, { quantity }) {
+  if (quantity === undefined || !Number.isFinite(quantity) || quantity < 1) {
+    throw Object.assign(new Error('quantity must be a positive integer'), { status: 400 })
+  }
+
+  const cart = await getCart(ident)
+  const item = cart.CartItem.find(i => i.id === itemId)
+  if (!item) {
+    throw Object.assign(new Error('Cart item not found'), { status: 404 })
+  }
+
+  await prisma.cartItem.update({
+    where: { id: itemId },
+    data: { quantity: Math.floor(quantity) },
+  })
+
+  await recalcCart(cart.id)
+  return prisma.cartItem.findUnique({ where: { id: itemId } })
+}
+
+async function removeItem(ident, itemId) {
+  const cart = await getCart(ident)
+  const item = cart.CartItem.find(i => i.id === itemId)
+  if (!item) {
+    throw Object.assign(new Error('Cart item not found'), { status: 404 })
+  }
+
+  await prisma.cartItem.delete({ where: { id: itemId } })
+  await recalcCart(cart.id)
+  return { message: 'Item removed' }
+}
+
+async function mergeGuestCart(userId, guestId) {
+  const guestCart = await prisma.cart.findFirst({
+    where: { guestId },
+    include: { CartItem: true },
+  })
+
+  if (!guestCart || guestCart.CartItem.length === 0) return
+
+  const userCart = await getCart({ userId })
+
+  for (const guestItem of guestCart.CartItem) {
+    const existing = userCart.CartItem.find(
+      item => item.productId === guestItem.productId &&
+              item.size === guestItem.size &&
+              item.color === guestItem.color
+    )
+
+    if (existing) {
+      await prisma.cartItem.update({
+        where: { id: existing.id },
+        data: { quantity: existing.quantity + guestItem.quantity },
+      })
+    } else {
+      await prisma.cartItem.create({
+        data: {
+          id: `ci-${userCart.id}-${guestItem.productId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          cartId: userCart.id,
+          productId: guestItem.productId,
+          productName: guestItem.productName,
+          productImage: guestItem.productImage,
+          brandName: guestItem.brandName,
+          size: guestItem.size,
+          color: guestItem.color,
+          quantity: guestItem.quantity,
+          unitPrice: guestItem.unitPrice,
+        },
+      })
+    }
+  }
+
+  await prisma.cartItem.deleteMany({ where: { cartId: guestCart.id } })
+  await prisma.cart.delete({ where: { id: guestCart.id } })
+
+  await recalcCart(userCart.id)
+}
+
+async function recalcCart(cartId) {
+  const items = await prisma.cartItem.findMany({ where: { cartId } })
+  const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0)
+  const shipping = subtotal >= 50 ? 0 : 5.99
+  const total = subtotal + shipping
+
+  await prisma.cart.update({
+    where: { id: cartId },
+    data: { subtotal, shipping, total },
+  })
+}
+
+module.exports = { getCart, addItem, updateItem, removeItem, mergeGuestCart }

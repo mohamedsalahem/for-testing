@@ -1,0 +1,24 @@
+const ordersService = require('../services/orders.service')
+
+async function list(req, res) {
+  try {
+    const orders = await ordersService.getOrders(req.user.id)
+    res.json(orders)
+  } catch (err) {
+    console.error('Error fetching orders:', err)
+    res.status(500).json({ error: 'Failed to load orders' })
+  }
+}
+
+async function getById(req, res) {
+  try {
+    const order = await ordersService.getOrderById(req.user.id, req.params.id)
+    res.json(order)
+  } catch (err) {
+    if (err.status === 404) return res.status(404).json({ error: err.message })
+    console.error('Error fetching order:', err)
+    res.status(500).json({ error: 'Failed to load order' })
+  }
+}
+
+module.exports = { list, getById }

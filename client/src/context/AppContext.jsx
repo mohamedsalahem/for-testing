@@ -3,18 +3,45 @@ import { createContext, useReducer, useContext } from 'react'
 const AppContext = createContext(null)
 const AppDispatch = createContext(null)
 
-const initialState = {
-  cart: [],
-  wishlist: [],
-  user: null,
+function generateGuestId() {
+  return 'guest-' + crypto.randomUUID()
+}
+
+function loadInitialState() {
+  let token = null
+  let user = null
+  let guestId = null
+  let cart = []
+  try {
+    token = localStorage.getItem('token')
+    const saved = localStorage.getItem('user')
+    if (saved) user = JSON.parse(saved)
+    guestId = localStorage.getItem('guestId')
+    if (!guestId) {
+      guestId = generateGuestId()
+      localStorage.setItem('guestId', guestId)
+    }
+    const savedCart = localStorage.getItem('cart')
+    if (savedCart) cart = JSON.parse(savedCart)
+  } catch {}
+  return { cart, wishlist: [], token, user, guestId }
+}
+
+const initialState = loadInitialState()
+
+function persistCart(cart) {
+  try {
+    localStorage.setItem('cart', JSON.stringify(cart))
+  } catch {}
 }
 
 function appReducer(state, action) {
+  let next
   switch (action.type) {
     case 'CART_ADD': {
       const existing = state.cart.find((item) => item.id === action.payload.id)
       if (existing) {
-        return {
+        next = {
           ...state,
           cart: state.cart.map((item) =>
             item.id === action.payload.id
@@ -22,13 +49,18 @@ function appReducer(state, action) {
               : item
           ),
         }
+      } else {
+        next = { ...state, cart: [...state.cart, { ...action.payload, quantity: 1 }] }
       }
-      return { ...state, cart: [...state.cart, { ...action.payload, quantity: 1 }] }
+      persistCart(next.cart)
+      return next
     }
     case 'CART_REMOVE':
-      return { ...state, cart: state.cart.filter((item) => item.id !== action.payload) }
+      next = { ...state, cart: state.cart.filter((item) => item.id !== action.payload) }
+      persistCart(next.cart)
+      return next
     case 'CART_UPDATE_QUANTITY':
-      return {
+      next = {
         ...state,
         cart: state.cart.map((item) =>
           item.id === action.payload.id
@@ -36,17 +68,32 @@ function appReducer(state, action) {
             : item
         ),
       }
+      persistCart(next.cart)
+      return next
+    case 'SET_CART':
+      next = { ...state, cart: action.payload }
+      persistCart(next.cart)
+      return next
     case 'WISHLIST_TOGGLE': {
       const exists = state.wishlist.find((item) => item.id === action.payload.id)
       if (exists) {
-        return { ...state, wishlist: state.wishlist.filter((item) => item.id !== action.payload.id) }
+        next = { ...state, wishlist: state.wishlist.filter((item) => item.id !== action.payload.id) }
+      } else {
+        next = { ...state, wishlist: [...state.wishlist, action.payload] }
       }
-      return { ...state, wishlist: [...state.wishlist, action.payload] }
+      return next
     }
     case 'SET_USER':
       return { ...state, user: action.payload }
+    case 'SET_TOKEN':
+      return { ...state, token: action.payload }
     case 'LOGOUT':
-      return { ...state, user: null }
+      try {
+        localStorage.removeItem('token')
+        localStorage.removeItem('user')
+        localStorage.removeItem('cart')
+      } catch {}
+      return { ...state, token: null, user: null, cart: [] }
     default:
       return state
   }

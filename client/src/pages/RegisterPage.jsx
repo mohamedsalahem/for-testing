@@ -1,7 +1,10 @@
-import { useState, useMemo } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useState, useMemo, useEffect, useRef } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAppDispatch } from '../context/AppContext'
-import { registerUser } from '../api/auth'
+import { registerUser, googleLogin } from '../api/auth'
+import { getCart } from '../api/cart'
+
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 
 const COUNTRIES = [
   { value: '', label: 'Select your country' },
@@ -69,6 +72,9 @@ function PasswordStrength({ password }) {
 function RegisterPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const redirectTo = searchParams.get('redirect') || '/account'
+  const initialized = useRef(false)
 
   const [step, setStep] = useState('email')
   const [email, setEmail] = useState('')
@@ -120,6 +126,79 @@ function RegisterPage() {
     return ''
   }
 
+  async function onSuccess(data) {
+    localStorage.setItem('token', data.token)
+    localStorage.setItem('user', JSON.stringify(data.user))
+    dispatch({ type: 'SET_TOKEN', payload: data.token })
+    dispatch({ type: 'SET_USER', payload: data.user })
+    try {
+      const cartData = await getCart()
+      const merged = (cartData.CartItem || []).map(item => ({
+        id: item.id,
+        productId: item.productId,
+        name: item.productName,
+        brandName: item.brandName,
+        price: item.unitPrice,
+        image: item.productImage,
+        size: item.size,
+        color: item.color,
+        quantity: item.quantity,
+      }))
+      dispatch({ type: 'SET_CART', payload: merged })
+      localStorage.setItem('cart', JSON.stringify(merged))
+    } catch {}
+    navigate(redirectTo, { replace: true })
+  }
+
+  useEffect(() => {
+    if (!GOOGLE_CLIENT_ID || initialized.current) return
+    initialized.current = true
+
+    function handleCredentialResponse(response) {
+      if (!response.credential) {
+        setError('Google sign-in failed')
+        return
+      }
+      setError('')
+      googleLogin(response.credential)
+        .then(onSuccess)
+        .catch((err) => { setError(err.message || 'Google login failed') })
+    }
+
+    const script = document.createElement('script')
+    script.src = 'https://accounts.google.com/gsi/client'
+    script.async = true
+    script.defer = true
+    script.onload = () => {
+      if (window.google?.accounts?.id) {
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleCredentialResponse,
+          cancel_on_tap_outside: false,
+        })
+      }
+    }
+    document.head.appendChild(script)
+
+    return () => {
+      const existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]')
+      if (existing) existing.remove()
+      initialized.current = false
+    }
+  }, [])
+
+  function handleGoogleClick(e) {
+    e.preventDefault()
+    if (!GOOGLE_CLIENT_ID) {
+      setError('Google sign-in is not configured')
+      return
+    }
+    if (window.google?.accounts?.id) {
+      setError('')
+      window.google.accounts.id.prompt()
+    }
+  }
+
   async function handleSubmit(e) {
     e.preventDefault()
     setError('')
@@ -137,14 +216,33 @@ function RegisterPage() {
 
     setLoading(true)
     try {
-      const user = await registerUser({
+      const data = await registerUser({
         email, password, surname, firstname,
         day, month, year, gender, telephone,
         address1, address2, postcode, country, state,
         sponsorEmail, newsletter, survey,
       })
-      dispatch({ type: 'SET_USER', payload: user })
-      navigate('/account')
+      localStorage.setItem('token', data.token)
+      localStorage.setItem('user', JSON.stringify(data.user))
+      dispatch({ type: 'SET_TOKEN', payload: data.token })
+      dispatch({ type: 'SET_USER', payload: data.user })
+      try {
+        const cartData = await getCart()
+        const merged = (cartData.CartItem || []).map(item => ({
+          id: item.id,
+          productId: item.productId,
+          name: item.productName,
+          brandName: item.brandName,
+          price: item.unitPrice,
+          image: item.productImage,
+          size: item.size,
+          color: item.color,
+          quantity: item.quantity,
+        }))
+        dispatch({ type: 'SET_CART', payload: merged })
+        localStorage.setItem('cart', JSON.stringify(merged))
+      } catch {}
+      navigate(redirectTo, { replace: true })
     } catch (err) {
       setError(err.message || 'Registration failed.')
     } finally {
@@ -465,7 +563,7 @@ function RegisterPage() {
               Log in or create an account with:
             </div>
             <div style={{ display: 'flex', justifyContent: 'center', textAlign: 'center', gap: '0.5em' }}>
-              <a href="#" className="google-btn" id="google_connect">
+              <a href="#" className="google-btn" id="google_connect" onClick={handleGoogleClick}>
                 <img src="/images/btn_google_signin_dark_normal_web.png" alt="Sign in with Google" />
               </a>
             </div>

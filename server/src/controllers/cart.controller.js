@@ -1,0 +1,71 @@
+const cartService = require('../services/cart.service')
+
+function cartIdent(req) {
+  if (req.user) return { userId: req.user.id }
+  const guestId = req.headers['x-guest-id']
+  if (guestId) return { guestId }
+  return {}
+}
+
+async function getCart(req, res) {
+  try {
+    const ident = cartIdent(req)
+    if (!ident.userId && !ident.guestId) {
+      return res.json({ id: null, CartItem: [] })
+    }
+    const cart = await cartService.getCart(ident)
+    res.json(cart)
+  } catch (err) {
+    console.error('Error fetching cart:', err)
+    res.status(500).json({ error: 'Failed to load cart' })
+  }
+}
+
+async function addItem(req, res) {
+  try {
+    const ident = cartIdent(req)
+    if (!ident.userId && !ident.guestId) {
+      return res.status(400).json({ error: 'Guest ID required' })
+    }
+    const item = await cartService.addItem(ident, req.body)
+    res.status(201).json(item)
+  } catch (err) {
+    if (err.status === 404) return res.status(404).json({ error: err.message })
+    if (err.status === 400) return res.status(400).json({ error: err.message })
+    console.error('Error adding to cart:', err)
+    res.status(500).json({ error: 'Failed to add item' })
+  }
+}
+
+async function updateItem(req, res) {
+  try {
+    const ident = cartIdent(req)
+    if (!ident.userId && !ident.guestId) {
+      return res.status(400).json({ error: 'Guest ID required' })
+    }
+    const item = await cartService.updateItem(ident, req.params.id, req.body)
+    res.json(item)
+  } catch (err) {
+    if (err.status === 404) return res.status(404).json({ error: err.message })
+    if (err.status === 400) return res.status(400).json({ error: err.message })
+    console.error('Error updating cart item:', err)
+    res.status(500).json({ error: 'Failed to update item' })
+  }
+}
+
+async function removeItem(req, res) {
+  try {
+    const ident = cartIdent(req)
+    if (!ident.userId && !ident.guestId) {
+      return res.status(400).json({ error: 'Guest ID required' })
+    }
+    const result = await cartService.removeItem(ident, req.params.id)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 404) return res.status(404).json({ error: err.message })
+    console.error('Error removing cart item:', err)
+    res.status(500).json({ error: 'Failed to remove item' })
+  }
+}
+
+module.exports = { getCart, addItem, updateItem, removeItem }
