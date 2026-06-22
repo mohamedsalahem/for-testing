@@ -1,5 +1,6 @@
 const prisma = require('../db/prisma')
 const crypto = require('crypto')
+const { AppError } = require('../utils/AppError')
 
 async function getAll() {
   return prisma.category.findMany({
@@ -37,10 +38,10 @@ async function getWithProductCount() {
 
 async function createCategory(data) {
   if (!data.name || typeof data.name !== 'string' || !data.name.trim()) {
-    throw Object.assign(new Error('Category name is required'), { status: 400 })
+    throw new AppError('Category name is required', 400)
   }
   if (!data.slug || typeof data.slug !== 'string' || !data.slug.trim()) {
-    throw Object.assign(new Error('Category slug is required'), { status: 400 })
+    throw new AppError('Category slug is required', 400)
   }
   return prisma.category.create({
     data: {

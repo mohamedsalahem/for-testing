@@ -1,9 +1,11 @@
 const prisma = require('../db/prisma')
 const crypto = require('crypto')
+const { AppError } = require('../utils/AppError')
 
 function buildWhereClause(filters) {
   const where = {
     isVisible: true,
+    deletedAt: null,
   }
 
   if (filters.gender) where.gender = filters.gender
@@ -18,11 +20,12 @@ function buildWhereClause(filters) {
     }
   }
   if (filters.search) {
+    const term = filters.search.trim()
     where.OR = [
-      { name: { contains: filters.search, mode: 'insensitive' } },
-      { description: { contains: filters.search, mode: 'insensitive' } },
-      { Brand: { name: { contains: filters.search, mode: 'insensitive' } } },
-      { Category: { name: { contains: filters.search, mode: 'insensitive' } } },
+      { name: { contains: term, mode: 'insensitive' } },
+      { description: { contains: term, mode: 'insensitive' } },
+      { Brand: { name: { contains: term, mode: 'insensitive' } } },
+      { Category: { name: { contains: term, mode: 'insensitive' } } },
     ]
   }
   if (filters.minPrice || filters.maxPrice) {
@@ -54,6 +57,65 @@ async function getProducts(filters) {
 
   const where = buildWhereClause(filters)
   const orderBy = buildOrderBy(filters.sort)
+
+  let productIds = null
+
+  if (filters.search && !filters.sort) {
+    const term = filters.search.trim()
+    const whereNoSearch = { isVisible: true }
+    if (filters.gender) whereNoSearch.gender = filters.gender
+    if (filters.category) whereNoSearch.Category = { slug: { contains: filters.category } }
+    if (filters.brand) whereNoSearch.Brand = { name: { contains: filters.brand } }
+    if (filters.minPrice || filters.maxPrice) {
+      whereNoSearch.price = {}
+      if (filters.minPrice) whereNoSearch.price.gte = parseFloat(filters.minPrice)
+      if (filters.maxPrice) whereNoSearch.price.lte = parseFloat(filters.maxPrice)
+    }
+    if (filters.isNew === 'true') whereNoSearch.isNew = true
+    if (filters.isEco === 'true') whereNoSearch.isEco = true
+
+    const [nameMatches, otherMatches] = await Promise.all([
+      prisma.product.findMany({
+        where: { ...whereNoSearch, name: { contains: term, mode: 'insensitive' } },
+        select: { id: true },
+        orderBy: { createdAt: 'desc' },
+      }),
+      prisma.product.findMany({
+        where: {
+          ...whereNoSearch,
+          name: { not: { contains: term, mode: 'insensitive' } },
+          OR: [
+            { description: { contains: term, mode: 'insensitive' } },
+            { Brand: { name: { contains: term, mode: 'insensitive' } } },
+            { Category: { name: { contains: term, mode: 'insensitive' } } },
+          ],
+        },
+        select: { id: true },
+        orderBy: { createdAt: 'desc' },
+      }),
+    ])
+
+    productIds = [...nameMatches.map(p => p.id), ...otherMatches.map(p => p.id)]
+    const totalFromIds = productIds.length
+    productIds = productIds.slice(skip, skip + limit)
+
+    if (productIds.length === 0) {
+      return { products: [], total: totalFromIds, page, limit }
+    }
+
+    const idOrder = productIds.reduce((acc, id, idx) => { acc[id] = idx; return acc }, {})
+    const products = await prisma.product.findMany({
+      where: { id: { in: productIds } },
+      include: {
+        Brand: true,
+        Category: true,
+        ProductImage: { orderBy: { sortOrder: 'asc' }, take: 5 },
+      },
+    })
+    products.sort((a, b) => idOrder[a.id] - idOrder[b.id])
+
+    return { products, total: totalFromIds, page, limit }
+  }
 
   const [products, total] = await Promise.all([
     prisma.product.findMany({
@@ -151,17 +213,17 @@ async function getFilters() {
 
 async function createProduct(data) {
   if (!data.name || typeof data.name !== 'string' || !data.name.trim()) {
-    throw Object.assign(new Error('Product name is required'), { status: 400 })
+    throw new AppError('Product name is required', 400)
   }
   if (!data.brandId || typeof data.brandId !== 'string') {
-    throw Object.assign(new Error('brandId is required'), { status: 400 })
+    throw new AppError('brandId is required', 400)
   }
   if (!data.categoryId || typeof data.categoryId !== 'string') {
-    throw Object.assign(new Error('categoryId is required'), { status: 400 })
+    throw new AppError('categoryId is required', 400)
   }
   const price = parseFloat(data.price)
   if (!Number.isFinite(price) || price <= 0) {
-    throw Object.assign(new Error('Price must be a positive number'), { status: 400 })
+    throw new AppError('Price must be a positive number', 400)
   }
 
   const id = `prod-${crypto.randomUUID().slice(0, 8)}`
@@ -190,7 +252,7 @@ async function updateProduct(id, data) {
   const patch = {}
   if (data.name !== undefined) {
     if (typeof data.name !== 'string' || !data.name.trim()) {
-      throw Object.assign(new Error('Product name cannot be empty'), { status: 400 })
+      throw new AppError('Product name cannot be empty', 400)
     }
     patch.name = data.name.trim()
   }
@@ -199,7 +261,7 @@ async function updateProduct(id, data) {
   if (data.price !== undefined) {
     const price = parseFloat(data.price)
     if (!Number.isFinite(price) || price <= 0) {
-      throw Object.assign(new Error('Price must be a positive number'), { status: 400 })
+      throw new AppError('Price must be a positive number', 400)
     }
     patch.price = price
   }
@@ -220,11 +282,15 @@ async function updateProduct(id, data) {
 }
 
 async function deleteProduct(id) {
-  await prisma.productImage.deleteMany({ where: { productId: id } })
-  await prisma.cartItem.deleteMany({ where: { productId: id } })
-  await prisma.wishlistItem.deleteMany({ where: { productId: id } })
-  await prisma.product.delete({ where: { id } })
-  return { message: 'Product deleted' }
+  const product = await prisma.product.findUnique({ where: { id } })
+  if (!product) {
+    throw new AppError('Product not found', 404)
+  }
+  await prisma.product.update({
+    where: { id },
+    data: { deletedAt: new Date(), isVisible: false },
+  })
+  return { message: 'Product soft-deleted' }
 }
 
 async function getRelatedProducts(id) {

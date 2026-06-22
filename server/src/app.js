@@ -7,6 +7,24 @@ for (const envVar of REQUIRED_ENV) {
   }
 }
 
+if (process.env.NODE_ENV !== 'test') {
+  const INSECURE_JWT_PLACEHOLDERS = [
+    'your-production-jwt-secret-here-change-me',
+    'your-production-jwt-secret',
+    'changeme',
+    'secret',
+    'test-secret',
+    'test-jwt-secret-do-not-use-in-production',
+  ]
+
+  if (INSECURE_JWT_PLACEHOLDERS.includes(process.env.JWT_SECRET.trim().toLowerCase())) {
+    console.error(`[FATAL] JWT_SECRET is set to an insecure placeholder value: "${process.env.JWT_SECRET}"`)
+    console.error('[FATAL] Generate a cryptographically strong secret and set it in your environment.')
+    console.error('[FATAL] Example: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"')
+    process.exit(1)
+  }
+}
+
 process.on('unhandledRejection', (reason, promise) => {
   console.error('[FATAL] Unhandled Promise Rejection:', reason)
 })
@@ -24,14 +42,27 @@ const morgan = require('morgan');
 const path = require('path');
 const rateLimit = require('express-rate-limit');
 
+const { requestId } = require('./middleware/requestId');
+const { createLogger } = require('./utils/logger');
+
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+app.disable('x-powered-by');
 app.use(helmet());
+app.use(requestId);
+
+app.use((req, res, next) => {
+  req.log = createLogger(req)
+  next()
+})
 
 const CLIENT_URL = process.env.CLIENT_URL
 if (CLIENT_URL) {
   app.use(cors({ origin: CLIENT_URL, credentials: true }))
+} else if (process.env.NODE_ENV === 'production') {
+  console.error('[FATAL] CLIENT_URL environment variable is required in production mode')
+  process.exit(1)
 } else {
   app.use(cors())
 }
@@ -57,8 +88,42 @@ const generalLimiter = rateLimit({
   legacyHeaders: false,
 })
 
+const cartLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  message: { error: 'Too many cart requests, please try again later' },
+  standardHeaders: true,
+  legacyHeaders: false,
+})
+
+const checkoutLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  message: { error: 'Too many checkout requests, please try again later' },
+  standardHeaders: true,
+  legacyHeaders: false,
+})
+
+const wishlistLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  message: { error: 'Too many wishlist requests, please try again later' },
+  standardHeaders: true,
+  legacyHeaders: false,
+})
+
+const adminLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  message: { error: 'Too many admin requests, please try again later' },
+  standardHeaders: true,
+  legacyHeaders: false,
+})
+
 const { imageUrlValidationMiddleware } = require('./middleware/validateImageUrl');
+const { sanitizeInput } = require('./middleware/sanitize');
 app.use('/api', imageUrlValidationMiddleware);
+app.use('/api', sanitizeInput);
 
 const homeRoutes = require('./routes/home');
 const productRoutes = require('./routes/products');
@@ -70,11 +135,24 @@ const checkoutRoutes = require('./routes/checkout');
 const wishlistRoutes = require('./routes/wishlist');
 const ordersRoutes = require('./routes/orders');
 const trendsRoutes = require('./routes/trends');
+const couponRoutes = require('./routes/coupon');
+const newsletterRoutes = require('./routes/newsletter');
+const pageRoutes = require('./routes/page');
+const giftCardRoutes = require('./routes/giftcard');
+const addressRoutes = require('./routes/address');
 const adminRoutes = require('./routes/admin');
+const verificationRoutes = require('./routes/verification');
+const uploadRoutes = require('./routes/upload');
 const prisma = require('./db/prisma');
 
 app.use('/api/auth', authLimiter);
+app.use('/uploads', express.static(path.resolve(__dirname, '..', 'uploads')));
+
 app.use('/api', generalLimiter);
+app.use('/api/cart', cartLimiter);
+app.use('/api/checkout', checkoutLimiter);
+app.use('/api/wishlist', wishlistLimiter);
+app.use('/api/admin', adminLimiter);
 
 app.use('/api/home', homeRoutes);
 app.use('/api/products', productRoutes);
@@ -86,7 +164,14 @@ app.use('/api/checkout', checkoutRoutes);
 app.use('/api/wishlist', wishlistRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/trends', trendsRoutes);
+app.use('/api/coupons', couponRoutes);
+app.use('/api/newsletter', newsletterRoutes);
+app.use('/api/pages', pageRoutes);
+app.use('/api/giftcards', giftCardRoutes);
+app.use('/api/addresses', addressRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api', verificationRoutes);
+app.use('/api', uploadRoutes);
 
 app.get('/api/health', async (req, res) => {
   try {
@@ -97,7 +182,7 @@ app.get('/api/health', async (req, res) => {
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
-    console.error('Health check failed:', err);
+    req.log.error('Health check failed: ' + err.message);
     res.status(503).json({
       status: 'error',
       database: 'disconnected',
@@ -107,11 +192,17 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  const status = err.status || 500
-  console.error(`[${status}] ${err.message}${status === 500 ? ' - ' + err.stack : ''}`)
+  const log = createLogger(req)
+  const status = err.statusCode || err.status || 500
+  const code = err.code || null
+  if (status === 500) {
+    log.error(err.message + ' - ' + (err.stack || ''))
+  } else {
+    log.warn(err.message)
+  }
   res.status(status).json({
     error: status === 500 ? 'Internal server error' : err.message,
-    code: err.code || null,
+    code,
   })
 })
 

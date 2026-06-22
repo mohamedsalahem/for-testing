@@ -1,4 +1,5 @@
 const ordersService = require('../../services/orders.service')
+const auditService = require('../../services/audit.service')
 
 async function listOrders(req, res) {
   try {
@@ -6,7 +7,7 @@ async function listOrders(req, res) {
     const result = await ordersService.getAllOrders({ page, limit })
     res.json(result)
   } catch (err) {
-    console.error('Error listing orders:', err)
+    req.log.error('Error listing orders: ' + err.message)
     res.status(500).json({ error: 'Failed to load orders' })
   }
 }
@@ -17,7 +18,7 @@ async function getOrderById(req, res) {
     res.json(order)
   } catch (err) {
     if (err.status === 404) return res.status(404).json({ error: err.message })
-    console.error('Error fetching order:', err)
+    req.log.error('Error fetching order: ' + err.message)
     res.status(500).json({ error: 'Failed to load order' })
   }
 }
@@ -29,6 +30,7 @@ async function updateOrderStatus(req, res) {
       return res.status(400).json({ error: 'Status is required' })
     }
     const order = await ordersService.updateOrderStatus(req.params.id, status)
+    auditService.log(req.user?.id, 'UPDATE_STATUS', 'Order', req.params.id, { from: order.status, to: status }, req.ip).catch(() => {})
     res.json(order)
   } catch (err) {
     if (err.status === 400) {
@@ -37,7 +39,7 @@ async function updateOrderStatus(req, res) {
       return res.status(400).json(body)
     }
     if (err.status === 404) return res.status(404).json({ error: err.message })
-    console.error('Error updating order status:', err)
+    req.log.error('Error updating order status: ' + err.message)
     res.status(500).json({ error: 'Failed to update order status' })
   }
 }

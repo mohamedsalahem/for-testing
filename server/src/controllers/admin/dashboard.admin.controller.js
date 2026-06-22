@@ -5,7 +5,7 @@ async function getStats(req, res) {
     const stats = await dashboardService.getStats()
     res.json(stats)
   } catch (err) {
-    console.error('Error fetching dashboard stats:', err)
+    req.log.error('Error fetching dashboard stats: ' + err.message)
     res.status(500).json({ error: 'Failed to load dashboard stats' })
   }
 }
@@ -15,7 +15,7 @@ async function getOrdersByStatus(req, res) {
     const data = await dashboardService.getOrdersByStatus()
     res.json(data)
   } catch (err) {
-    console.error('Error fetching orders by status:', err)
+    req.log.error('Error fetching orders by status: ' + err.message)
     res.status(500).json({ error: 'Failed to load orders by status' })
   }
 }
@@ -26,7 +26,7 @@ async function getTopProducts(req, res) {
     const data = await dashboardService.getTopProducts(limit)
     res.json(data)
   } catch (err) {
-    console.error('Error fetching top products:', err)
+    req.log.error('Error fetching top products: ' + err.message)
     res.status(500).json({ error: 'Failed to load top products' })
   }
 }
@@ -36,7 +36,7 @@ async function getUserGrowth(req, res) {
     const data = await dashboardService.getUserGrowth()
     res.json(data)
   } catch (err) {
-    console.error('Error fetching user growth:', err)
+    req.log.error('Error fetching user growth: ' + err.message)
     res.status(500).json({ error: 'Failed to load user growth' })
   }
 }

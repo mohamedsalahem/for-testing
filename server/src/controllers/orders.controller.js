@@ -6,7 +6,7 @@ async function list(req, res) {
     const result = await ordersService.getOrders(req.user.id, { page, limit, status, from, to })
     res.json(result)
   } catch (err) {
-    console.error('Error fetching orders:', err)
+    req.log.error('Error fetching orders: ' + err.message)
     res.status(500).json({ error: 'Failed to load orders' })
   }
 }
@@ -17,7 +17,7 @@ async function getById(req, res) {
     res.json(order)
   } catch (err) {
     if (err.status === 404) return res.status(404).json({ error: err.message })
-    console.error('Error fetching order:', err)
+    req.log.error('Error fetching order: ' + err.message)
     res.status(500).json({ error: 'Failed to load order' })
   }
 }

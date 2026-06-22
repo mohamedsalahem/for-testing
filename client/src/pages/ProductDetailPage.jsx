@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { getProductBySlug, getRelatedProducts } from '../api/products'
 import { useApp, useAppDispatch } from '../context/AppContext'
 import { addToCart as apiAddToCart } from '../api/cart'
 import LazyImage from '../components/LazyImage'
+import DOMPurify from 'dompurify'
 
 const PHOTO_LETTERS = ['A', 'B', 'C', 'D', 'E']
 
@@ -360,7 +361,7 @@ function ProductDetailPage({ product: propProduct }) {
               </div>
               {detailsOpen.description && (
                 <div
-                  dangerouslySetInnerHTML={{ __html: product.description }}
+                  dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(product.description) }}
                 />
               )}
             </div>
@@ -401,7 +402,7 @@ function ProductDetailPage({ product: propProduct }) {
               {detailsOpen.dimensions && (
                 <span
                   id="products_info_dimension"
-                  dangerouslySetInnerHTML={{ __html: product.dimensions }}
+                  dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(product.dimensions) }}
                 />
               )}
             </div>
@@ -423,7 +424,7 @@ function ProductDetailPage({ product: propProduct }) {
               {detailsOpen.information && (
                 <span
                   id="products_info_picto"
-                  dangerouslySetInnerHTML={{ __html: product.composition }}
+                  dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(product.composition) }}
                 />
               )}
             </div>

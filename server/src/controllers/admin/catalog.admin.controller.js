@@ -6,7 +6,7 @@ async function createCategory(req, res) {
     const category = await categoriesService.createCategory(req.body)
     res.status(201).json(category)
   } catch (err) {
-    console.error('Error creating category:', err)
+    req.log.error('Error creating category: ' + err.message)
     res.status(500).json({ error: 'Failed to create category' })
   }
 }
@@ -16,7 +16,7 @@ async function createBrand(req, res) {
     const brand = await brandsService.createBrand(req.body)
     res.status(201).json(brand)
   } catch (err) {
-    console.error('Error creating brand:', err)
+    req.log.error('Error creating brand: ' + err.message)
     res.status(500).json({ error: 'Failed to create brand' })
   }
 }

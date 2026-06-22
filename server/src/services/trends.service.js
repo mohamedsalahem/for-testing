@@ -1,4 +1,5 @@
 const prisma = require('../db/prisma')
+const { AppError } = require('../utils/AppError')
 
 async function getAll() {
   return prisma.trend.findMany({
@@ -9,7 +10,7 @@ async function getAll() {
 async function getById(id) {
   const trend = await prisma.trend.findUnique({ where: { id } })
   if (!trend) {
-    throw Object.assign(new Error('Trend not found'), { status: 404 })
+    throw new AppError('Trend not found', 404)
   }
   return trend
 }

@@ -5,7 +5,7 @@ async function getWishlist(req, res) {
     const items = await wishlistService.getWishlist(req.user.id)
     res.json(items)
   } catch (err) {
-    console.error('Error fetching wishlist:', err)
+    req.log.error('Error fetching wishlist: ' + err.message)
     res.status(500).json({ error: 'Failed to load wishlist' })
   }
 }
@@ -20,7 +20,7 @@ async function addItem(req, res) {
       if (err.code) body.code = err.code
       return res.status(err.status).json(body)
     }
-    console.error('Error adding to wishlist:', err)
+    req.log.error('Error adding to wishlist: ' + err.message)
     res.status(500).json({ error: 'Failed to add item' })
   }
 }
@@ -31,7 +31,7 @@ async function removeItem(req, res) {
     res.json(result)
   } catch (err) {
     if (err.status === 404) return res.status(404).json({ error: err.message })
-    console.error('Error removing wishlist item:', err)
+    req.log.error('Error removing wishlist item: ' + err.message)
     res.status(500).json({ error: 'Failed to remove item' })
   }
 }

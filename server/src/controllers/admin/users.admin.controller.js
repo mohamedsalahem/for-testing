@@ -2,10 +2,11 @@ const usersService = require('../../services/users.service')
 
 async function listUsers(req, res) {
   try {
-    const users = await usersService.getAllUsers()
-    res.json(users)
+    const { page, limit } = req.query
+    const result = await usersService.getAllUsers(page, limit)
+    res.json(result)
   } catch (err) {
-    console.error('Error listing users:', err)
+    req.log.error('Error listing users: ' + err.message)
     res.status(500).json({ error: 'Failed to load users' })
   }
 }

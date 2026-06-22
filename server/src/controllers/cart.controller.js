@@ -16,7 +16,7 @@ async function getCart(req, res) {
     const cart = await cartService.getCart(ident)
     res.json(cart)
   } catch (err) {
-    console.error('Error fetching cart:', err)
+    req.log.error('Error fetching cart: ' + err.message)
     res.status(500).json({ error: 'Failed to load cart' })
   }
 }
@@ -32,7 +32,7 @@ async function addItem(req, res) {
   } catch (err) {
     if (err.status === 404) return res.status(404).json({ error: err.message })
     if (err.status === 400) return res.status(400).json({ error: err.message })
-    console.error('Error adding to cart:', err)
+    req.log.error('Error adding to cart: ' + err.message)
     res.status(500).json({ error: 'Failed to add item' })
   }
 }
@@ -48,7 +48,7 @@ async function updateItem(req, res) {
   } catch (err) {
     if (err.status === 404) return res.status(404).json({ error: err.message })
     if (err.status === 400) return res.status(400).json({ error: err.message })
-    console.error('Error updating cart item:', err)
+    req.log.error('Error updating cart item: ' + err.message)
     res.status(500).json({ error: 'Failed to update item' })
   }
 }
@@ -63,7 +63,7 @@ async function removeItem(req, res) {
     res.json(result)
   } catch (err) {
     if (err.status === 404) return res.status(404).json({ error: err.message })
-    console.error('Error removing cart item:', err)
+    req.log.error('Error removing cart item: ' + err.message)
     res.status(500).json({ error: 'Failed to remove item' })
   }
 }

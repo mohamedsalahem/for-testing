@@ -5,7 +5,7 @@ async function list(req, res) {
     const trends = await trendsService.getAll()
     res.json(trends)
   } catch (err) {
-    console.error('Error fetching trends:', err)
+    req.log.error('Error fetching trends: ' + err.message)
     res.status(500).json({ error: 'Failed to load trends' })
   }
 }
@@ -16,7 +16,7 @@ async function getById(req, res) {
     res.json(trend)
   } catch (err) {
     if (err.status === 404) return res.status(404).json({ error: err.message })
-    console.error('Error fetching trend:', err)
+    req.log.error('Error fetching trend: ' + err.message)
     res.status(500).json({ error: 'Failed to load trend' })
   }
 }

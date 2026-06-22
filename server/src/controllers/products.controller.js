@@ -6,7 +6,7 @@ async function list(req, res) {
     const { products, total, page, limit } = await productsService.getProducts(req.query)
     res.json(productListToDTO(products, total, page, limit))
   } catch (err) {
-    console.error('Error listing products:', err)
+    req.log.error('Error listing products: ' + err.message)
     res.status(500).json({ error: 'Failed to load products' })
   }
 }
@@ -17,7 +17,7 @@ async function getById(req, res) {
     if (!product) return res.status(404).json({ error: 'Product not found' })
     res.json(productToDTO(product))
   } catch (err) {
-    console.error('Error fetching product:', err)
+    req.log.error('Error fetching product: ' + err.message)
     res.status(500).json({ error: 'Failed to load product' })
   }
 }
@@ -28,7 +28,7 @@ async function getBySlug(req, res) {
     if (!product) return res.status(404).json({ error: 'Product not found' })
     res.json(productToDTO(product))
   } catch (err) {
-    console.error('Error fetching product by slug:', err)
+    req.log.error('Error fetching product by slug: ' + err.message)
     res.status(500).json({ error: 'Failed to load product' })
   }
 }
@@ -38,7 +38,7 @@ async function getFeatured(req, res) {
     const products = await productsService.getFeaturedProducts()
     res.json(products.map(productToDTO))
   } catch (err) {
-    console.error('Error fetching featured products:', err)
+    req.log.error('Error fetching featured products: ' + err.message)
     res.status(500).json({ error: 'Failed to load featured products' })
   }
 }
@@ -48,7 +48,7 @@ async function getFilters(req, res) {
     const filters = await productsService.getFilters()
     res.json(filters)
   } catch (err) {
-    console.error('Error fetching filters:', err)
+    req.log.error('Error fetching filters: ' + err.message)
     res.status(500).json({ error: 'Failed to load filters' })
   }
 }
@@ -58,7 +58,7 @@ async function getRelated(req, res) {
     const products = await productsService.getRelatedProducts(req.params.id)
     res.json({ products: products.map(productToDTO) })
   } catch (err) {
-    console.error('Error fetching related products:', err)
+    req.log.error('Error fetching related products: ' + err.message)
     res.status(500).json({ error: 'Failed to load related products' })
   }
 }

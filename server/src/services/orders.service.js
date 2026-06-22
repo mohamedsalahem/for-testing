@@ -1,5 +1,10 @@
 const prisma = require('../db/prisma')
 const notificationService = require('./notification.service')
+const emailService = require('./email.service')
+const { AppError } = require('../utils/AppError')
+const { createModuleLogger } = require('../utils/logger')
+
+const log = createModuleLogger('orders')
 
 async function getOrders(userId, { page = 1, limit = 10, status, from, to } = {}) {
   page = Math.max(1, parseInt(page) || 1)
@@ -39,7 +44,7 @@ async function getOrderById(userId, orderId) {
     include: { OrderItem: true },
   })
   if (!order) {
-    throw Object.assign(new Error('Order not found'), { status: 404 })
+    throw new AppError('Order not found', 404)
   }
   return order
 }
@@ -51,12 +56,13 @@ async function getAllOrders({ page = 1, limit = 50 } = {}) {
 
   const [orders, total] = await Promise.all([
     prisma.order.findMany({
+      where: { deletedAt: null },
       orderBy: { createdAt: 'desc' },
       skip,
       take: limit,
       include: { OrderItem: true, User: { select: { id: true, email: true, firstName: true, lastName: true } } },
     }),
-    prisma.order.count(),
+    prisma.order.count({ where: { deletedAt: null } }),
   ])
   return { orders, pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } }
 }
@@ -67,7 +73,7 @@ async function getOrderByIdAdmin(orderId) {
     include: { OrderItem: true, User: { select: { id: true, email: true, firstName: true, lastName: true } } },
   })
   if (!order) {
-    throw Object.assign(new Error('Order not found'), { status: 404 })
+    throw new AppError('Order not found', 404)
   }
   return order
 }
@@ -83,24 +89,46 @@ const ALLOWED_TRANSITIONS = {
 }
 
 async function updateOrderStatus(orderId, status) {
-  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { User: true } })
+  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { User: true, OrderItem: true } })
   if (!order) {
-    throw Object.assign(new Error('Order not found'), { status: 404 })
+    throw new AppError('Order not found', 404)
   }
   if (!status || typeof status !== 'string' || !VALID_STATUSES.includes(status)) {
-    throw Object.assign(new Error(`Invalid status. Must be one of: ${VALID_STATUSES.join(', ')}`), { status: 400 })
+    throw new AppError(`Invalid status. Must be one of: ${VALID_STATUSES.join(', ')}`, 400)
   }
   const allowed = ALLOWED_TRANSITIONS[order.status]
   if (!allowed || !allowed.includes(status)) {
-    throw Object.assign(new Error('Invalid order status transition'), { code: 'INVALID_STATUS', status: 400 })
+    throw new AppError('Invalid order status transition', 400, 'INVALID_STATUS')
   }
-  const updated = await prisma.order.update({
-    where: { id: orderId },
-    data: { status },
-    include: { OrderItem: true },
+
+  const updated = await prisma.$transaction(async (tx) => {
+    if (status === 'cancelled') {
+      for (const item of order.OrderItem) {
+        if (item.productId) {
+          await tx.product.update({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity } },
+          })
+        }
+      }
+    }
+
+    return tx.order.update({
+      where: { id: orderId },
+      data: { status },
+      include: { OrderItem: true },
+    })
   })
 
   notificationService.sendOrderStatusUpdate({ id: order.userId }, updated)
+
+  if (order.User && order.User.email) {
+    emailService.sendEmail({
+      to: order.User.email,
+      subject: `Order #${order.id} Status Updated - Family Spirit`,
+      html: `<p>Hi ${order.User.firstName || 'there'},</p><p>Your order <strong>#${order.id}</strong> status has been updated to <strong>${status}</strong>.</p>`,
+    }).catch((e) => log.error('[EMAIL] Failed to send status update:', e.message))
+  }
 
   return updated
 }

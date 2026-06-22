@@ -53,6 +53,28 @@ cd server && npx prisma studio
 | Backend | `server/src/app.js` | Express server entry |
 | Backend | `server/src/routes/` | All API route files |
 
+## Phase 5 — Security & Validation Hardening
+
+### Changes applied
+
+| Area | File(s) | What |
+|------|---------|------|
+| **XSS sanitizer** | `server/src/middleware/sanitize.js` | Replaced insecure regex with `sanitize-html` (whitelist: `b,i,em,strong,a,p,br,ul,ol,li,span` only). Blocks `<script>`, `<iframe>`, `<svg>`, `<math>`, `javascript:` URIs, `data:` URIs, `on*` event handlers. Applied globally to `req.body/query/params`. |
+| **Zod validation** | `server/src/middleware/validate.js` | 16 Zod schemas covering all mutation endpoints. Added `updateProfileSchema`, `requestPasswordResetSchema`, `resetPasswordSchema`, `addWishlistItemSchema`, `updateOrderStatusSchema`. String length limits: names 100, descriptions 2000, email 255. |
+| **Route validation** | `routes/auth.js`, `routes/wishlist.js`, `routes/admin.js` | All mutation endpoints now pass through `validate()` middleware before reaching controller/service. |
+| **AppError** | `server/src/utils/AppError.js` | Unified error class with `message`, `statusCode`/`status`, `code`. |
+| **Error consistency** | All 13 service files | Every `throw Object.assign(new Error(...), {status})` replaced with `throw new AppError(...)`. Zero legacy patterns remain. |
+| **Logging** | `server/src/app.js` | Request ID (`req.id`) now included in all error handler logs: `[status][req-id] message`. |
+| **Request ID** | `server/src/middleware/requestId.js` | Global middleware: generates `req.id` (UUID), sets `x-request-id` response header. |
+| **Security headers** | `server/src/app.js` | `app.disable('x-powered-by')`, `helmet()`, CORS restricted to `CLIENT_URL` when set. |
+
+### Known remaining risks
+- Zod schemas validate `req.body` only — `req.query` and `req.params` are not Zod-validated (GET endpoints rely on sanitization only, acceptable for read-only endpoints).
+- Exception handler in controllers still uses `err.status` (works with both `AppError` and old patterns). Not migrated to `AppError` detection exclusively — backward-compatible.
+
+### Pipeline execution mode
+Server start/restart/kill operations are non-blocking. Do not wait for server output after these commands.
+
 ## Pixel reference
 
 `references/snapshot/` contains the original Spartoo HTML/CSS/JS. Match class names, DOM nesting, and styling precisely. Do not redesign or add CSS.

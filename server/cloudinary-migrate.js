@@ -6,23 +6,40 @@ const path = require('path')
 
 require('dotenv').config()
 
-// ── Cloudinary config (credentials inline per onboarding requirements) ──
+// ── Cloudinary config from environment ──
+const {
+  CLOUDINARY_CLOUD_NAME,
+  CLOUDINARY_API_KEY,
+  CLOUDINARY_API_SECRET,
+} = process.env
+
+if (!CLOUDINARY_CLOUD_NAME || !CLOUDINARY_API_KEY || !CLOUDINARY_API_SECRET) {
+  console.error('Cloudinary credentials are required: CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET')
+  process.exit(1)
+}
+
 cloudinary.config({
-  cloud_name: 'dal4dijej',
-  api_key: '795429946534328',
-  api_secret: 'DC6wjGui4hy503yCmeWg8AZjc2c'
+  cloud_name: CLOUDINARY_CLOUD_NAME,
+  api_key: CLOUDINARY_API_KEY,
+  api_secret: CLOUDINARY_API_SECRET,
 })
 
 const connectionString = process.env.DATABASE_URL
 if (!connectionString) throw new Error('DATABASE_URL required')
 const url = new URL(connectionString)
+const sslMode = url.searchParams.get('ssl-mode') || url.searchParams.get('sslmode')
+const sslConfig = sslMode === 'require' || !sslMode
+  ? {}
+  : sslMode === 'disabled'
+    ? false
+    : {}
 const config = {
   host: url.hostname,
   port: Number(url.port) || 3306,
   user: decodeURIComponent(url.username),
   password: decodeURIComponent(url.password),
   database: url.pathname.replace(/^\//, ''),
-  ssl: { rejectUnauthorized: false },
+  ssl: sslConfig,
   connectTimeout: 5000,
 }
 const adapter = new PrismaMariaDb(config, {})

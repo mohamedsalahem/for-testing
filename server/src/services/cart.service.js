@@ -1,10 +1,11 @@
 const prisma = require('../db/prisma')
 const crypto = require('crypto')
+const { AppError } = require('../utils/AppError')
 
 function cartWhere(ident) {
   if (ident.userId) return { userId: ident.userId }
   if (ident.guestId) return { guestId: ident.guestId }
-  throw Object.assign(new Error('userId or guestId required'), { status: 400 })
+  throw new AppError('userId or guestId required', 400)
 }
 
 function cartCreateData(ident) {
@@ -32,17 +33,17 @@ async function getCart(ident) {
 
 async function addItem(ident, { productId, size, color, quantity }) {
   if (!productId || typeof productId !== 'string') {
-    throw Object.assign(new Error('productId is required'), { status: 400 })
+    throw new AppError('productId is required', 400)
   }
   const qty = !quantity ? 1 : (Number.isFinite(quantity) && quantity > 0 ? Math.floor(quantity) : NaN)
   if (!Number.isFinite(qty)) {
-    throw Object.assign(new Error('quantity must be a positive integer'), { status: 400 })
+    throw new AppError('quantity must be a positive integer', 400)
   }
   if (size !== undefined && size !== null && typeof size !== 'string') {
-    throw Object.assign(new Error('size must be a string'), { status: 400 })
+    throw new AppError('size must be a string', 400)
   }
   if (color !== undefined && color !== null && typeof color !== 'string') {
-    throw Object.assign(new Error('color must be a string'), { status: 400 })
+    throw new AppError('color must be a string', 400)
   }
 
   const cart = await getCart(ident)
@@ -52,17 +53,26 @@ async function addItem(ident, { productId, size, color, quantity }) {
   })
 
   if (!product) {
-    throw Object.assign(new Error('Product not found'), { status: 404 })
+    throw new AppError('Product not found', 404)
   }
 
   const existingItem = cart.CartItem.find(
     item => item.productId === productId && item.size === size && item.color === color
   )
 
+  const totalQty = existingItem ? existingItem.quantity + qty : qty
+  if (product.stock != null && product.stock < totalQty) {
+    throw new AppError(
+      `Insufficient stock for "${product.name}". Available: ${product.stock}, requested: ${totalQty}`,
+      400,
+      'STOCK_CONFLICT'
+    )
+  }
+
   if (existingItem) {
     return prisma.cartItem.update({
       where: { id: existingItem.id },
-      data: { quantity: existingItem.quantity + qty },
+      data: { quantity: totalQty },
     })
   }
 
@@ -87,13 +97,26 @@ async function addItem(ident, { productId, size, color, quantity }) {
 
 async function updateItem(ident, itemId, { quantity }) {
   if (quantity === undefined || !Number.isFinite(quantity) || quantity < 1) {
-    throw Object.assign(new Error('quantity must be a positive integer'), { status: 400 })
+    throw new AppError('quantity must be a positive integer', 400)
   }
 
   const cart = await getCart(ident)
   const item = cart.CartItem.find(i => i.id === itemId)
   if (!item) {
-    throw Object.assign(new Error('Cart item not found'), { status: 404 })
+    throw new AppError('Cart item not found', 404)
+  }
+
+  const product = await prisma.product.findUnique({
+    where: { id: item.productId },
+    select: { stock: true, name: true },
+  })
+
+  if (product && product.stock != null && product.stock < Math.floor(quantity)) {
+    throw new AppError(
+      `Insufficient stock for "${product.name}". Available: ${product.stock}, requested: ${Math.floor(quantity)}`,
+      400,
+      'STOCK_CONFLICT'
+    )
   }
 
   await prisma.cartItem.update({
@@ -109,7 +132,7 @@ async function removeItem(ident, itemId) {
   const cart = await getCart(ident)
   const item = cart.CartItem.find(i => i.id === itemId)
   if (!item) {
-    throw Object.assign(new Error('Cart item not found'), { status: 404 })
+    throw new AppError('Cart item not found', 404)
   }
 
   await prisma.cartItem.delete({ where: { id: itemId } })

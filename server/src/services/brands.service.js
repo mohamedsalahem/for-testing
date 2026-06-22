@@ -1,5 +1,6 @@
 const prisma = require('../db/prisma')
 const crypto = require('crypto')
+const { AppError } = require('../utils/AppError')
 
 async function getAllBrands() {
   return prisma.brand.findMany({
@@ -43,10 +44,10 @@ async function getBrandsBySegment(segment) {
 
 async function createBrand(data) {
   if (!data.name || typeof data.name !== 'string' || !data.name.trim()) {
-    throw Object.assign(new Error('Brand name is required'), { status: 400 })
+    throw new AppError('Brand name is required', 400)
   }
   if (!data.slug || typeof data.slug !== 'string' || !data.slug.trim()) {
-    throw Object.assign(new Error('Brand slug is required'), { status: 400 })
+    throw new AppError('Brand slug is required', 400)
   }
   return prisma.brand.create({
     data: {

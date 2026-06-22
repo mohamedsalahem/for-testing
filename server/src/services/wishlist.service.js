@@ -1,4 +1,5 @@
 const prisma = require('../db/prisma')
+const { AppError } = require('../utils/AppError')
 
 async function getWishlist(userId) {
   const items = await prisma.wishlistItem.findMany({
@@ -29,12 +30,12 @@ async function getWishlist(userId) {
 
 async function addItem(userId, { productId }) {
   if (!productId || typeof productId !== 'string' || !productId.trim()) {
-    throw Object.assign(new Error('Invalid productId'), { code: 'INVALID_PRODUCT', status: 400 })
+    throw new AppError('Invalid productId', 400, 'INVALID_PRODUCT')
   }
 
   const product = await prisma.product.findUnique({ where: { id: productId }, select: { id: true } })
   if (!product) {
-    throw Object.assign(new Error('Product not found'), { status: 404 })
+    throw new AppError('Product not found', 404)
   }
 
   const existing = await prisma.wishlistItem.findFirst({
@@ -58,7 +59,7 @@ async function removeItem(userId, itemId) {
   })
 
   if (!item) {
-    throw Object.assign(new Error('Wishlist item not found'), { status: 404 })
+    throw new AppError('Wishlist item not found', 404)
   }
 
   await prisma.wishlistItem.delete({ where: { id: itemId } })

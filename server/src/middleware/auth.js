@@ -5,6 +5,24 @@ if (!JWT_SECRET) {
   throw new Error('JWT_SECRET environment variable is required')
 }
 
+if (process.env.NODE_ENV !== 'test') {
+  const INSECURE_PLACEHOLDERS = [
+    'your-production-jwt-secret-here-change-me',
+    'your-production-jwt-secret',
+    'changeme',
+    'secret',
+    'test-secret',
+    'test-jwt-secret-do-not-use-in-production',
+  ]
+
+  if (INSECURE_PLACEHOLDERS.includes(JWT_SECRET.trim().toLowerCase())) {
+    console.error(`[FATAL] JWT_SECRET is set to an insecure placeholder value: "${JWT_SECRET}"`)
+    console.error('[FATAL] Generate a cryptographically strong secret and set it in your environment.')
+    console.error('[FATAL] Example: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"')
+    process.exit(1)
+  }
+}
+
 function authenticate(req, res, next) {
   const header = req.headers.authorization
   if (!header || !header.startsWith('Bearer ')) {

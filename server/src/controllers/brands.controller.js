@@ -11,7 +11,7 @@ async function list(req, res) {
     }
     res.json(brands)
   } catch (err) {
-    console.error('Error listing brands:', err)
+    req.log.error('Error listing brands: ' + err.message)
     res.status(500).json({ error: 'Failed to load brands' })
   }
 }
@@ -21,7 +21,7 @@ async function getFeatured(req, res) {
     const brands = await brandsService.getFeaturedBrands()
     res.json(brands)
   } catch (err) {
-    console.error('Error fetching featured brands:', err)
+    req.log.error('Error fetching featured brands: ' + err.message)
     res.status(500).json({ error: 'Failed to load featured brands' })
   }
 }
@@ -32,7 +32,7 @@ async function getBySlug(req, res) {
     if (!brand) return res.status(404).json({ error: 'Brand not found' })
     res.json(brand)
   } catch (err) {
-    console.error('Error fetching brand:', err)
+    req.log.error('Error fetching brand: ' + err.message)
     res.status(500).json({ error: 'Failed to load brand' })
   }
 }
