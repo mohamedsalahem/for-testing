@@ -388,6 +388,23 @@ function AdvancedFilters({ activeFilters, onFilterChange }) {
             <a className="ui-slider-handle ui-state-default ui-corner-all" href="#" style={{ left: '0%' }}></a>
             <a className="ui-slider-handle ui-state-default ui-corner-all" href="#" style={{ left: '100%' }}></a>
           </div>
+          <div style={{ padding: '4px 8px', display: 'flex', gap: '4px', alignItems: 'center' }}>
+            <input
+              type="number"
+              placeholder="Min $"
+              value={activeFilters.minPrice ?? ''}
+              onChange={e => onFilterChange({ ...activeFilters, minPrice: e.target.value === '' ? null : Number(e.target.value), page: 1 })}
+              style={{ width: '55px', padding: '2px 4px', fontSize: '11px', border: '1px solid #ccc' }}
+            />
+            <span style={{ fontSize: '11px' }}>-</span>
+            <input
+              type="number"
+              placeholder="Max $"
+              value={activeFilters.maxPrice ?? ''}
+              onChange={e => onFilterChange({ ...activeFilters, maxPrice: e.target.value === '' ? null : Number(e.target.value), page: 1 })}
+              style={{ width: '55px', padding: '2px 4px', fontSize: '11px', border: '1px solid #ccc' }}
+            />
+          </div>
         </li>
       </div>
 

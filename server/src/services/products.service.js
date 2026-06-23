@@ -33,8 +33,27 @@ function buildWhereClause(filters) {
     if (filters.minPrice) where.price.gte = parseFloat(filters.minPrice)
     if (filters.maxPrice) where.price.lte = parseFloat(filters.maxPrice)
   }
+  if (filters.size) {
+    where.size = { contains: filters.size }
+  }
+  if (filters.color) {
+    where.color = { contains: filters.color, mode: 'insensitive' }
+  }
   if (filters.isNew === 'true') where.isNew = true
   if (filters.isEco === 'true') where.isEco = true
+  if (filters.onSale === 'true') where.compareAtPrice = { not: null }
+  if (filters.collection) {
+    where.Category = { ...where.Category, name: { contains: filters.collection, mode: 'insensitive' } }
+  }
+  if (filters.trends) {
+    where.Category = { ...where.Category, name: { contains: filters.trends, mode: 'insensitive' } }
+  }
+  if (filters.seller) {
+    where.Brand = { ...where.Brand, name: { contains: filters.seller, mode: 'insensitive' } }
+  }
+  if (filters.ethical === 'true') {
+    where.isEco = true
+  }
 
   return where
 }
@@ -46,11 +65,21 @@ function buildOrderBy(sort) {
     case 'name_asc': return { name: 'asc' }
     case 'name_desc': return { name: 'desc' }
     case 'newest': return { createdAt: 'desc' }
+    case 'discount_desc':
+    case 'discountDesc': return { compareAtPrice: 'desc', price: 'asc' }
+    case 'pertinence':
     default: return { createdAt: 'desc' }
   }
 }
 
 async function getProducts(filters) {
+  if (filters.budget === 'inf') {
+    filters.minPrice = 0
+    filters.maxPrice = 70
+  } else if (filters.budget === 'sup') {
+    filters.minPrice = 70
+  }
+
   const page = Math.max(1, parseInt(filters.page) || 1)
   const limit = Math.min(100, Math.max(1, parseInt(filters.limit) || 20))
   const skip = (page - 1) * limit
@@ -73,6 +102,19 @@ async function getProducts(filters) {
     }
     if (filters.isNew === 'true') whereNoSearch.isNew = true
     if (filters.isEco === 'true') whereNoSearch.isEco = true
+    if (filters.onSale === 'true') whereNoSearch.compareAtPrice = { not: null }
+    if (filters.collection) {
+      whereNoSearch.Category = { ...whereNoSearch.Category, name: { contains: filters.collection, mode: 'insensitive' } }
+    }
+    if (filters.trends) {
+      whereNoSearch.Category = { ...whereNoSearch.Category, name: { contains: filters.trends, mode: 'insensitive' } }
+    }
+    if (filters.seller) {
+      whereNoSearch.Brand = { ...whereNoSearch.Brand, name: { contains: filters.seller, mode: 'insensitive' } }
+    }
+    if (filters.ethical === 'true') {
+      whereNoSearch.isEco = true
+    }
 
     const [nameMatches, otherMatches] = await Promise.all([
       prisma.product.findMany({

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { getHomeCarousels, getHomeBrands } from '../api/home'
 import { useCarousel } from '../hooks/useCarousel'
 import LazyImage from '../components/LazyImage'
@@ -50,19 +51,20 @@ function InfluencerCard({ inf }) {
 }
 
 function TrendCard({ trend }) {
+  const navigate = useNavigate()
   return (
     <div>
-      <a href={`/trends/${trend.id}`}>
+      <Link to={`/trends/${trend.id}`}>
         <picture>
           <source media="(max-width:699px)" srcSet={trend.image} />
           <LazyImage src={trend.image} alt={trend.title} width="313" height="400" />
         </picture>
-      </a>
-      <div className="home_tendance_text dark" onClick={() => { window.location.href = `/trends/${trend.id}` }}>
+      </Link>
+      <div className="home_tendance_text dark" onClick={() => { navigate(`/trends/${trend.id}`) }}>
         <div className="home_tendance_text_subtitle">{trend.title}</div>
         <div className="home_tendance_buttons">
           <div>
-            <a href={`/trends/${trend.id}`}>Shop <i className="icon-flecheDroite"></i></a>
+            <Link to={`/trends/${trend.id}`}>Shop <i className="icon-flecheDroite"></i></Link>
           </div>
         </div>
       </div>
@@ -90,7 +92,7 @@ function HeroBanner({ banner }) {
           {banner.imageMobile && (
             <source media="(max-width:699px)" srcSet={banner.imageMobile} type="image/webp" />
           )}
-          {banner.image && <img src={banner.image} width="1920" height="600" alt={banner.title} />}
+          {banner.image && <img src={banner.image} width="1920" height="600" alt={banner.title} onError={(e) => { e.target.style.display = 'none' }} />}
         </picture>
       </a>
       <div className="home_bloc_large_text" onClick={() => { window.location.href = banner.link }}>
@@ -134,16 +136,16 @@ function HomePage() {
 
   return (
     <div id="homeContent">
-      <div className="home_focus tendance_home">
+      {influencers.length > 0 && <div className="home_focus tendance_home">
         <div className="home_title">Fashion as seen by</div>
         <CarouselWrapper>
           {influencers.map((inf) => (
             <InfluencerCard key={inf.id} inf={inf} />
           ))}
         </CarouselWrapper>
-      </div>
+      </div>}
 
-      <div className="home_focus tendance_home">
+      {trends.length > 0 && <div className="home_focus tendance_home">
         <div className="home_title">Inspirations</div>
         <CarouselWrapper>
           {trends.map((trend) => (
@@ -159,7 +161,7 @@ function HomePage() {
             </div>
           </div>
         </CarouselWrapper>
-      </div>
+      </div>}
 
       <HeroBanner banner={{
         image: '/images/home_sacs.webp',
@@ -171,11 +173,11 @@ function HomePage() {
         link: '/bags',
       }} />
 
-      <HomeSection title="Last viewed items - Shoes" id="carousel_8">
+      {carouselProducts.length > 0 && <HomeSection title="New Products - Shoes" id="carousel_8">
         {carouselProducts.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
-      </HomeSection>
+      </HomeSection>}
 
       <HeroBanner banner={{
         image: '/images/home_brand_940.webp',
@@ -187,14 +189,14 @@ function HomePage() {
         link: '/Dream-in-Green-b940.php',
       }} />
 
-      <div className="home_op_bg_carousel_marques">
+      {brands.length > 0 && <div className="home_op_bg_carousel_marques">
         <div className="home_title">Latest Brands</div>
         <CarouselWrapper>
           {brands.map((b, i) => (
             <BrandCard key={i} brand={b} />
           ))}
         </CarouselWrapper>
-      </div>
+      </div>}
 
       <HeroBanner banner={{
         image: '/images/home_brand_58890.webp',
@@ -216,14 +218,14 @@ function HomePage() {
         link: '/Moony-Mood-b551.php',
       }} />
 
-      <div className="home_op_bg_carousel_marques">
+      {brands2.length > 0 && <div className="home_op_bg_carousel_marques">
         <div className="home_title">Latest Brands</div>
         <CarouselWrapper>
           {brands2.map((b, i) => (
             <BrandCard key={i} brand={b} />
           ))}
         </CarouselWrapper>
-      </div>
+      </div>}
 
       <HeroBanner banner={{
         image: null,
@@ -235,11 +237,11 @@ function HomePage() {
         link: '/Carlington-b472.php',
       }} />
 
-      <HomeSection title="Last viewed items - Clothes" className="9" id="carousel_9">
+      {carouselClothes.length > 0 && <HomeSection title="New Products - Clothes" className="9" id="carousel_9">
         {carouselClothes.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
-      </HomeSection>
+      </HomeSection>}
 
       <div className="home_bloc_large">
         <div className="home_bloc_medium" style={{ color: '#fff' }}>

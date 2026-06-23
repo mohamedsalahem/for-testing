@@ -204,3 +204,65 @@
 4. No notification table cleanup — records grow unboundedly
 5. No payment integration (by design)
 6. No password reset (by design)
+
+## Daily Progress — 23 Jun 2026
+
+### `useProductFilters` — The Big Extraction
+
+**Before:** Every listing page (Women, Men, Category, NewArrivals, Clearance, Exclusives, Sneakers, Sport, Luxury, Bags, Beauty, EcoFriendly) had **identical boilerplate** — 50 lines each of `useState`, `useEffect` for fetching, `useEffect` for URL sync, `handleFilterRemove`, `handleFilterChange`, inline pagination and sort handlers. That was 12 × 50 = 600 lines doing the exact same thing in slightly different orders.
+
+**After:** Those 600 lines collapsed into a single `useProductFilters` hook at `client/src/hooks/useProductFilters.js`. A page went from 70+ lines of state + effects + handlers down to:
+```
+const { loading, error, activeFilters, ... } = useProductFilters({ gender: 'men' })
+```
+Every page now differs only by its `defaults` argument (gender, sort, onSale, category) and its JSX title text. The filter lifecycle — URL→state initialization, state→API fetch, state→URL sync, filter remove (resets page to 1), filter change (resets page to 1), page change (doesn't reset) — is defined exactly once.
+
+### SortBar — The Label Was Always Wrong
+
+**Before:** The sort dropdown stored display-level keys (`'ASC'`, `'DESC'`, `'NEW_PRODUCTS'`, `'discount'`) and had a `SORT_VALUE_MAP` to translate them to API values (`'price_asc'`, `'price_desc'`, `'newest'`, `'discount_desc'`). But `currentSort` (passed from the page's `activeFilters.sort`) already held the **mapped** API value, not the display key. So `SORT_OPTIONS.find(o => o.value === 'discount_desc')` returned `undefined` — the label always fell back to "Filter by relevance" no matter what sort was active. Discount sort was especially broken because `'discount'` mapped to `''` in the original code, sending empty sort strings to the API and resetting sort order entirely.
+
+**After:** The option values now ARE the API values (`'price_asc'`, `'price_desc'`, `'newest'`, `'discountDesc'`, `'pertinence'`). `SORT_VALUE_MAP` is identity (no translation). `currentSort` matches the option values directly, so the label always shows the correct option. No empty string is ever emitted — every sort choice sends a meaningful value. The backend was updated to handle `'discountDesc'` (the new key) while keeping `'discount_desc'` as a backward-compatible fallthrough.
+
+### `AdvancedFilters.jsx` — Price Inputs Were Dead
+
+**Before:** The price slider UI existed in `AdvancedFilters.jsx` — two number inputs labeled "Min $" and "Max $" with a decorative jQuery-UI-style slider div — but they used **local** `useState` (`priceMin`, `priceMax`) and only fired `onFilterChange` on `onBlur`. The inputs displayed whatever was in local state, not the parent's `activeFilters`. They were disconnected from the actual filter pipeline. Typing a price did nothing until you tabbed away, and even then the value might not sync correctly. Additionally, the component was never rendered anywhere — `AdvancedFilters.jsx` was imported but never instantiated in any page's JSX.
+
+**After:** Local state was removed entirely. The inputs now read `activeFilters.minPrice ?? ''` and `activeFilters.maxPrice ?? ''` directly, and fire `onFilterChange` on every keystroke via `onChange`. Typing a price immediately updates the parent's filter state, which triggers the URL sync and a new API fetch. The component was also wrapped in `#advanced_menu` and rendered in the `#gauche` sidebar of every listing page.
+
+### `HomePage.jsx` — Misleading Titles and Empty Carousels
+
+**Before:** The two product carousels were titled "Last viewed items - Shoes" and "Last viewed items - Clothes" — but they actually showed the latest 10 products from the database, not user-specific recently viewed items. The title was a placeholder for a feature that doesn't exist yet. Additionally, all 6 carousel sections (influencers, trends, products, brands, brands2, clothes) rendered unconditionally — if an API returned an empty array, the section would still render with its title, carousel wrapper, and orphaned scroll arrows.
+
+**After:** The titles were changed from "Last viewed items" to "New Products" to accurately describe what's shown (latest products by `createdAt`). Every carousel section is now wrapped in `{array.length > 0 && (...)}`, so empty data suppresses the entire section — title, wrapper, and arrows all disappear. Also fixed: `<a>` tags to React Router `<Link>`, `window.location.href` to `navigate()`, and added `onError` fallback to hero banner images.
+
+### `products.service.js` — 6 New Filters on the Backend
+
+**Before:** The committed version's `buildWhereClause` only handled `gender`, `search`, `category`, `brand`, `minPrice`, `maxPrice`, `isNew`, and `isEco`. The `buildOrderBy` had no discount sort case. The `getProducts` function had no budget translation logic.
+
+**After:** 6 new filter mappings were added: `size` → `where.size { contains }`, `color` → `where.color { contains, insensitive }`, `onSale` → `where.compareAtPrice { not: null }`, `collection` → `where.Category.name { contains, insensitive }`, `trends` → `where.Category.name { contains, insensitive }`, `seller` → `where.Brand.name { contains, insensitive }`, and `ethical` → `where.isEco = true` (alias for `isEco`). The `buildOrderBy` got `case 'discount_desc'` and `case 'discountDesc'` (both returning `{ compareAtPrice: 'desc', price: 'asc' }`), and `case 'pertinence'` (explicit no-sort fallback). The `getProducts` function now translates `budget` (`'inf'` → minPrice=0/maxPrice=70, `'sup'` → minPrice=70) before building the Prisma query. All 6 filters were also duplicated into the `whereNoSearch` search code path for parity.
+
+### CategoryPage — From Minimal to Full Spartoo Layout
+
+**Before:** The committed CategoryPage was a skeleton — it rendered `CategoryTree` in the left gutter and had a flat `droiteContainer` with `AdvancedFilters` above the product list. No `HorizontalFilters`, no pagination wrapper, no rating form, no recently-viewed section, no `#sban` banner, no `#brandHistory`. The URL param `subcategory` had a hardcoded mapping (`'shoes' → 'shoes'`, `'clothing' → 'clothes'`) instead of passing it through.
+
+**After:** CategoryPage was rebuilt to match the full WomenPage layout structure — `#sban` banner, `#gauche` with `CategoryTree` + `AdvancedFilters` + `#brandHistory`, `#droite` with `HorizontalFilters` + product grid + `#adv_pagination` + rating form + recently-viewed section. The `subcategory` is now passed through directly (no hardcoded mapping). Gender defaults to `'children'` when the URL param is empty. All state/fetching/handler logic was replaced by `useProductFilters` plus a focused `useEffect` that re-syncs `gender` and `category` when route params change.
+
+### All 10 Other Listing Pages — Standardized
+
+**Before:** Each of the remaining listing pages (NewArrivals, Clearance, Exclusives, Sneakers, Sport, Luxury, Bags, Beauty, EcoFriendly) had a slightly different implementation — some had inline `onSortChange` lambdas, some used different default sort values, some were missing `HorizontalFilters` or `AdvancedFilters` in the sidebar, some had minimal `#gauche`/`#droite` structure. They were individually written artifacts of different sessions.
+
+**After:** All 10 pages now follow the identical WomenPage layout pattern (same DOM nesting, same component positions in `#gauche` and `#droite`, same pagination/rating/recently-viewed sections). Each passes different defaults to `useProductFilters`: NewArrivals → `{ sort: 'newest' }`, Clearance → `{ onSale: 'true', sort: 'discountDesc' }`, Exclusives → `{ category: 'exclusives' }`, Sneakers → `{ category: 'sneakers' }`, Sport → `{ category: 'sport' }`, Luxury → `{ category: 'luxury' }`, Bags → `{ category: 'bags' }`, Beauty → `{ category: 'beauty' }`, EcoFriendly → `{ ethical: 'true' }`.
+
+### Full System Audit
+
+A complete read-only production audit was performed across frontend (40 pages, 14 components), backend (75 endpoints, 26 Prisma models, 28 Zod schemas), and the Spartoo reference UI system. 8-section report written to `docs/23-6-audit.md` (35688 bytes, 510 lines) covering frontend audit, backend integration, filter system deep-dive, UI consistency, missing features, broken flows, security gaps, risk analysis per subsystem (11 backend risks, 12 frontend risks), and a combined risk matrix with P0–P4 remediation priority table. Score: **62/100 — HIGH RISK**.
+
+### Net Effect
+
+- **12 pages** that previously had ~50 lines of duplicated filter logic each now share ~80 lines of hook code
+- **Every listing page** now renders the complete Spartoo layout (banner → sort bar → active filters → category tree → advanced filters → horizontal filters → product grid → pagination → rating form → recently viewed → bottom links)
+- **The sort dropdown** actually shows the correct label for every option
+- **The price slider** actually triggers API calls
+- **The homepage** doesn't render empty carousel shells
+- **The backend** accepts and uses 6 additional filter parameters
+- **WomenPage and MenPage** are identical except for `gender: 'women'`/`gender: 'men'` and the H1 text

@@ -12,6 +12,10 @@ function mapProduct(p) {
 }
 
 async function getCarousels() {
+  const clothesCategory = await prisma.category.findFirst({
+    where: { slug: { contains: 'cloth' } }
+  })
+
   const [influencers, trends, featuredProducts, clothesProducts] = await Promise.all([
     prisma.influencer.findMany(),
     prisma.trend.findMany(),
@@ -21,12 +25,14 @@ async function getCarousels() {
       take: 10,
       include: { Brand: true, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } } },
     }),
-    prisma.product.findMany({
-      where: { isVisible: true, categoryId: 'cat-clothes' },
-      orderBy: { createdAt: 'desc' },
-      take: 10,
-      include: { Brand: true, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } } },
-    }),
+    clothesCategory
+      ? prisma.product.findMany({
+          where: { isVisible: true, categoryId: clothesCategory.id },
+          orderBy: { createdAt: 'desc' },
+          take: 10,
+          include: { Brand: true, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } } },
+        })
+      : Promise.resolve([]),
   ])
 
   return {
@@ -37,11 +43,17 @@ async function getCarousels() {
   }
 }
 
-async function getBrands() {
+async function getBrands({ page = 1, limit = 20 } = {}) {
+  page = Math.max(1, parseInt(page) || 1)
+  limit = Math.min(100, Math.max(1, parseInt(limit) || 20))
+  const skip = (page - 1) * limit
+
   const [brands, homeBrands] = await Promise.all([
     prisma.brand.findMany({
       where: { isVisible: true },
       orderBy: { name: 'asc' },
+      skip,
+      take: limit,
     }),
     prisma.homeBrand.findMany({
       orderBy: { sortOrder: 'asc' },
@@ -50,14 +62,27 @@ async function getBrands() {
   return { brands, brands2: homeBrands }
 }
 
-async function getBanners() {
+async function getBanners({ page = 1, limit = 20 } = {}) {
+  page = Math.max(1, parseInt(page) || 1)
+  limit = Math.min(100, Math.max(1, parseInt(limit) || 20))
+  const skip = (page - 1) * limit
+
   return prisma.banner.findMany({
     orderBy: { sortOrder: 'asc' },
+    skip,
+    take: limit,
   })
 }
 
-async function getTrends() {
-  return prisma.trend.findMany()
+async function getTrends({ page = 1, limit = 10 } = {}) {
+  page = Math.max(1, parseInt(page) || 1)
+  limit = Math.min(100, Math.max(1, parseInt(limit) || 10))
+  const skip = (page - 1) * limit
+
+  return prisma.trend.findMany({
+    skip,
+    take: limit,
+  })
 }
 
 module.exports = { getCarousels, getBrands, getBanners, getTrends }

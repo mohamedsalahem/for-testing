@@ -1,63 +1,18 @@
-import { useState, useEffect } from 'react'
-import { getProducts } from '../api/products'
+import useProductFilters from '../hooks/useProductFilters'
 import ProductCard from '../components/ProductCard'
 import CategoryTree from '../components/CategoryTree'
 import HorizontalFilters from '../components/HorizontalFilters'
+import AdvancedFilters from '../components/AdvancedFilters'
 import SortBar from '../components/SortBar'
 import Pagination from '../components/Pagination'
 import ActiveFilters from '../components/ActiveFilters'
 
 function WomenPage() {
-  const [data, setData] = useState(null)
-  const [activeFilters, setActiveFilters] = useState({
-    gender: 'women',
-    category: '',
-    brand: '',
-    color: '',
-    size: '',
-    minPrice: null,
-    maxPrice: null,
-    page: 1,
-    limit: 20,
-    sort: '',
-  })
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    setLoading(true)
-    setError(null)
-
-    const params = {}
-    Object.entries(activeFilters).forEach(([k, v]) => {
-      if (v !== '' && v !== null && v !== undefined) params[k] = v
-    })
-    if (!params.page) params.page = 1
-    if (!params.limit) params.limit = 20
-
-    getProducts(params)
-      .then((result) => setData(result))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false))
-  }, [activeFilters])
-
-  function handleFilterRemove(key) {
-    setActiveFilters((prev) => ({
-      ...prev,
-      [key]: key === 'minPrice' || key === 'maxPrice' ? null : '',
-      page: 1,
-    }))
-  }
-
-  function handleFilterChange(updated) {
-    setActiveFilters((prev) => ({ ...prev, ...updated, page: 1 }))
-  }
+  const { loading, error, activeFilters, handleFilterChange, handleFilterRemove, handlePageChange, products, pagination } =
+    useProductFilters({ gender: 'women' })
 
   if (loading) return <div className="loading">Loading products...</div>
   if (error) return <div className="error">Failed to load products.</div>
-
-  const products = data?.products || []
-  const pagination = data?.pagination || { total: 0, page: 1, totalPages: 1 }
 
   return (
     <>
@@ -80,7 +35,7 @@ function WomenPage() {
           <div className="ariane_fl">
             <SortBar
               currentSort={activeFilters.sort}
-              onSortChange={(sort) => setActiveFilters((prev) => ({ ...prev, sort, page: 1 }))}
+              onSortChange={(sort) => handleFilterChange({ sort })}
               totalProducts={pagination.total}
             />
           </div>
@@ -94,6 +49,12 @@ function WomenPage() {
       <div id="gauche" style={{ overflow: 'hidden' }}>
         <div className="srub">
           <CategoryTree
+            activeFilters={activeFilters}
+            onFilterChange={handleFilterChange}
+          />
+        </div>
+        <div id="advanced_menu">
+          <AdvancedFilters
             activeFilters={activeFilters}
             onFilterChange={handleFilterChange}
           />
@@ -132,7 +93,7 @@ function WomenPage() {
           <Pagination
             page={pagination.page}
             totalPages={pagination.totalPages}
-            onPageChange={(page) => setActiveFilters((prev) => ({ ...prev, page }))}
+            onPageChange={(page) => handlePageChange(page)}
           />
         </div>
 

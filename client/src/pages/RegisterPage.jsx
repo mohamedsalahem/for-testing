@@ -1,8 +1,9 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { useAppDispatch } from '../context/AppContext'
+import { useApp, useAppDispatch } from '../context/AppContext'
 import { registerUser, googleLogin } from '../api/auth'
 import { getCart } from '../api/cart'
+import { addToWishlist } from '../api/wishlist'
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 
@@ -70,6 +71,7 @@ function PasswordStrength({ password }) {
 }
 
 function RegisterPage() {
+  const { wishlist } = useApp()
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
@@ -146,6 +148,12 @@ function RegisterPage() {
       }))
       dispatch({ type: 'SET_CART', payload: merged })
       localStorage.setItem('cart', JSON.stringify(merged))
+    } catch {}
+    try {
+      for (const item of wishlist) {
+        await addToWishlist(item.id)
+      }
+      dispatch({ type: 'SET_WISHLIST', payload: [] })
     } catch {}
     navigate(redirectTo, { replace: true })
   }
@@ -241,6 +249,12 @@ function RegisterPage() {
         }))
         dispatch({ type: 'SET_CART', payload: merged })
         localStorage.setItem('cart', JSON.stringify(merged))
+      } catch {}
+      try {
+        for (const item of wishlist) {
+          await addToWishlist(item.id)
+        }
+        dispatch({ type: 'SET_WISHLIST', payload: [] })
       } catch {}
       navigate(redirectTo, { replace: true })
     } catch (err) {

@@ -1,8 +1,9 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { getProductBySlug, getRelatedProducts } from '../api/products'
 import { useApp, useAppDispatch } from '../context/AppContext'
 import { addToCart as apiAddToCart } from '../api/cart'
+import { addToWishlist, removeWishlistItem } from '../api/wishlist'
 import LazyImage from '../components/LazyImage'
 import DOMPurify from 'dompurify'
 
@@ -11,7 +12,7 @@ const PHOTO_LETTERS = ['A', 'B', 'C', 'D', 'E']
 function ProductDetailPage({ product: propProduct }) {
   const { slug } = useParams()
   const dispatch = useAppDispatch()
-  const { cart, wishlist } = useApp()
+  const { cart, wishlist, user } = useApp()
 
   const [product, setProduct] = useState(propProduct || null)
   const [loading, setLoading] = useState(!propProduct)
@@ -20,6 +21,7 @@ function ProductDetailPage({ product: propProduct }) {
   const [activeSlide, setActiveSlide] = useState(0)
   const [relatedProducts, setRelatedProducts] = useState([])
   const [detailsOpen, setDetailsOpen] = useState({})
+  const [actionError, setActionError] = useState(null)
 
   const swipeRef = useRef(null)
   const touchStartX = useRef(0)
@@ -49,37 +51,72 @@ function ProductDetailPage({ product: propProduct }) {
       .finally(() => setLoading(false))
   }, [slug, propProduct])
 
-  const handleAddToCart = useCallback(() => {
+  const handleAddToCart = useCallback(async () => {
     if (!product || !selectedSize) return
-    dispatch({
-      type: 'CART_ADD',
-      payload: {
-        id: product.id + '-' + selectedSize.id,
-        productId: product.id,
-        name: product.name,
-        brandName: product.brandName,
-        price: product.price,
-        image: product.image_A || product.image,
-        size: selectedSize.name,
-        sizeId: selectedSize.id,
-      },
-    })
-    apiAddToCart(product.id, selectedSize.name, null, 1).catch(() => {})
+    setActionError(null)
+    try {
+      await apiAddToCart(product.id, selectedSize.name, null, 1)
+      dispatch({
+        type: 'CART_ADD',
+        payload: {
+          id: product.id + '-' + selectedSize.id,
+          productId: product.id,
+          name: product.name,
+          brandName: product.brandName,
+          price: product.price,
+          image: product.image_A || product.image,
+          size: selectedSize.name,
+          sizeId: selectedSize.id,
+        },
+      })
+    } catch (err) {
+      setActionError(err.message || 'Failed to add item to cart')
+    }
   }, [product, selectedSize, dispatch])
 
-  const handleWishlistToggle = useCallback(() => {
+  const handleWishlistToggle = useCallback(async () => {
     if (!product) return
-    dispatch({
-      type: 'WISHLIST_TOGGLE',
-      payload: {
-        id: product.id,
-        name: product.name,
-        brandName: product.brandName,
-        price: product.price,
-        image: product.image_A || product.image,
-      },
-    })
-  }, [product, dispatch])
+    setActionError(null)
+    const productId = product.id
+    const exists = wishlist.some((item) => item.id === productId)
+    try {
+      if (user) {
+        if (exists) {
+          const wishlistItem = wishlist.find((item) => item.id === productId)
+          const wishlistItemId = wishlistItem?.wishlistItemId
+          if (wishlistItemId) {
+            await removeWishlistItem(wishlistItemId)
+          }
+        } else {
+          const result = await addToWishlist(productId)
+          dispatch({
+            type: 'WISHLIST_TOGGLE',
+            payload: {
+              id: product.id,
+              wishlistItemId: result?.id,
+              name: product.name,
+              brandName: product.brandName,
+              price: product.price,
+              image: product.image_A || product.image,
+            },
+          })
+          return
+        }
+      }
+      dispatch({
+        type: 'WISHLIST_TOGGLE',
+        payload: {
+          id: product.id,
+          name: product.name,
+          brandName: product.brandName,
+          price: product.price,
+          image: product.image_A || product.image,
+        },
+      })
+    } catch (err) {
+      setActionError(err.message || 'Failed to update wishlist')
+    }
+  }, [product, wishlist, user, dispatch])
 
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX
@@ -315,6 +352,7 @@ function ProductDetailPage({ product: propProduct }) {
               <i className="icon-panier"></i>&nbsp;&nbsp;Add to shopping bag
             </button>
           </div>
+          {actionError && <div style={{ color: '#c30040', fontSize: '13px', marginTop: '0.5rem' }}>{actionError}</div>}
         </form>
 
         <div style={{ display: 'none' }} id="expedition_time_div"></div>

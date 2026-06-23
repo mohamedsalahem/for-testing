@@ -1,11 +1,43 @@
 import { Link } from 'react-router-dom'
+import { useApp, useAppDispatch } from '../context/AppContext'
+import { addToWishlist, removeWishlistItem } from '../api/wishlist'
 import LazyImage from './LazyImage'
 
 function ProductCard({ product }) {
+  const { user, wishlist } = useApp()
+  const dispatch = useAppDispatch()
+
   const hasDiscount = product.originalPrice && product.price < product.originalPrice
   const discountPercent = hasDiscount
     ? Math.round((1 - product.price / product.originalPrice) * 100)
     : null
+
+  const isInWishlist = wishlist?.some((item) => item.id === product.id)
+
+  async function handleWishlistToggle(e) {
+    e.stopPropagation()
+    try {
+      if (user) {
+        if (isInWishlist) {
+          const wishlistItem = wishlist?.find((item) => item.id === product.id)
+          const wishlistItemId = wishlistItem?.wishlistItemId
+          if (wishlistItemId) {
+            await removeWishlistItem(wishlistItemId)
+          }
+        } else {
+          const result = await addToWishlist(product.id)
+          dispatch({
+            type: 'WISHLIST_TOGGLE',
+            payload: { ...product, wishlistItemId: result?.id },
+          })
+          return
+        }
+      }
+      dispatch({ type: 'WISHLIST_TOGGLE', payload: product })
+    } catch (err) {
+      console.error('Wishlist toggle failed:', err)
+    }
+  }
 
   return (
     <>
@@ -28,10 +60,10 @@ function ProductCard({ product }) {
         </Link>
         <div
           id={`icon-coeur${product.id}`}
-          className=""
-          onClick={() => {}}
+          className={isInWishlist ? 'active' : ''}
+          onClick={handleWishlistToggle}
         >
-          <i className="icon-coeur"></i><br />
+          <i className={'icon-coeur' + (isInWishlist ? '-plein' : '')}></i><br />
           <span id={`save_${product.id}`}>Save</span>
         </div>
         <div id={`zoom_color_list${product.id}`} className="zoom_color_list"></div>
@@ -89,11 +121,11 @@ function ProductCard({ product }) {
           )}
         </div>
         <div
-          className="vignette-bas-wishlist"
+          className={`vignette-bas-wishlist${isInWishlist ? ' active' : ''}`}
           id={`icon-coeur${product.id}`}
-          onClick={() => {}}
+          onClick={handleWishlistToggle}
         >
-          <i className="icon-coeur"></i>
+          <i className={'icon-coeur' + (isInWishlist ? '-plein' : '')}></i>
         </div>
       </div>
     </>

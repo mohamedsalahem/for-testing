@@ -9,7 +9,10 @@ function ProductsPage() {
 
   useEffect(() => {
     getProducts()
-      .then(setProducts)
+      .then((data) => {
+        const items = Array.isArray(data) ? data : (data?.products || [])
+        setProducts(items)
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false))
   }, [])

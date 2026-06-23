@@ -1,4 +1,5 @@
 const cartService = require('../services/cart.service')
+const { cartToDTO } = require('../dto/cart.dto')
 
 function cartIdent(req) {
   if (req.user) return { userId: req.user.id }
@@ -14,7 +15,7 @@ async function getCart(req, res) {
       return res.json({ id: null, CartItem: [] })
     }
     const cart = await cartService.getCart(ident)
-    res.json(cart)
+    res.json(cartToDTO(cart))
   } catch (err) {
     req.log.error('Error fetching cart: ' + err.message)
     res.status(500).json({ error: 'Failed to load cart' })

@@ -1,4 +1,5 @@
 const authService = require('../services/auth.service')
+const { userToDTO } = require('../dto/user.dto')
 const { createLogger } = require('../utils/logger')
 
 async function register(req, res) {
@@ -9,7 +10,7 @@ async function register(req, res) {
     res.status(201).json({
       token: result.token,
       refreshToken: result.refreshToken,
-      user: { id: result.user.id, email: result.user.email, firstName: result.user.firstName, lastName: result.user.lastName, address: result.user.address },
+      user: userToDTO(result.user),
     })
   } catch (err) {
     if (err.status === 400) return res.status(400).json({ error: err.message })
@@ -27,7 +28,7 @@ async function login(req, res) {
     res.json({
       token: result.token,
       refreshToken: result.refreshToken,
-      user: { id: result.user.id, email: result.user.email, firstName: result.user.firstName, lastName: result.user.lastName, address: result.user.address },
+      user: userToDTO(result.user),
     })
   } catch (err) {
     if (err.status === 400) return res.status(400).json({ error: err.message })
@@ -45,7 +46,7 @@ async function googleLogin(req, res) {
     res.json({
       token: result.token,
       refreshToken: result.refreshToken,
-      user: { id: result.user.id, email: result.user.email, firstName: result.user.firstName, lastName: result.user.lastName, address: result.user.address },
+      user: userToDTO(result.user),
     })
   } catch (err) {
     if (err.status === 401) return res.status(401).json({ error: err.message })
@@ -88,7 +89,7 @@ async function getMe(req, res) {
   try {
     const user = await authService.getProfile(req.user.id)
     if (!user) return res.status(404).json({ error: 'User not found' })
-    res.json({ user: { id: user.id, email: user.email, firstName: user.firstName, lastName: user.lastName, address: user.address } })
+    res.json({ user: userToDTO(user) })
   } catch (err) {
     log.error('Error fetching profile: ' + err.message)
     res.status(500).json({ error: 'Failed to fetch profile' })
@@ -99,7 +100,7 @@ async function updateMe(req, res) {
   const log = createLogger(req)
   try {
     const user = await authService.updateProfile(req.user.id, req.body)
-    res.json({ user: { id: user.id, email: user.email, firstName: user.firstName, lastName: user.lastName, address: user.address } })
+    res.json({ user: userToDTO(user) })
   } catch (err) {
     log.error('Error updating profile: ' + err.message)
     res.status(500).json({ error: 'Failed to update profile' })

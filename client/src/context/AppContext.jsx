@@ -87,13 +87,15 @@ function appReducer(state, action) {
       return { ...state, user: action.payload }
     case 'SET_TOKEN':
       return { ...state, token: action.payload }
+    case 'SET_WISHLIST':
+      return { ...state, wishlist: action.payload }
     case 'LOGOUT':
       try {
         localStorage.removeItem('token')
         localStorage.removeItem('user')
         localStorage.removeItem('cart')
       } catch {}
-      return { ...state, token: null, user: null, cart: [] }
+      return { ...state, token: null, user: null, cart: [], wishlist: [] }
     default:
       return state
   }

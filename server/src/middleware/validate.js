@@ -236,7 +236,7 @@ function validateQuery(schema) {
 const listProductsSchema = z.object({
   page: z.coerce.number().int().positive('page must be positive').max(1000).optional().default(1),
   limit: z.coerce.number().int().positive('limit must be positive').max(200).optional().default(20),
-  sort: z.enum(['price_asc', 'price_desc', 'name_asc', 'name_desc', 'newest', 'oldest']).optional(),
+  sort: z.enum(['price_asc', 'price_desc', 'name_asc', 'name_desc', 'newest', 'oldest', 'discount_desc']).optional(),
   search: z.string().max(200).optional(),
   gender: z.string().max(20).optional(),
   category: z.string().max(50).optional(),
@@ -245,6 +245,18 @@ const listProductsSchema = z.object({
   maxPrice: z.coerce.number().min(0).max(999999).optional(),
   isNew: z.string().optional(),
   isEco: z.string().optional(),
+  onSale: z.string().optional(),
+  size: z.string().max(20).optional(),
+  color: z.string().max(50).optional(),
+  budget: z.enum(['inf', 'sup']).optional(),
+  model: z.string().max(100).optional(),
+  seller: z.string().max(50).optional(),
+  country: z.string().max(50).optional(),
+  collection: z.string().max(50).optional(),
+  toe_shape: z.string().max(50).optional(),
+  heel: z.string().max(50).optional(),
+  ethical: z.string().max(50).optional(),
+  trends: z.string().max(50).optional(),
 })
 
 const listOrdersSchema = z.object({
@@ -268,6 +280,12 @@ const getTopProductsSchema = z.object({
   limit: z.coerce.number().int().positive().max(100).optional().default(10),
 })
 
+const listCartSchema = z.object({})
+
+const listCategoriesSchema = z.object({})
+
+const listAddressesSchema = z.object({})
+
 module.exports = {
   validate,
   validateQuery,
@@ -276,6 +294,9 @@ module.exports = {
   listBrandsSchema,
   adminListOrdersSchema,
   getTopProductsSchema,
+  listCartSchema,
+  listCategoriesSchema,
+  listAddressesSchema,
   registerSchema,
   loginSchema,
   googleLoginSchema,

@@ -10,6 +10,7 @@ function CartPage() {
 
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
+  const [cartError, setCartError] = useState(null)
 
   const fetchCart = useCallback(async () => {
     try {
@@ -41,21 +42,30 @@ function CartPage() {
   async function handleQuantity(item, change) {
     const newQty = Math.max(1, item.quantity + change)
     try {
+      setCartError(null)
       await updateCartItem(item.id, newQty)
       await fetchCart()
-    } catch {}
+    } catch (err) {
+      setCartError(err.message || 'Failed to update quantity')
+    }
   }
 
   async function handleRemove(id) {
     try {
+      setCartError(null)
       await removeCartItem(id)
       await fetchCart()
-    } catch {}
+    } catch (err) {
+      setCartError(err.message || 'Failed to remove item')
+    }
   }
 
   function handleCheckout() {
     if (!user) {
       navigate('/login?redirect=%2Fcart')
+      return
+    }
+    if (!items || items.length === 0) {
       return
     }
     navigate('/checkout')
@@ -92,6 +102,8 @@ function CartPage() {
     <div id="parent">
     <div id="contenu" className="panier_contenu">
       <div className="panier_title">My Shopping Bag ({items.length} item{items.length > 1 ? 's' : ''})</div>
+
+      {cartError && <div style={{ color: '#c30040', padding: '0.5rem 0' }}>{cartError}</div>}
 
       <div id="panier_content">
         <div id="panier_gauche">

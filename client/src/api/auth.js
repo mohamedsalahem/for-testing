@@ -19,3 +19,11 @@ export function getMe() {
 export function updateMe(data) {
   return apiPut('/auth/me', data)
 }
+
+export function requestPasswordReset(email) {
+  return apiPost('/auth/password-reset/request', { email })
+}
+
+export function resetPassword(token, password) {
+  return apiPost('/auth/password-reset/confirm', { token, password })
+}

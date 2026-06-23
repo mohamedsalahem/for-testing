@@ -1,67 +1,25 @@
-import { useState, useEffect } from 'react'
-import { getProducts } from '../api/products'
+import useProductFilters from '../hooks/useProductFilters'
 import ProductCard from '../components/ProductCard'
 import CategoryTree from '../components/CategoryTree'
+import HorizontalFilters from '../components/HorizontalFilters'
 import AdvancedFilters from '../components/AdvancedFilters'
 import SortBar from '../components/SortBar'
 import Pagination from '../components/Pagination'
 import ActiveFilters from '../components/ActiveFilters'
 
 function MenPage() {
-  const [data, setData] = useState(null)
-  const [activeFilters, setActiveFilters] = useState({
-    gender: 'men',
-    category: '',
-    brand: '',
-    color: '',
-    size: '',
-    minPrice: null,
-    maxPrice: null,
-    page: 1,
-    limit: 20,
-    sort: '',
-  })
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
-  useEffect(() => {
-    setLoading(true)
-    setError(null)
-
-    const params = {}
-    Object.entries(activeFilters).forEach(([k, v]) => {
-      if (v !== '' && v !== null && v !== undefined) params[k] = v
-    })
-    if (!params.page) params.page = 1
-    if (!params.limit) params.limit = 20
-
-    getProducts(params)
-      .then((result) => setData(result))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false))
-  }, [activeFilters])
-
-  function handleFilterRemove(key) {
-    setActiveFilters((prev) => ({
-      ...prev,
-      [key]: key === 'minPrice' || key === 'maxPrice' ? null : '',
-      page: 1,
-    }))
-  }
-
-  function handleFilterChange(updated) {
-    setActiveFilters((prev) => ({ ...prev, ...updated, page: 1 }))
-  }
+  const { loading, error, activeFilters, handleFilterChange, handleFilterRemove, handlePageChange, products, pagination } =
+    useProductFilters({ gender: 'men' })
 
   if (loading) return <div className="loading">Loading products...</div>
   if (error) return <div className="error">Failed to load products.</div>
 
-  const products = data?.products || []
-  const pagination = data?.pagination || { total: 0, page: 1, totalPages: 1 }
-
   return (
-    <div id="parent">
-    <div id="contenu">
+    <>
+      <div id="parent">
+      <div id="sban"><img src="/images/sban-201---20260507.jpg" alt="" /></div>
+
+      <div id="contenu">
       <a id="anchor_rst" name="rst"></a>
       <div id="title_advanced_fil_ariane">
         <div className="title_advanced_fil_ariane_content">
@@ -77,7 +35,7 @@ function MenPage() {
           <div className="ariane_fl">
             <SortBar
               currentSort={activeFilters.sort}
-              onSortChange={(sort) => setActiveFilters((prev) => ({ ...prev, sort, page: 1 }))}
+              onSortChange={(sort) => handleFilterChange({ sort })}
               totalProducts={pagination.total}
             />
           </div>
@@ -88,24 +46,32 @@ function MenPage() {
         </div>
       </div>
 
-      <div id="gauche">
+      <div id="gauche" style={{ overflow: 'hidden' }}>
         <div className="srub">
           <CategoryTree
             activeFilters={activeFilters}
             onFilterChange={handleFilterChange}
           />
+        </div>
+        <div id="advanced_menu">
           <AdvancedFilters
             activeFilters={activeFilters}
             onFilterChange={handleFilterChange}
           />
-          <div className="more_filters">
-            <span>More filters <i className="icon-filtres"></i></span>
-            <span>Less filters <i className="icon-filtres"></i></span>
-          </div>
+        </div>
+        <div id="brandHistory"><div></div>
+        <div><br className="fin-div" />
+        </div><br className="fin-div" />
         </div>
       </div>
 
       <div id="droite">
+        <div id="advanced_menu">
+        <HorizontalFilters
+          activeFilters={activeFilters}
+          onFilterChange={handleFilterChange}
+        />
+        </div>
         <a id="anchor_rst" name="rst"></a><a name="chaussure"></a>
         <div className="dis_saut">&nbsp;</div>
 
@@ -127,7 +93,7 @@ function MenPage() {
           <Pagination
             page={pagination.page}
             totalPages={pagination.totalPages}
-            onPageChange={(page) => setActiveFilters((prev) => ({ ...prev, page }))}
+            onPageChange={(page) => handlePageChange(page)}
           />
         </div>
 
@@ -161,10 +127,26 @@ function MenPage() {
             </form>
           </div>
         </div>
-        <br className="fin-div" />
       </div>
+      <br className="fin-div" />
     </div>
+    </div>{/* END #parent */}
+    <br className="fin-div" />
+    <div className="dis_comp_bg" style={{ textAlign: 'center' }}>
+      <div className="prodcardOtherInfosTitle">Recently viewed items</div>
+      <div className="home_carousel fewProducts 2">
+        <div className="carousel" id="carousel_2">
+        </div>
+        <i className="icon-flecheDroite suiv"></i>
+        <i className="icon-flecheGauche preced"></i>
+      </div>
+      <a href="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</a>
     </div>
+    <div className="cust_bottom_link"><a href="/new-arrivals"> <img src="/images/opeBottom_news.jpg" alt="New arrivals" /> </a></div>
+    <div id="footerInfos">
+      <div className="show" id="new_custom"></div>
+    </div>
+    </>
   )
 }
 

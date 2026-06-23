@@ -2,10 +2,10 @@ import { useState } from 'react'
 
 const SORT_OPTIONS = [
   { value: 'pertinence', label: 'Filter by relevance' },
-  { value: 'ASC', label: 'Low to High' },
-  { value: 'DESC', label: 'High to Low' },
-  { value: 'NEW_PRODUCTS', label: 'New Arrivals' },
-  { value: 'discount', label: 'Discounts %' },
+  { value: 'price_asc', label: 'Low to High' },
+  { value: 'price_desc', label: 'High to Low' },
+  { value: 'newest', label: 'New Arrivals' },
+  { value: 'discountDesc', label: 'Discounts %' },
 ]
 
 const _sort_css = `
@@ -28,11 +28,11 @@ function SortBar({ currentSort, onSortChange, totalProducts }) {
   const [open, setOpen] = useState(false)
 
   const SORT_VALUE_MAP = {
-    pertinence: '',
-    ASC: 'price_asc',
-    DESC: 'price_desc',
-    NEW_PRODUCTS: 'newest',
-    discount: '',
+    pertinence: 'pertinence',
+    price_asc: 'price_asc',
+    price_desc: 'price_desc',
+    newest: 'newest',
+    discountDesc: 'discountDesc',
   }
 
   const currentLabel = SORT_OPTIONS.find((o) => o.value === currentSort)?.label || 'Filter by relevance'
