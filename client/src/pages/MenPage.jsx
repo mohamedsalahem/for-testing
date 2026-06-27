@@ -2,20 +2,39 @@ import useProductFilters from '../hooks/useProductFilters'
 import ProductCard from '../components/ProductCard'
 import CategoryTree from '../components/CategoryTree'
 import HorizontalFilters from '../components/HorizontalFilters'
-import AdvancedFilters from '../components/AdvancedFilters'
 import SortBar from '../components/SortBar'
 import Pagination from '../components/Pagination'
 import ActiveFilters from '../components/ActiveFilters'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead } from '../components/SEOHead'
 
 function MenPage() {
   const { loading, error, activeFilters, handleFilterChange, handleFilterRemove, handlePageChange, products, pagination } =
     useProductFilters({ gender: 'men' })
 
-  if (loading) return <div className="loading">Loading products...</div>
-  if (error) return <div className="error">Failed to load products.</div>
+  function resetFilters() {
+    handleFilterChange({ category: '', brand: '', color: '', size: '', minPrice: null, maxPrice: null, sort: '' })
+  }
+
+  if (loading) return <LoadingState>Loading products...</LoadingState>
+  if (error) return <ErrorState message="Failed to load products." />
+  if (!loading && products.length === 0) {
+    return (
+      <div id="parent">
+        <div id="contenu" style={{ textAlign: 'center', padding: '2rem' }}>
+          <div className="error">No products found matching your criteria.</div>
+          <button className="btn btn-noir" onClick={resetFilters} style={{ marginTop: '1rem' }}>
+            Reset filters
+          </button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <>
+      <SEOHead title="Men's Shoes, Bags & Clothing" description="Shop men's shoes, bags, and clothing. Free delivery on orders over $50." />
       <div id="parent">
       <div id="sban"><img src="/images/sban-201---20260507.jpg" alt="" /></div>
 
@@ -25,7 +44,7 @@ function MenPage() {
         <div className="title_advanced_fil_ariane_content">
           <div className="ariane_fl">
             <span>
-              <h1 className="seo_hn_tag">Spartoo Men&nbsp;</h1>
+              <h1 className="seo_hn_tag">Men&nbsp;</h1>
               <span id="adv_nb_products_span">
                 : <span id="adv_nb_products">{pagination.total}</span> articles
               </span>
@@ -53,12 +72,6 @@ function MenPage() {
             onFilterChange={handleFilterChange}
           />
         </div>
-        <div id="advanced_menu">
-          <AdvancedFilters
-            activeFilters={activeFilters}
-            onFilterChange={handleFilterChange}
-          />
-        </div>
         <div id="brandHistory"><div></div>
         <div><br className="fin-div" />
         </div><br className="fin-div" />
@@ -77,14 +90,7 @@ function MenPage() {
 
         <div className="productsList">
           {products.map((product) => (
-            <div
-              key={product.id}
-              name="global_products"
-              className="dis_content_img display_product3"
-              id={`global_products${product.id}`}
-            >
-              <ProductCard product={product} />
-            </div>
+              <ProductCard key={product.id} product={product} />
           ))}
         </div>
 

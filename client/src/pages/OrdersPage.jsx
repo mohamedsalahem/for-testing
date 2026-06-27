@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getOrders } from '../api/orders'
 import Pagination from '../components/Pagination'
+import { SEOHead } from '../components/SEOHead'
 
 const STATUS_COLORS = {
   pending: { bg: '#fcf3cf', color: '#8a6d3b' },
@@ -35,6 +36,7 @@ function OrdersPage() {
   if (orders.length === 0) {
     return (
       <div id="emptyCart">
+        <SEOHead title="My Orders" description="View your order history." noindex />
         <div className="panier_title">No orders found</div>
         <p>You haven't placed any orders yet.</p>
         <div>
@@ -44,10 +46,11 @@ function OrdersPage() {
     )
   }
 
-  return (
-    <div id="parent">
-    <div id="contenu">
-      <div className="panier_title">My Orders ({pagination.total})</div>
+    return (
+      <div id="parent">
+        <SEOHead title="My Orders" description="View your order history." noindex />
+      <div id="contenu">
+        <div className="panier_title">My Orders ({pagination.total})</div>
 
       <div id="panier_content">
         {orders.map((order) => {

@@ -1,5 +1,9 @@
+import { SEOHead } from '../components/SEOHead'
+
 function GiftVoucherPage() {
   return (
+    <>
+    <SEOHead title="Gift Cards & Vouchers" description="Purchase gift cards and vouchers for Family Spirit." />
     <div id="parent">
       <div className="panier_title">
         <div><h1>Give the gift of fashion</h1></div>
@@ -26,6 +30,7 @@ function GiftVoucherPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

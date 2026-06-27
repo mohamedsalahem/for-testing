@@ -17,24 +17,23 @@ class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ textAlign: 'center', padding: '4rem 2rem' }}>
-          <h1 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Something went wrong</h1>
-          <p style={{ fontSize: '1.1rem', color: '#666', marginBottom: '2rem' }}>
-            An unexpected error occurred. Please try refreshing the page.
-          </p>
-          <button
-            onClick={() => window.location.reload()}
-            style={{
-              padding: '0.75rem 2rem',
-              background: '#c30040',
-              color: '#fff',
-              border: 'none',
-              cursor: 'pointer',
-              fontSize: '1rem',
-            }}
-          >
-            Reload page
-          </button>
+        <div id="parent">
+          <div id="contentTop">
+            <h1>Something went wrong</h1>
+          </div>
+          <div id="contenu">
+            <div className="panier_contenu" style={{ textAlign: 'center', padding: '4rem 2rem' }}>
+              <div className="error">An unexpected error occurred. Please try refreshing the page.</div>
+              <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+                <button onClick={() => window.location.reload()} className="btn btn-small btn-vert">
+                  <i className="icon-valider"></i> Reload page
+                </button>
+                <a href="/" className="btn btn-small btn-noir">
+                  <i className="icon-flecheDroite"></i> Return to homepage
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       )
     }

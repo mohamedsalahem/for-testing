@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { getProducts } from '../api/products'
 import ProductGrid from '../components/ProductGrid'
+import { SEOHead } from '../components/SEOHead'
 
 function ProductsPage() {
   const [products, setProducts] = useState([])
@@ -22,6 +23,7 @@ function ProductsPage() {
 
   return (
     <div className="products-page">
+      <SEOHead title="All Products" description="Browse all products. Shop shoes, bags, and clothing for the whole family." />
       <h1>All Products</h1>
       <ProductGrid products={products} />
     </div>

@@ -9,7 +9,14 @@ function buildWhereClause(filters) {
   }
 
   if (filters.gender) where.gender = filters.gender
-  if (filters.category) {
+  if (filters.style) {
+    const styles = filters.style.split(',').map(s => s.trim()).filter(Boolean)
+    if (styles.length > 0) {
+      where.Category = {
+        OR: styles.map(s => ({ slug: { contains: s } })),
+      }
+    }
+  } else if (filters.category) {
     where.Category = {
       slug: { contains: filters.category },
     }
@@ -37,22 +44,78 @@ function buildWhereClause(filters) {
     where.size = { contains: filters.size }
   }
   if (filters.color) {
-    where.color = { contains: filters.color, mode: 'insensitive' }
+    where.color = { contains: filters.color }
   }
   if (filters.isNew === 'true') where.isNew = true
+  if (filters.createdAfter) {
+    const days = parseInt(filters.createdAfter, 10)
+    if (!isNaN(days) && days > 0) {
+      const date = new Date()
+      date.setDate(date.getDate() - days)
+      where.createdAt = { ...where.createdAt, gte: date }
+    }
+  }
   if (filters.isEco === 'true') where.isEco = true
   if (filters.onSale === 'true') where.compareAtPrice = { not: null }
   if (filters.collection) {
-    where.Category = { ...where.Category, name: { contains: filters.collection, mode: 'insensitive' } }
+    const term = filters.collection.replace(/[^a-zA-Z0-9 ]/g, '').trim()
+    if (term) {
+      const orClause = where.OR || []
+      orClause.push(
+        { name: { contains: term, mode: 'insensitive' } },
+        { description: { contains: term, mode: 'insensitive' } },
+      )
+      where.OR = orClause
+    }
   }
   if (filters.trends) {
-    where.Category = { ...where.Category, name: { contains: filters.trends, mode: 'insensitive' } }
+    const term = filters.trends.replace(/[^a-zA-Z0-9 ]/g, '').trim()
+    if (term) {
+      const orClause = where.OR || []
+      orClause.push(
+        { name: { contains: term, mode: 'insensitive' } },
+        { description: { contains: term, mode: 'insensitive' } },
+      )
+      where.OR = orClause
+    }
   }
   if (filters.seller) {
     where.Brand = { ...where.Brand, name: { contains: filters.seller, mode: 'insensitive' } }
   }
-  if (filters.ethical === 'true') {
+  if (filters.ethical) {
     where.isEco = true
+  }
+  if (filters.model) {
+    const orClause = where.OR || []
+    orClause.push({ name: { contains: filters.model, mode: 'insensitive' } })
+    where.OR = orClause
+  }
+  if (filters.country) {
+    const term = filters.country.replace(/[^a-zA-Z ]/g, '').trim()
+    if (term) {
+      const orClause = where.OR || []
+      orClause.push({ description: { contains: term, mode: 'insensitive' } })
+      where.OR = orClause
+    }
+  }
+  if (filters.toe_shape) {
+    const term = filters.toe_shape.replace(/[^a-zA-Z ]/g, '').trim()
+    if (term) {
+      const orClause = where.OR || []
+      orClause.push(
+        { name: { contains: term, mode: 'insensitive' } },
+        { description: { contains: term, mode: 'insensitive' } },
+      )
+      where.OR = orClause
+    }
+  }
+  if (filters.heel) {
+    const term = filters.heel.replace(/[^a-zA-Z0-9 ]/g, '').trim()
+    if (term) {
+      const orClause = where.OR || []
+      orClause.push({ description: { contains: term, mode: 'insensitive' } })
+      where.OR = orClause
+    }
   }
 
   return where
@@ -66,7 +129,7 @@ function buildOrderBy(sort) {
     case 'name_desc': return { name: 'desc' }
     case 'newest': return { createdAt: 'desc' }
     case 'discount_desc':
-    case 'discountDesc': return { compareAtPrice: 'desc', price: 'asc' }
+    case 'discountDesc': return [{ compareAtPrice: 'desc' }, { price: 'asc' }]
     case 'pertinence':
     default: return { createdAt: 'desc' }
   }
@@ -93,7 +156,14 @@ async function getProducts(filters) {
     const term = filters.search.trim()
     const whereNoSearch = { isVisible: true }
     if (filters.gender) whereNoSearch.gender = filters.gender
-    if (filters.category) whereNoSearch.Category = { slug: { contains: filters.category } }
+    if (filters.style) {
+      const styles = filters.style.split(',').map(s => s.trim()).filter(Boolean)
+      if (styles.length > 0) {
+        whereNoSearch.Category = { OR: styles.map(s => ({ slug: { contains: s } })) }
+      }
+    } else if (filters.category) {
+      whereNoSearch.Category = { slug: { contains: filters.category } }
+    }
     if (filters.brand) whereNoSearch.Brand = { name: { contains: filters.brand } }
     if (filters.minPrice || filters.maxPrice) {
       whereNoSearch.price = {}
@@ -101,19 +171,75 @@ async function getProducts(filters) {
       if (filters.maxPrice) whereNoSearch.price.lte = parseFloat(filters.maxPrice)
     }
     if (filters.isNew === 'true') whereNoSearch.isNew = true
+    if (filters.createdAfter) {
+      const days2 = parseInt(filters.createdAfter, 10)
+      if (!isNaN(days2) && days2 > 0) {
+        const d2 = new Date()
+        d2.setDate(d2.getDate() - days2)
+        whereNoSearch.createdAt = { gte: d2 }
+      }
+    }
     if (filters.isEco === 'true') whereNoSearch.isEco = true
     if (filters.onSale === 'true') whereNoSearch.compareAtPrice = { not: null }
     if (filters.collection) {
-      whereNoSearch.Category = { ...whereNoSearch.Category, name: { contains: filters.collection, mode: 'insensitive' } }
+      const orClause = []
+      const term = filters.collection.replace(/[^a-zA-Z0-9 ]/g, '').trim()
+      if (term) {
+        orClause.push(
+          { name: { contains: term, mode: 'insensitive' } },
+          { description: { contains: term, mode: 'insensitive' } },
+        )
+        whereNoSearch.OR = orClause
+      }
     }
     if (filters.trends) {
-      whereNoSearch.Category = { ...whereNoSearch.Category, name: { contains: filters.trends, mode: 'insensitive' } }
+      const orClause = []
+      const term = filters.trends.replace(/[^a-zA-Z0-9 ]/g, '').trim()
+      if (term) {
+        orClause.push(
+          { name: { contains: term, mode: 'insensitive' } },
+          { description: { contains: term, mode: 'insensitive' } },
+        )
+        whereNoSearch.OR = orClause
+      }
     }
     if (filters.seller) {
       whereNoSearch.Brand = { ...whereNoSearch.Brand, name: { contains: filters.seller, mode: 'insensitive' } }
     }
-    if (filters.ethical === 'true') {
+    if (filters.ethical) {
       whereNoSearch.isEco = true
+    }
+    if (filters.model) {
+      const orClause = whereNoSearch.OR || []
+      orClause.push({ name: { contains: filters.model, mode: 'insensitive' } })
+      whereNoSearch.OR = orClause
+    }
+    if (filters.country) {
+      const term = filters.country.replace(/[^a-zA-Z ]/g, '').trim()
+      if (term) {
+        const orClause = whereNoSearch.OR || []
+        orClause.push({ description: { contains: term, mode: 'insensitive' } })
+        whereNoSearch.OR = orClause
+      }
+    }
+    if (filters.toe_shape) {
+      const term = filters.toe_shape.replace(/[^a-zA-Z ]/g, '').trim()
+      if (term) {
+        const orClause = whereNoSearch.OR || []
+        orClause.push(
+          { name: { contains: term, mode: 'insensitive' } },
+          { description: { contains: term, mode: 'insensitive' } },
+        )
+        whereNoSearch.OR = orClause
+      }
+    }
+    if (filters.heel) {
+      const term = filters.heel.replace(/[^a-zA-Z0-9 ]/g, '').trim()
+      if (term) {
+        const orClause = whereNoSearch.OR || []
+        orClause.push({ description: { contains: term, mode: 'insensitive' } })
+        whereNoSearch.OR = orClause
+      }
     }
 
     const [nameMatches, otherMatches] = await Promise.all([
@@ -361,4 +487,76 @@ async function getRelatedProducts(id) {
   })
 }
 
-module.exports = { getProducts, getProductById, getProductBySlug, getFeaturedProducts, getFilters, createProduct, updateProduct, deleteProduct, getRelatedProducts }
+const RECENTLY_VIEWED_MAX = 10
+
+async function recordProductView(userId, productId) {
+  if (!userId || !productId) return
+
+  const existing = await prisma.recentlyViewed.findUnique({
+    where: { userId_productId: { userId, productId } },
+  })
+
+  if (existing) {
+    await prisma.recentlyViewed.update({
+      where: { id: existing.id },
+      data: { viewedAt: new Date() },
+    })
+    return
+  }
+
+  await prisma.recentlyViewed.create({
+    data: {
+      id: `rv-${userId}-${productId}`,
+      userId,
+      productId,
+    },
+  })
+
+  const count = await prisma.recentlyViewed.count({ where: { userId } })
+  if (count > RECENTLY_VIEWED_MAX) {
+    const oldest = await prisma.recentlyViewed.findMany({
+      where: { userId },
+      orderBy: { viewedAt: 'asc' },
+      take: count - RECENTLY_VIEWED_MAX,
+      select: { id: true },
+    })
+    if (oldest.length > 0) {
+      await prisma.recentlyViewed.deleteMany({
+        where: { id: { in: oldest.map(o => o.id) } },
+      })
+    }
+  }
+}
+
+async function getRecentlyViewed(userId, limit = RECENTLY_VIEWED_MAX) {
+  if (!userId) return []
+
+  const items = await prisma.recentlyViewed.findMany({
+    where: { userId },
+    orderBy: { viewedAt: 'desc' },
+    take: limit,
+    include: {
+      Product: {
+        include: {
+          Brand: true,
+          ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } },
+        },
+      },
+    },
+  })
+
+  return items.map(item => ({
+    id: item.productId,
+    name: item.Product?.name || '',
+    slug: item.Product?.slug || '',
+    price: item.Product?.price || 0,
+    originalPrice: item.Product?.compareAtPrice || null,
+    brandName: item.Product?.Brand?.name || null,
+    image: item.Product?.ProductImage?.[0]?.url || null,
+    isNew: item.Product?.isNew || false,
+    isEco: item.Product?.isEco || false,
+    viewedAt: item.viewedAt,
+  }))
+}
+
+module.exports = { getProducts, getProductById, getProductBySlug, getFeaturedProducts, getFilters, createProduct, updateProduct, deleteProduct, getRelatedProducts, recordProductView, getRecentlyViewed }

@@ -1,5 +1,9 @@
+import { SEOHead } from '../components/SEOHead'
+
 function StudentPage() {
   return (
+    <>
+    <SEOHead title="Student Discount" description="Get 20% off as a student. Register for your student discount at Family Spirit." />
     <div id="parent">
       <div className="panier_title">
         <div><h1>20% off for students</h1></div>
@@ -27,6 +31,7 @@ function StudentPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

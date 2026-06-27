@@ -69,4 +69,35 @@ async function removeItem(req, res) {
   }
 }
 
-module.exports = { getCart, addItem, updateItem, removeItem }
+async function removeItems(req, res) {
+  try {
+    const ident = cartIdent(req)
+    if (!ident.userId && !ident.guestId) {
+      return res.status(400).json({ error: 'Guest ID required' })
+    }
+    const result = await cartService.removeItems(ident, req.body.ids)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 400 || err.status === 404) {
+      return res.status(err.status).json({ error: err.message })
+    }
+    req.log.error('Error removing cart items: ' + err.message)
+    res.status(500).json({ error: 'Failed to remove items' })
+  }
+}
+
+async function clearAll(req, res) {
+  try {
+    const ident = cartIdent(req)
+    if (!ident.userId && !ident.guestId) {
+      return res.status(400).json({ error: 'Guest ID required' })
+    }
+    const result = await cartService.clearAll(ident)
+    res.json(result)
+  } catch (err) {
+    req.log.error('Error clearing cart: ' + err.message)
+    res.status(500).json({ error: 'Failed to clear cart' })
+  }
+}
+
+module.exports = { getCart, addItem, updateItem, removeItem, removeItems, clearAll }

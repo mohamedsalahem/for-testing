@@ -1,7 +1,7 @@
 const express = require('express')
 const router = express.Router()
 const { authenticate, requireRole } = require('../middleware/auth')
-const { upload, getUploadUrl } = require('../services/upload.service')
+const { upload, optimizeImage, getUploadUrl } = require('../services/upload.service')
 const prisma = require('../db/prisma')
 const crypto = require('crypto')
 
@@ -17,6 +17,7 @@ router.post('/upload/product-image', authenticate, requireRole('admin'), (req, r
     }
 
     try {
+      optimizeImage(req.file.path)
       const url = getUploadUrl(req.file.filename)
       const image = await prisma.productImage.create({
         data: {

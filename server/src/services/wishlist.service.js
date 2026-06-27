@@ -1,6 +1,15 @@
 const prisma = require('../db/prisma')
 const { AppError } = require('../utils/AppError')
 
+function parseSizes(sizeStr) {
+  if (!sizeStr) return []
+  return sizeStr.split(',').map((s, i) => {
+    const val = s.trim()
+    if (!val) return null
+    return { id: `size-${val}`, name: val, inStock: true, orderby: i }
+  }).filter(Boolean)
+}
+
 async function getWishlist(userId) {
   const items = await prisma.wishlistItem.findMany({
     where: { userId },
@@ -22,8 +31,11 @@ async function getWishlist(userId) {
       name: item.Product.name,
       slug: item.Product.slug,
       price: item.Product.price,
+      compareAtPrice: item.Product.compareAtPrice || null,
+      color: item.Product.color || '',
       brandName: item.Product.Brand?.name || null,
       image: item.Product.ProductImage?.[0]?.url || null,
+      sizes: parseSizes(item.Product.size),
     } : null,
   }))
 }
@@ -66,4 +78,32 @@ async function removeItem(userId, itemId) {
   return { message: 'Item removed from wishlist' }
 }
 
-module.exports = { getWishlist, addItem, removeItem }
+async function removeItems(userId, itemIds) {
+  if (!Array.isArray(itemIds) || itemIds.length === 0) {
+    throw new AppError('itemIds must be a non-empty array', 400)
+  }
+
+  const items = await prisma.wishlistItem.findMany({
+    where: { id: { in: itemIds }, userId },
+  })
+
+  if (items.length === 0) {
+    throw new AppError('No wishlist items found', 404)
+  }
+
+  await prisma.wishlistItem.deleteMany({
+    where: { id: { in: items.map(i => i.id) }, userId },
+  })
+
+  return { message: `${items.length} item(s) removed from wishlist` }
+}
+
+async function clearAll(userId) {
+  const count = await prisma.wishlistItem.count({ where: { userId } })
+  if (count === 0) return { message: 'Wishlist already empty' }
+
+  await prisma.wishlistItem.deleteMany({ where: { userId } })
+  return { message: 'Wishlist cleared' }
+}
+
+module.exports = { getWishlist, addItem, removeItem, removeItems, clearAll }

@@ -3,17 +3,21 @@ import { useParams } from 'react-router-dom'
 import useProductFilters from '../hooks/useProductFilters'
 import ProductCard from '../components/ProductCard'
 import CategoryTree from '../components/CategoryTree'
-import AdvancedFilters from '../components/AdvancedFilters'
 import HorizontalFilters from '../components/HorizontalFilters'
 import SortBar from '../components/SortBar'
 import Pagination from '../components/Pagination'
 import ActiveFilters from '../components/ActiveFilters'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead } from '../components/SEOHead'
 
 function CategoryPage() {
   const { gender: paramGender, subcategory } = useParams()
   const gender = paramGender || 'children'
   const { loading, error, activeFilters, setActiveFilters, handleFilterChange, handleFilterRemove, handlePageChange, products, pagination } =
     useProductFilters({ gender, category: subcategory || '' })
+
+  const pageTitle = (gender.charAt(0).toUpperCase() + gender.slice(1)) + (subcategory ? ' ' + subcategory.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') : '') + ' - Shoes, Bags & Clothing'
 
   useEffect(() => {
     setActiveFilters((prev) => ({
@@ -24,13 +28,31 @@ function CategoryPage() {
     }))
   }, [gender, subcategory, setActiveFilters])
 
-  if (loading) return <div className="loading">Loading products...</div>
-  if (error) return <div className="error">Failed to load products.</div>
+  function resetFilters() {
+    setActiveFilters((prev) => ({ ...prev, category: '', brand: '', color: '', size: '', minPrice: null, maxPrice: null, sort: '', page: 1 }))
+  }
 
-  return (
-    <>
+  if (loading) return <LoadingState>Loading products...</LoadingState>
+  if (error) return <ErrorState message="Failed to load products." />
+  if (!loading && products.length === 0) {
+    return (
       <div id="parent">
-      <div id="sban"><img src="/images/sban-201---20260507.jpg" alt="" /></div>
+        <SEOHead title={pageTitle} />
+        <div id="contenu" style={{ textAlign: 'center', padding: '2rem' }}>
+          <div className="error">No products found matching your criteria.</div>
+          <button className="btn btn-noir" onClick={resetFilters} style={{ marginTop: '1rem' }}>
+            Reset filters
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+    return (
+      <>
+        <SEOHead title={pageTitle} />
+        <div id="parent">
+        <div id="sban"><img src="/images/sban-201---20260507.jpg" alt="" /></div>
 
       <div id="contenu">
       <a id="anchor_rst" name="rst"></a>
@@ -38,7 +60,7 @@ function CategoryPage() {
         <div className="title_advanced_fil_ariane_content">
           <div className="ariane_fl">
             <span>
-              <h1 className="seo_hn_tag">Spartoo {gender.charAt(0).toUpperCase() + gender.slice(1)}&nbsp;</h1>
+              <h1 className="seo_hn_tag">{gender.charAt(0).toUpperCase() + gender.slice(1)}&nbsp;</h1>
               <span id="adv_nb_products_span">
                 : <span id="adv_nb_products">{pagination.total}</span> articles
               </span>
@@ -66,12 +88,6 @@ function CategoryPage() {
             onFilterChange={handleFilterChange}
           />
         </div>
-        <div id="advanced_menu">
-          <AdvancedFilters
-            activeFilters={activeFilters}
-            onFilterChange={handleFilterChange}
-          />
-        </div>
         <div id="brandHistory"><div></div>
         <div><br className="fin-div" />
         </div><br className="fin-div" />
@@ -90,14 +106,7 @@ function CategoryPage() {
 
         <div className="productsList">
           {products.map((product) => (
-            <div
-              key={product.id}
-              name="global_products"
-              className="dis_content_img display_product3"
-              id={`global_products${product.id}`}
-            >
-              <ProductCard product={product} />
-            </div>
+              <ProductCard key={product.id} product={product} />
           ))}
         </div>
 

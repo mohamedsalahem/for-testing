@@ -1,4 +1,4 @@
-import { apiGet } from './client'
+import { apiGet, apiPost } from './client'
 
 export async function getProducts(params) {
   const query = params ? '?' + new URLSearchParams(params).toString() : ''
@@ -23,4 +23,12 @@ export async function getProductFilters() {
 
 export async function getFeaturedProducts() {
   return apiGet('/products/featured')
+}
+
+export async function recordProductView(productId) {
+  return apiPost('/products/' + productId + '/view', {})
+}
+
+export async function getRecentlyViewed() {
+  return apiGet('/products/recently-viewed')
 }

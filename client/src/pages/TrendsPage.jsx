@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react'
 import { getTrends } from '../api/trends'
 import LazyImage from '../components/LazyImage'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead } from '../components/SEOHead'
 
 function TrendsPage() {
   const [trends, setTrends] = useState([])
@@ -14,11 +17,12 @@ function TrendsPage() {
       .finally(() => setLoading(false))
   }, [])
 
-  if (loading) return <div className="loading">Loading trends...</div>
-  if (error) return <div className="error">Failed to load trends.</div>
+  if (loading) return <LoadingState>Loading trends...</LoadingState>
+  if (error) return <ErrorState message="Failed to load trends." />
 
   return (
     <div className="home_focus tendance_home">
+      <SEOHead title="Fashion Trends" description="Explore the latest fashion trends in shoes, bags, and clothing." />
       <div className="home_title">Trends</div>
       <div className="home_carousel">
         <div className="carousel">

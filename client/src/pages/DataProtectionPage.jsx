@@ -1,5 +1,9 @@
+import { SEOHead } from '../components/SEOHead'
+
 function DataProtectionPage() {
   return (
+    <>
+    <SEOHead title="Data Protection Policy" description="Read our policy on data protection and your privacy." />
     <div id="parent">
       <div className="panier_title">
         <div><h1>Data Protection Policy</h1></div>
@@ -34,6 +38,7 @@ function DataProtectionPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

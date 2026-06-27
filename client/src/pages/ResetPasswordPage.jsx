@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { resetPassword } from '../api/auth'
+import { SEOHead } from '../components/SEOHead'
 
 function ResetPasswordPage() {
   const [searchParams] = useSearchParams()
@@ -33,6 +34,7 @@ function ResetPasswordPage() {
 
   return (
     <>
+      <SEOHead title="Reset Password" description="Reset your Family Spirit account password." />
       <div id="contentTop">
         <h1>Reset Password</h1>
       </div>

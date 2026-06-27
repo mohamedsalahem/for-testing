@@ -1,4 +1,23 @@
+import { useState } from 'react'
+import { subscribeNewsletter } from '../api/newsletter'
+
 function Footer() {
+  const [nlEmail, setNlEmail] = useState('')
+  const [nlMsg, setNlMsg] = useState('')
+
+  async function handleNewsletter() {
+    if (!nlEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nlEmail)) {
+      setNlMsg('Please enter a valid email address.')
+      return
+    }
+    try {
+      const result = await subscribeNewsletter(nlEmail)
+      setNlMsg(result.message || 'Subscribed successfully!')
+    } catch (err) {
+      setNlMsg(err.message || 'Failed to subscribe.')
+    }
+  }
+
   return (
     <div id="footer">
       <div className="footer_services">
@@ -12,8 +31,8 @@ function Footer() {
             <div className="footer_title">Newsletter</div>
             <div className="block_footer_txt">Receive a discount of <b>$5</b> and all our exclusive offers</div>
             <label htmlFor="mail" style={{ display: 'none' }}>Email address </label>
-            <input type="text" id="mail" name="email" placeholder="Email address " />
-            <div id="result"></div>
+            <input type="text" id="mail" name="email" placeholder="Email address " value={nlEmail} onChange={(e) => setNlEmail(e.target.value)} />
+            <div id="result">{nlMsg}</div>
             <div>
               <div className="footer_news_info">By signing up, you can benefit from all of our exclusive offers.</div>
               <div className="footer_news_checkboxes">
@@ -27,7 +46,7 @@ function Footer() {
                 </div>
               </div>
               <div id="result2"></div>
-              <span id="newsSubscribe" className="btn" style={{ cursor: 'pointer' }}>Register</span>
+              <span id="newsSubscribe" className="btn" style={{ cursor: 'pointer' }} onClick={handleNewsletter}>Register</span>
             </div>
           </div>
         </div>
@@ -35,7 +54,7 @@ function Footer() {
           <div id="footer_avis">
             <div className="footer_title">Your opinion counts</div>
             <div className="block_footer_txt">Help us improve our site by answering our satisfaction survey and receive <b>$10</b></div>
-            <a href="http://survey.spartoo.com/index.php?sid=62741&lang=en" className="" target="_blank" rel="noopener"><div><span className="btn">Get started <i className="icon-flecheDroite"></i></span></div></a>
+            <a href="/contact" className=""><div><span className="btn">Get started <i className="icon-flecheDroite"></i></span></div></a>
           </div>
           <div className="div_panelvp">
             For the chance to win <b>100 EUR</b> if you join our panel
@@ -81,9 +100,9 @@ function Footer() {
           </div>
         </div>
         <div className="block_footer_column">
-          <div className="footer_title">Spartoo</div>
+          <div className="footer_title">About</div>
           <div className="footerLinks">
-            <a href="/about" className="footer">Who is SPARTOO?</a>
+            <a href="/about" className="footer">About Us</a>
             <a href="/digital-service-act" className="footer">Digital Service Act</a>
             <a href="/mobile-app">Download the application for <u>iOS and Android</u></a>
             <a href="/gift-voucher">Give a gift card, from $30 to $150</a>
@@ -93,9 +112,9 @@ function Footer() {
       </div>
       <div className="footer_share">
         <span className="footer_title">Follow us on</span>
-        <a href="https://www.facebook.com/Spartoo" target="_blank" title="Facebook" rel="noopener"><i className="icon-facebook"></i></a>
-        <a href="https://twitter.com/spartoo" target="_blank" title="Twitter" rel="noopener"><i className="icon-twitter"></i></a>
-        <a href="https://instagram.com/spartoogram/" target="_blank" title="Instagram" rel="noopener"><i className="icon-instagram"></i></a>
+        <a href="/help" target="_blank" title="Facebook" rel="noopener"><i className="icon-facebook"></i></a>
+        <a href="/help" target="_blank" title="Twitter" rel="noopener"><i className="icon-twitter"></i></a>
+        <a href="/help" target="_blank" title="Instagram" rel="noopener"><i className="icon-instagram"></i></a>
       </div>
       <div className="footerInfos_ref"></div>
       <div id="topBrands4footer">
@@ -117,11 +136,11 @@ function Footer() {
         <b><span className="link_footer">Classic</span></b>
       </div>
       <div className="flags">
-        <a href="https://www.spartoo.com"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_fr.png" alt="Spartoo FR" title="France" /></a>
-        <a href="https://www.spartoo.co.uk"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_gb.png" alt="Spartoo UK" title="United Kingdom" /></a>
-        <a href="https://www.spartoo.it"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_it.png" alt="Spartoo IT" title="Italia" /></a>
-        <a href="https://www.spartoo.es"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_es.png" alt="Spartoo ES" title="España" /></a>
-        <a href="https://www.spartoo.de"><img className="lazy" src="/images/trans.gif" data-original="/images/flags_alt/flag_de.png" alt="Spartoo DE" title="Deutschland" /></a>
+        <a href="/"><img className="lazy" src="/images/trans.gif" data-original="/images/flags/flag_fr.png" alt="France" title="France" /></a>
+        <a href="/"><img className="lazy" src="/images/trans.gif" data-original="/images/flags/flag_gb.png" alt="United Kingdom" title="United Kingdom" /></a>
+        <a href="/"><img className="lazy" src="/images/trans.gif" data-original="/images/flags/flag_it.png" alt="Italia" title="Italia" /></a>
+        <a href="/"><img className="lazy" src="/images/trans.gif" data-original="/images/flags/flag_es.png" alt="España" title="España" /></a>
+        <a href="/"><img className="lazy" src="/images/trans.gif" data-original="/images/flags/flag_de.png" alt="Deutschland" title="Deutschland" /></a>
       </div>
     </div>
   )

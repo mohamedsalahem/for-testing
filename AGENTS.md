@@ -53,53 +53,116 @@ cd server && npx prisma studio
 | Backend | `server/src/app.js` | Express server entry |
 | Backend | `server/src/routes/` | All API route files |
 
-## Session in progress — MenPage & Phase 4 (Auth & Account System)
+## Session in progress — Phase 2 (Security Hardening)
 
 ### Goal
-- Make MenPage.jsx structurally identical to WomenPage.jsx (same sections, same JSX hierarchy, only `gender='men'` differs)
-- Fix all Header navigation links (replace Spartoo URLs with React Router `<Link>`)
-- Implement Phase 4: password reset flow, email verification, profile editing, wishlist backend sync
+Harden application security for production deployment.
 
-### Constraints
-- Reuse existing Spartoo layout patterns, classNames, form/button styles, loading/error/empty states exactly — no redesign, no new CSS
-- Zero CSS files modified across entire Phase 4
-- Wishlist: guest users keep localStorage; logged-in users sync via backend API
-- Login/Register must merge guest wishlist into backend on auth success (backend deduplicates)
+### Tasks Completed
 
-### Done
-- **MenPage** (`client/src/pages/MenPage.jsx`) — structurally identical to WomenPage; only `gender='men'` differs in API calls
-- **Header navigation** — replaced 130+ Spartoo-style URLs (`/chaussures-femmes-c178.php`) with React Router `<Link>` routes (`/women`, `/men`, `/cart`, etc.) in all `Footer.jsx`, `Header.jsx`, `HeaderMiddle.jsx`, `HeaderNav.jsx`, `HeaderNavBottom.jsx`, `SideMenu.jsx`
-- **URL search params** — WomenPage and MenPage read `?category=`, `?brand=`, `?color=`, `?size=`, `?minPrice=`, `?maxPrice=`, `?page=`, `?sort=` from query string on mount
-- **Phase 4.1 — Password Reset** — `ForgotPasswordPage.jsx` + `ResetPasswordPage.jsx` (Spartoo `.contentGLogin` layout); routes `/password_forgotten` and `/reset-password`; API `requestPasswordReset()` / `resetPassword()` in `client/src/api/auth.js`; backend routes `POST /api/auth/password-reset/request` and `POST /api/auth/password-reset/confirm` in `server/src/routes/auth.js`
-- **Phase 4.2 — Email Verification** — `VerifyEmailPage.jsx` (reads `?token=` from URL, auto-calls `POST /api/verify-email`); route `/verify-email`; `client/src/api/verification.js` with `verifyEmail(token)`; backend `server/src/routes/verification.js` + `server/src/services/verification.service.js`
-- **Phase 4.3 — Account Profile** — Updated `AccountPage.jsx` with editable form (firstName, lastName, email, address fields using `.inputGrey`); `PUT /api/auth/me` save; existing Spartoo button styles preserved
-- **Phase 4.4 — Wishlist Backend Sync** — `AppContext.jsx`: `SET_WISHLIST` reducer, wishlist cleared on `LOGOUT`; `WishlistPage.jsx`: fetches `GET /api/wishlist` when logged in, maps items with `wishlistItemId`; `ProductCard.jsx`: heart icon calls `addToWishlist` / `removeWishlistItem` API when logged in, dispatches `WISHLIST_TOGGLE`; `LoginPage.jsx` + `RegisterPage.jsx`: merges guest wishlist items via `POST /api/wishlist` on auth success
-- **Build** — `vite build` passes with 0 errors (1.62s)
+#### 1. CSRF Protection
+- Architecture: JWT stored in `localStorage`, sent as `Authorization: Bearer <token>` header — no cookies, so traditional CSRF does not apply
+- Defense-in-depth: Added `csrfProtection` middleware that rejects mutation endpoints (POST/PUT/PATCH/DELETE) without `Content-Type: application/json`
+- Client: All API requests now include `X-Requested-With: XMLHttpRequest` header
+- Exempted routes: auth refresh, Google login (where Content-Type may vary)
+- **No regressions** — all existing POST endpoints verified working
 
-### Full production audit (12 user flows, all pages)
+#### 2. CSP Audit (Content Security Policy)
+- Audit result: 3 external origins required — `https://accounts.google.com` (GSI), `https://res.cloudinary.com` (product images), and the API server origin
+- No external fonts, CDN scripts, or third-party CSS in the app
+- All CSS files use self-hosted assets (fonts, images) with relative paths
+- **Implementation:**
+  - Vite dev server: CSP headers via `server.headers` in `vite.config.js`
+  - Production fallback: `<meta http-equiv="Content-Security-Policy">` in `index.html`
+  - Express API: Helmet CSP config in `app.js` (covers API responses)
+- Policy: `default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com data:; connect-src 'self' http://localhost:3001; font-src 'self'; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'`
+- Spartoo assets, Google Sign-In, Cloudinary images all verified functional
 
-| Flow | Page(s) | Loading | Error | Empty | Notes |
-|------|---------|---------|-------|-------|-------|
-| Register | RegisterPage | ✅ btn text change | ✅ `.registration_error` | N/A | ✅ wishlist merge on success |
-| Login | LoginPage | ✅ btn text change | ✅ `.registration_error` | N/A | ✅ wishlist merge on success |
-| Password Reset | ForgotPasswordPage, ResetPasswordPage | ✅ btn text change | ✅ `.registration_error` | N/A | ✅ client-side validation |
-| Email Verify | VerifyEmailPage | ✅ "Verifying..." | ✅ message shown | N/A | ✅ auto-call on mount |
-| Browse (Women) | WomenPage | ✅ `.loading` | ✅ inline + retry | ✅ "No products found" | ✅ URL params, sort, pagination |
-| Browse (Men) | MenPage | ✅ `.loading` | ✅ inline + retry | ✅ "No products found" | ✅ identical to WomenPage |
-| Product Detail | ProductPage | ✅ `.loading` | ✅ inline | N/A | ✅ size/color/qty, add to cart |
-| Wishlist (guest) | WishlistPage, ProductCard | ✅ loading text | ✅ catch | ✅ empty msg + CTA | guest: localStorage |
-| Wishlist (logged-in) | WishlistPage, ProductCard | ✅ loading text | ✅ catch | ✅ empty msg + CTA | logged-in: API + context |
-| Cart → Checkout → Order Confirmation | CartPage, CheckoutPage, OrderConfirmationPage | ⚠️ bare `<div id="contentTop">` (no spinner) | ⚠️ Cart: silent catch on qty/remove; Checkout: inline error | ✅ `#emptyCart` | Checkout uses inline styles |
-| Order History | OrdersPage | ✅ `.loading` | ✅ `.error` | ✅ `#emptyCart` | ✅ pagination, status badges |
-| Order Detail | OrderDetailPage | ✅ `.loading` | ✅ `.error` | ⚠️ `.error` not `#emptyCart` | ✅ Spartoo `.panier_*` classes |
-| Account Profile | AccountPage | ✅ `.loading` | ✅ `.error` | N/A | ✅ editable form, sign out |
+#### 3. JWT Expiry Handling
+- **Client-side detection:** `api/client.js` decodes JWT payload (`atob` of second segment) and checks `exp` claim before every request
+- Pre-emptive refresh: if token expires within 30s, refresh triggers automatically before the request fires
+- Server-side: `auth middleware` already catches expired JWTs via `jwt.verify()` and returns 401
 
-### Minor issues spotted
-1. **CartPage/CheckoutPage loading** — bare heading without spinner (inconsistent with site pattern).
-2. **CartPage error handling** — `handleQuantity`/`handleRemove` silently catch errors (no user feedback).
-3. **OrderConfirmationPage** — no fallback for direct navigation (no `location.state`); items array empty; only orderId from searchParams is preserved.
-4. **OrderDetailPage empty state** — uses `<div className="error">` instead of Spartoo `<div id="emptyCart">`.
-5. **HomePage links** — several raw `href="/<spartoo>.php"` remain (non-existent pages, out of scope).
+#### 4. Auto Logout
+- On token expiry (detected at app init or during API calls):
+  - `localStorage` cleared (token, refreshToken, user, cart)
+  - `CustomEvent('auth:logout')` dispatched from `api/client.js`
+  - `AppContext.jsx` listens for `auth:logout` event and dispatches `LOGOUT` reducer
+  - Reducer clears all state (token, user, cart, wishlist)
+- **Init check:** `loadInitialState()` in `AppContext.jsx` checks token expiry on app load and auto-clears expired tokens
+
+#### 5. Refresh Token Flow
+- **Architecture:**
+  - Refresh tokens were previously created by the backend but never used by the client
+  - Now stored in `localStorage` as `refreshToken` alongside the access token
+  - Written on login/register/auth-success in `LoginPage.jsx` and `RegisterPage.jsx`
+- **Auto-renewal** (`api/client.js`):
+  - `apiFetch()` interceptor detects 401 responses
+  - On 401, calls `POST /api/auth/refresh` with stored refresh token
+  - On success: stores new access + refresh tokens, retries original request
+  - On failure: triggers auto-logout
+- **Race condition handling:** `isRefreshing` flag + shared `refreshPromise` prevents concurrent refresh calls
+  - Only one refresh request in flight at a time
+  - All concurrent 401s await the same refresh promise
+- **Backend:** Existing `POST /api/auth/refresh` endpoint (creates new token pair, invalidates old refresh token)
+
+#### 6. Security Headers
+- Helmet configured with:
+  - CSP (above)
+  - `referrerPolicy: 'strict-origin-when-cross-origin'`
+- `x-powered-by` disabled
+- CORS restricted to `CLIENT_URL` in production
+
+### Build Verification
+- `vite build` passes with 0 errors (108 modules, 1.33s)
+- Server starts and all endpoints respond correctly
+- CSRF: requests without `application/json` rejected with 400
+- Refresh: invalid token returns 401, triggers client-side auto-logout
+
+### Key Files Modified This Session
+
+| File | Change |
+|------|--------|
+| `client/src/api/client.js` | Full rewrite: `apiFetch` wrapper with JWT expiry detection, auto-refresh on 401, concurrent request queue, auto-logout event dispatch; `X-Requested-With` header added |
+| `client/src/context/AppContext.jsx` | Token expiry check in `loadInitialState`; `auth:logout` event listener; auto-clears expired tokens on init |
+| `client/src/pages/LoginPage.jsx` | Stores `refreshToken` in localStorage on login |
+| `client/src/pages/RegisterPage.jsx` | Stores `refreshToken` in localStorage on register (2 locations: `onSuccess` helper + inline `handleSubmit`) |
+| `client/vite.config.js` | CSP headers configured on Vite dev server |
+| `client/index.html` | CSP meta tag added for production fallback |
+| `server/src/app.js` | Helmet CSP + referrerPolicy configured; `csrfProtection` middleware added to `/api` routes |
+| `server/src/middleware/csrf.js` | **New** — Content-Type check for mutation endpoints (defense-in-depth CSRF) |
+
+### Threats Mitigated
+
+| Threat | Mitigation | Severity Before | After |
+|--------|-----------|-----------------|-------|
+| Cross-Site Request Forgery (CSRF) | JWT Bearer token (not cookies) + Content-Type check + `X-Requested-With` header | Low | None |
+| Cross-Site Scripting (XSS) — inline script injection | CSP `script-src 'self'` blocks all inline `<script>` tags | Medium | Low |
+| Data exfiltration via `connect-src` | CSP restricts XHR targets to API + Google | Medium | Low |
+| Image-based tracking/pixel injection | CSP `img-src` restricts to known origins | Medium | Low |
+| Token theft — expired token reuse | Auto-refresh + short-lived access tokens (15m) + logout clears state | Medium | Low |
+| Token theft — session replay after logout | Refresh tokens invalidated on use (DB delete + create new) | Medium | Low |
+| Session fixation | New guestId generated on each page load; token cleared on expiry | Low | None |
+| Clickjacking | Helmet default `X-Frame-Options` (DENY) | Medium | Low |
+| MIME-type sniffing | Helmet `X-Content-Type-Options: nosniff` | Low | None |
+| Referrer leakage | `referrerPolicy: strict-origin-when-cross-origin` | Medium | Low |
+
+### Manual Test Checklist
+
+| # | Test | Steps | Expected |
+|---|------|-------|----------|
+| 1 | Login stores refresh token | Login with valid credentials | `localStorage.refreshToken` exists |
+| 2 | Register stores refresh token | Register new account | `localStorage.refreshToken` exists |
+| 3 | API calls include CSRF headers | Inspect any POST request | `Content-Type: application/json`, `X-Requested-With: XMLHttpRequest` |
+| 4 | CSRF blocks wrong Content-Type | POST `application/x-www-form-urlencoded` to `/api/contact` | 400 `Invalid Content-Type` |
+| 5 | Token refresh on 401 | Wait 15m or manually expire token, then make API call | New token in localStorage, request succeeds |
+| 6 | Auto-logout on refresh failure | Clear stored refresh token, then make API call | 401 response, localStorage cleared, redirected |
+| 7 | Token expiry detected at init | Open app with expired token in localStorage | Token cleared, user logged out |
+| 8 | CSP blocks inline scripts | Open DevTools Console — check for CSP violation errors | No CSP errors for legitimate resources |
+| 9 | Google Sign-In works | Click Sign in with Google | Popup opens, auth completes |
+| 10 | Cloudinary images load | Browse products, view product detail | Images load from `res.cloudinary.com` |
+| 11 | Health endpoint | `GET /api/health` | `{ status: "ok", database: "connected" }` |
+| 12 | Refresh endpoint 401 | `POST /api/auth/refresh` with invalid token | `401 Invalid refresh token` |
 
 ### Key files modified this session
 - `client/src/pages/MenPage.jsx` — full structural copy of WomenPage
@@ -136,58 +199,68 @@ cd server && npx prisma studio
 | **Request ID** | `server/src/middleware/requestId.js` | Global UUID middleware, `x-request-id` header. |
 | **Security headers** | `server/src/app.js` | `helmet()`, CORS restricted to `CLIENT_URL`. |
 
-## Session in progress — Phase 5 (Product Discovery Pages)
+## Session in progress — Phase 2 (UI Reference Fix — Pixel Alignment)
 
 ### Goal
-Create all missing pages (product discovery, static content) referenced by Header/Footer navigation, matching Spartoo HTML references pixel-perfectly.
+Align all UI components with Spartoo HTML/CSS references — ProductCard structure & badges, loading/error/empty states, brand search class, removing inline styles.
 
 ### Done
-- **Backend `onSale` filter** — `server/src/services/products.service.js` adds `compareAtPrice: { not: null }` when `filters.onSale === 'true'` (both `buildWhereClause` and `whereNoSearch` branches)
-- **8 product listing pages** (follow WomenPage.jsx pattern: CategoryTree, HorizontalFilters, SortBar, Pagination etc.):
-  - `NewArrivalsPage.jsx` — filter `isNew=true`, banner `/images/sban-news.jpg`
-  - `ClearancePage.jsx` — filter `onSale=true`, banner `/images/sban-soldes.jpg`, default sort `discount_desc`
-  - `ExclusivesPage.jsx` — filter `category=exclusives`, banner `/images/sban-exclusives.jpg`
-  - `SneakersPage.jsx` — filter `category=sneakers`, banner `/images/sban-sneakers.jpg`
-  - `SportPage.jsx` — filter `category=sport`, banner `/images/sban-sport.jpg`
-  - `LuxuryPage.jsx` — filter `category=luxury`, banner `/images/sban-luxe.jpg`
-  - `BagsPage.jsx` — filter `category=bags`, banner `/images/sban-bags.jpg`
-  - `BeautyPage.jsx` — filter `category=beauty`, banner `/images/sban-beauty.jpg`
-- **8 static content pages** (Spartoo `.blocLevel*` / `.info_livraison` layout):
-  - `HelpPage.jsx` — accordion-style help sections (Before your order, Orders, Delivery, Returns)
-  - `FAQPage.jsx` — accordion-style FAQ (Orders, Shipping, Returns, Account)
-  - `TermsPage.jsx` — flat T&C document with 8 sections
-  - `GiftVoucherPage.jsx` — gift card amount selector ($30-$150)
-  - `StudentPage.jsx` — 20% student discount info + steps
-  - `PrivacyPolicyPage.jsx` — privacy policy document (6 sections)
-  - `ReturnsPage.jsx` — returns/refunds guide with steps
-  - `DataProtectionPage.jsx` — data protection policy (5 sections)
-- **Routes added** — all 16 new pages registered in `App.jsx` (paths: `/new-arrivals`, `/clearance`, `/exclusives`, `/sneakers`, `/sport`, `/luxury`, `/bags`, `/beauty`, `/help`, `/faq`, `/terms-and-conditions`, `/gift-voucher`, `/student`, `/privacy`, `/returns`, `/data-protection`)
-- **Build** — `vite build` passes with 0 errors (1.13s, 92 modules)
-
-### Constraints
+- **LoadingState/ErrorState applied to 21 pages**: All listing pages (WomenPage, MenPage, CategoryPage, BagsPage, BeautyPage, ClearancePage, EcoFriendlyPage, ExclusivesPage, LuxuryPage, NewArrivalsPage, SneakersPage, SportPage), BrandsPage, BrandDetailPage, TrendsPage, TrendDetailPage, and WishlistPage now use `<LoadingState>`/`<ErrorState>` components instead of raw `<div className="loading/error">`.
+- **Brand search class**: HorizontalFilters `input` now uses `className="advanced_menu_brand_search"` (Spartoo reference class). Inline `.hfilter-search` style definition removed.
+- **Inline styles removed**: VerifyEmailPage (`style={{ padding: '1em 0' }}` removed, parent `.loginContent` provides spacing). NotFound.jsx wrapped in `#parent > #contenu` with `className="btn btn-noir"` on link.
+- **WishlistPage JSX fixed**: Missing fragment wrapper around `ProductCard` + remove button caused build error. Wrapped in `<div className="productWishlistItem">`.
+- **Minor issues fixed**:
+  - CartPage: added `<LoadingState>` spinner, `fetchError` tracking with retry, `.registration_error` class for mutation errors
+  - OrderConfirmationPage: fallback `#emptyCart` for direct navigation (no `location.state`), LoadingState/ErrorState components
+  - OrderDetailPage: `#emptyCart` empty state instead of bare `<div className="error">`, LoadingState/ErrorState
+  - HomePage: last raw `<a href="/house/beauty">` and `window.location.href` converted to React Router `<Link>`/`navigate`
+- **Minor issues fixed**:
+  - CartPage: added `<LoadingState>` spinner, `fetchError` tracking with retry, `.registration_error` class for mutation errors
+  - OrderConfirmationPage: fallback `#emptyCart` for direct navigation (no `location.state`), LoadingState/ErrorState components
+  - OrderDetailPage: `#emptyCart` empty state instead of bare `<div className="error">`, LoadingState/ErrorState
+  - HomePage: last raw `<a href="/house/beauty">` and `window.location.href` converted to React Router `<Link>`/`navigate`
+- **11 missing pages built**: AccessoriesPage, LargeSizesPage, AboutPage, ContactPage, SponsorPage, LegalMentionsPage, MarketplacePage, DigitalServiceActPage, MobileAppPage (static content + listing pages matching Spartoo patterns), TrendsFashionRedirect (`/trends-fashion` → `/trends`), `/mobile/women` → `/women` via Navigate
+- **Routes added** — all 11 new pages registered in App.jsx
+- **Build** — `vite build` passes with 0 errors (1.25s, 106 modules)
 - Zero CSS files modified
 - All product listing pages follow WomenPage.jsx pattern (API-driven with loading/error/empty states)
 - All static pages use Spartoo CSS class names (`#parent`, `.panier_title`, `.info_livraison`, `.panier_contenu`, `.blocLevel*`, `.h*level`)
 
-### Key files created this session
-- `client/src/pages/NewArrivalsPage.jsx`
-- `client/src/pages/ClearancePage.jsx`
-- `client/src/pages/ExclusivesPage.jsx`
-- `client/src/pages/SneakersPage.jsx`
-- `client/src/pages/SportPage.jsx`
-- `client/src/pages/LuxuryPage.jsx`
-- `client/src/pages/BagsPage.jsx`
-- `client/src/pages/BeautyPage.jsx`
-- `client/src/pages/HelpPage.jsx`
-- `client/src/pages/FAQPage.jsx`
-- `client/src/pages/TermsPage.jsx`
-- `client/src/pages/GiftVoucherPage.jsx`
-- `client/src/pages/StudentPage.jsx`
-- `client/src/pages/PrivacyPolicyPage.jsx`
-- `client/src/pages/ReturnsPage.jsx`
-- `client/src/pages/DataProtectionPage.jsx`
-- `client/src/App.jsx` — 16 new routes added
-- `server/src/services/products.service.js` — `onSale` filter added
+### Key files modified this session
+- `client/src/pages/MenPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/CategoryPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/BagsPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/BeautyPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/ClearancePage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/EcoFriendlyPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/ExclusivesPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/LuxuryPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/NewArrivalsPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/SneakersPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/SportPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/BrandsPage.jsx` — LoadingState/ErrorState applied (added error state)
+- `client/src/pages/BrandDetailPage.jsx` — LoadingState/ErrorState applied (added error state)
+- `client/src/pages/TrendsPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/TrendDetailPage.jsx` — LoadingState/ErrorState applied
+- `client/src/pages/WishlistPage.jsx` — fixed missing fragment wrapper bug
+- `client/src/pages/VerifyEmailPage.jsx` — inline styles removed
+- `client/src/pages/NotFound.jsx` — inline styles replaced with Spartoo classes
+- `client/src/components/HorizontalFilters.jsx` — brand search uses `advanced_menu_brand_search`
+- `client/src/pages/CartPage.jsx` — LoadingState spinner, fetchError + retry, `.registration_error` class
+- `client/src/pages/OrderConfirmationPage.jsx` — direct navigation fallback, LoadingState/ErrorState
+- `client/src/pages/OrderDetailPage.jsx` — `#emptyCart` empty state, LoadingState/ErrorState
+- `client/src/pages/HomePage.jsx` — raw `<a>`/`window.location.href` → React Router `<Link>`/`navigate`
+- `client/src/pages/AccessoriesPage.jsx` — new listing page (category: accessories)
+- `client/src/pages/LargeSizesPage.jsx` — new listing page (category: large-sizes)
+- `client/src/pages/AboutPage.jsx` — new static page
+- `client/src/pages/ContactPage.jsx` — new static page with form
+- `client/src/pages/SponsorPage.jsx` — new static page with form
+- `client/src/pages/LegalMentionsPage.jsx` — new static page
+- `client/src/pages/MarketplacePage.jsx` — new static page
+- `client/src/pages/DigitalServiceActPage.jsx` — new static page
+- `client/src/pages/MobileAppPage.jsx` — new static page
+- `client/src/pages/TrendsFashionRedirect.jsx` — redirect /trends-fashion → /trends
+- `client/src/App.jsx` — 11 new routes added
 
 ## Pixel reference
 

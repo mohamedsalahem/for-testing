@@ -99,54 +99,54 @@ const SECONDARY_FILTER_BOXES = [
     { id: 'ma4', value: '4', label: 'Ethical products' },
   ]},
   { key: 'seller', label: 'Seller', options: [
-    { id: 'sellerspartoo', value: 'spartoo', label: 'Spartoo' },
+    { id: 'sellerspartoo', value: 'spartoo', label: 'Store' },
   ]},
   { key: 'country', label: 'Country of manufacture', options: [
-    { id: 'country250', value: '250', label: 'Europe' },
-    { id: 'country73', value: '73', label: 'France' },
-    { id: 'country105', value: '105', label: 'Italia' },
-    { id: 'country171', value: '171', label: 'Portugal' },
-    { id: 'country195', value: '195', label: 'Spain' },
+    { id: 'country250', value: 'Europe', label: 'Europe' },
+    { id: 'country73', value: 'France', label: 'France' },
+    { id: 'country105', value: 'Italia', label: 'Italia' },
+    { id: 'country171', value: 'Portugal', label: 'Portugal' },
+    { id: 'country195', value: 'Spain', label: 'Spain' },
   ]},
   { key: 'collection', label: 'Collection', options: [
-    { id: 'collectionAH', value: 'AH', label: 'Autumn/Winter' },
-    { id: 'collectionPE', value: 'PE', label: 'Spring/Summer' },
+    { id: 'collectionAH', value: 'Autumn/Winter', label: 'Autumn/Winter' },
+    { id: 'collectionPE', value: 'Spring/Summer', label: 'Spring/Summer' },
   ]},
   { key: 'bc', label: 'Toe shape', options: [
-    { id: 'bc245', value: '245', label: 'Peep' },
-    { id: 'bc243', value: '243', label: 'Pointed' },
-    { id: 'bc244', value: '244', label: 'Round' },
-    { id: 'bc242', value: '242', label: 'Square' },
+    { id: 'bc245', value: 'Peep', label: 'Peep' },
+    { id: 'bc243', value: 'Pointed', label: 'Pointed' },
+    { id: 'bc244', value: 'Round', label: 'Round' },
+    { id: 'bc242', value: 'Square', label: 'Square' },
   ]},
   { key: 'talon', label: 'Heel', options: [
-    { id: 'talon1', value: '1', label: 'Flat : 0 cm' },
-    { id: 'talon2', value: '2', label: 'Small : 1 to 2cm' },
-    { id: 'talon3', value: '3', label: 'Medium : 3 to 5cm' },
-    { id: 'talon4', value: '4', label: 'High : 6 to 8cm' },
-    { id: 'talon5', value: '5', label: 'Extra High : 9cm and up' },
+    { id: 'talon1', value: 'Flat', label: 'Flat : 0 cm' },
+    { id: 'talon2', value: 'Small', label: 'Small : 1 to 2cm' },
+    { id: 'talon3', value: 'Medium', label: 'Medium : 3 to 5cm' },
+    { id: 'talon4', value: 'High', label: 'High : 6 to 8cm' },
+    { id: 'talon5', value: 'Extra High', label: 'Extra High : 9cm and up' },
   ]},
   { key: 'td', label: 'Trends', options: [
-    { id: 'td256', value: '256', label: 'Camouflage' },
-    { id: 'td261', value: '261', label: 'Chelsea' },
-    { id: 'td268', value: '268', label: 'Denim' },
-    { id: 'td563', value: '563', label: 'Exotic' },
-    { id: 'td255', value: '255', label: 'Floral' },
-    { id: 'td258', value: '258', label: 'Fringes' },
-    { id: 'td259', value: '259', label: 'Fur' },
-    { id: 'td266', value: '266', label: 'Glitter' },
-    { id: 'td267', value: '267', label: 'Glossed' },
-    { id: 'td251', value: '251', label: 'Leopard' },
-    { id: 'td265', value: '265', label: 'Platforms' },
-    { id: 'td254', value: '254', label: 'Polka dot' },
-    { id: 'td257', value: '257', label: 'Quilted' },
-    { id: 'td260', value: '260', label: 'Salome' },
-    { id: 'td476', value: '476', label: 'Seaside' },
-    { id: 'td252', value: '252', label: 'Snake' },
-    { id: 'td262', value: '262', label: 'Spartan' },
-    { id: 'td269', value: '269', label: 'Stripes' },
-    { id: 'td250', value: '250', label: 'Studs' },
-    { id: 'td312', value: '312', label: 'Velvet' },
-    { id: 'td253', value: '253', label: 'Zebra' },
+    { id: 'td256', value: 'Camouflage', label: 'Camouflage' },
+    { id: 'td261', value: 'Chelsea', label: 'Chelsea' },
+    { id: 'td268', value: 'Denim', label: 'Denim' },
+    { id: 'td563', value: 'Exotic', label: 'Exotic' },
+    { id: 'td255', value: 'Floral', label: 'Floral' },
+    { id: 'td258', value: 'Fringes', label: 'Fringes' },
+    { id: 'td259', value: 'Fur', label: 'Fur' },
+    { id: 'td266', value: 'Glitter', label: 'Glitter' },
+    { id: 'td267', value: 'Glossed', label: 'Glossed' },
+    { id: 'td251', value: 'Leopard', label: 'Leopard' },
+    { id: 'td265', value: 'Platforms', label: 'Platforms' },
+    { id: 'td254', value: 'Polka dot', label: 'Polka dot' },
+    { id: 'td257', value: 'Quilted', label: 'Quilted' },
+    { id: 'td260', value: 'Salome', label: 'Salome' },
+    { id: 'td476', value: 'Seaside', label: 'Seaside' },
+    { id: 'td252', value: 'Snake', label: 'Snake' },
+    { id: 'td262', value: 'Spartan', label: 'Spartan' },
+    { id: 'td269', value: 'Stripes', label: 'Stripes' },
+    { id: 'td250', value: 'Studs', label: 'Studs' },
+    { id: 'td312', value: 'Velvet', label: 'Velvet' },
+    { id: 'td253', value: 'Zebra', label: 'Zebra' },
   ]},
 ]
 
@@ -176,6 +176,14 @@ export default function HorizontalFilters({ activeFilters, onFilterChange }) {
     if (key === 'type') return activeFilters.category
     if (key === 'marque') return activeFilters.brand
     if (key === 'colors') return activeFilters.color
+    if (key === 'modele_id') return activeFilters.model
+    if (key === 'ma') return activeFilters.ethical
+    if (key === 'seller') return activeFilters.seller
+    if (key === 'country') return activeFilters.country
+    if (key === 'collection') return activeFilters.collection
+    if (key === 'bc') return activeFilters.toe_shape
+    if (key === 'talon') return activeFilters.heel
+    if (key === 'td') return activeFilters.trends
     return ''
   }
 
@@ -189,12 +197,19 @@ export default function HorizontalFilters({ activeFilters, onFilterChange }) {
       update.gender = activeFilters.gender === map[value] ? '' : map[value]
     }
     else if (key === 'type') {
-      const map = { '1': 'shoes', '200': 'bags', '300': 'clothing', '400': 'watches', '600': 'accessories', '611': 'underwear', '612': 'home' }
+      const map = { '1': 'shoes', '200': 'bags', '300': 'clothes', '400': 'watches', '600': 'accessories', '611': 'underwear', '612': 'home' }
       update.category = activeFilters.category === map[value] ? '' : map[value]
     }
     else if (key === 'marque') update.brand = activeFilters.brand === value ? '' : value
     else if (key === 'colors') update.color = activeFilters.color?.toLowerCase() === value.toLowerCase() ? '' : value.toLowerCase()
     else if (key === 'modele_id') update.model = activeFilters.model === value ? '' : value
+    else if (key === 'ma') update.ethical = activeFilters.ethical === value ? '' : value
+    else if (key === 'seller') update.seller = activeFilters.seller === value ? '' : value
+    else if (key === 'country') update.country = activeFilters.country === value ? '' : value
+    else if (key === 'collection') update.collection = activeFilters.collection === value ? '' : value
+    else if (key === 'bc') update.toe_shape = activeFilters.toe_shape === value ? '' : value
+    else if (key === 'talon') update.heel = activeFilters.heel === value ? '' : value
+    else if (key === 'td') update.trends = activeFilters.trends === value ? '' : value
     onFilterChange({ ...activeFilters, ...update, page: 1 })
   }
 
@@ -205,7 +220,7 @@ export default function HorizontalFilters({ activeFilters, onFilterChange }) {
       return av === map[value]
     }
     if (key === 'type') {
-      const map = { '1': 'shoes', '200': 'bags', '300': 'clothing', '400': 'watches', '600': 'accessories', '611': 'underwear', '612': 'home' }
+      const map = { '1': 'shoes', '200': 'bags', '300': 'clothes', '400': 'watches', '600': 'accessories', '611': 'underwear', '612': 'home' }
       return av === map[value]
     }
     if (key === 'colors') return av?.toLowerCase() === value.toLowerCase()
@@ -234,7 +249,7 @@ export default function HorizontalFilters({ activeFilters, onFilterChange }) {
             {filter.search && (
               <input
                 type="text"
-                className="hfilter-search"
+                className="advanced_menu_brand_search"
                 placeholder={filter.key === 'marque' ? 'Search by brand' : 'Rechercher un modele'}
                 value={filter.key === 'marque' ? brandSearch : modelSearch}
                 onChange={(e) => {
@@ -367,13 +382,6 @@ export default function HorizontalFilters({ activeFilters, onFilterChange }) {
   overflow-y: auto;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
   margin-top: 2px;
-}
-.hfilter-search {
-  width: calc(100% - 8px);
-  margin: 4px;
-  padding: 2px 4px;
-  border: 1px solid #ccc;
-  box-sizing: border-box;
 }
 .hfilter-options {
   max-height: 250px;

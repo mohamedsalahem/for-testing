@@ -32,6 +32,7 @@ model Product {
   CartItem       CartItem[]
   OrderItem      OrderItem[]
   WishlistItem   WishlistItem[]
+  RecentlyViewed RecentlyViewed[]
 
   @@index([brandId])
   @@index([categoryId])
@@ -92,11 +93,15 @@ model User {
   googleId     String?        @unique
   role         String         @default("customer")
   isGuest      Boolean        @default(false)
-  emailVerified Boolean       @default(false)
+  emailVerified       Boolean    @default(false)
   emailVerificationToken String?
-  loginAttempts Int           @default(0)
-  lockUntil     DateTime?
-  address      String?   @db.Text
+  securityQuestion    String?
+  securityAnswerHash  String?
+  recoveryAttempts    Int        @default(0)
+  recoveryLockedUntil DateTime?
+  loginAttempts       Int        @default(0)
+  lockUntil           DateTime?
+  address             String?    @db.Text
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
   Cart              Cart?
@@ -108,6 +113,7 @@ model User {
   PasswordResetToken PasswordResetToken[]
   ReturnRequest     ReturnRequest[]
   Notification      Notification[]
+  RecentlyViewed    RecentlyViewed[]
 }
 
 model Banner {
@@ -240,12 +246,13 @@ model Notification {
 }
 
 model RefreshToken {
-  id        String   @id
-  token     String   @unique
+  id        String    @id
+  token     String    @unique
   userId    String
-  User      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  User      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   expiresAt DateTime
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
+  usedAt    DateTime?
 
   @@index([userId])
 }
@@ -348,6 +355,18 @@ model IdempotencyRecord {
   orderId   String?
   response  String?  @db.Text
   createdAt DateTime @default(now())
+}
+
+model RecentlyViewed {
+  id        String   @id
+  userId    String
+  productId String
+  viewedAt  DateTime @default(now())
+  User      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  Product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@index([userId, viewedAt])
 }
 
 model WishlistItem {

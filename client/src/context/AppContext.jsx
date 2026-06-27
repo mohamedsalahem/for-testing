@@ -1,10 +1,19 @@
-import { createContext, useReducer, useContext } from 'react'
+import { createContext, useReducer, useContext, useEffect } from 'react'
 
 const AppContext = createContext(null)
 const AppDispatch = createContext(null)
 
 function generateGuestId() {
   return 'guest-' + crypto.randomUUID()
+}
+
+function getTokenExpiry() {
+  try {
+    const token = localStorage.getItem('token')
+    if (!token) return 0
+    const payload = JSON.parse(atob(token.split('.')[1]))
+    return (payload.exp || 0) * 1000
+  } catch { return 0 }
 }
 
 function loadInitialState() {
@@ -16,6 +25,14 @@ function loadInitialState() {
     token = localStorage.getItem('token')
     const saved = localStorage.getItem('user')
     if (saved) user = JSON.parse(saved)
+    // Auto-logout if token expired
+    if (token && getTokenExpiry() < Date.now()) {
+      localStorage.removeItem('token')
+      localStorage.removeItem('refreshToken')
+      localStorage.removeItem('user')
+      token = null
+      user = null
+    }
     guestId = localStorage.getItem('guestId')
     if (!guestId) {
       guestId = generateGuestId()
@@ -74,10 +91,17 @@ function appReducer(state, action) {
       next = { ...state, cart: action.payload }
       persistCart(next.cart)
       return next
+    case 'CLEAR_CART':
+      next = { ...state, cart: [] }
+      persistCart([])
+      return next
+    case 'CLEAR_WISHLIST':
+      return { ...state, wishlist: [] }
     case 'WISHLIST_TOGGLE': {
-      const exists = state.wishlist.find((item) => item.id === action.payload.id)
+      const pid = action.payload.productId
+      const exists = state.wishlist.find((item) => item.productId === pid)
       if (exists) {
-        next = { ...state, wishlist: state.wishlist.filter((item) => item.id !== action.payload.id) }
+        next = { ...state, wishlist: state.wishlist.filter((item) => item.productId !== pid) }
       } else {
         next = { ...state, wishlist: [...state.wishlist, action.payload] }
       }
@@ -103,6 +127,14 @@ function appReducer(state, action) {
 
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState)
+
+  useEffect(() => {
+    function handleLogout() {
+      dispatch({ type: 'LOGOUT' })
+    }
+    window.addEventListener('auth:logout', handleLogout)
+    return () => window.removeEventListener('auth:logout', handleLogout)
+  }, [])
 
   return (
     <AppContext.Provider value={state}>

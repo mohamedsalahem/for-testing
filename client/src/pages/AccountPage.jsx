@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp, useAppDispatch } from '../context/AppContext'
 import { getMe, updateMe } from '../api/auth'
+import { SEOHead } from '../components/SEOHead'
 
 function Field({ label, value, field, type, maxLen, editing, onChange }) {
   const autoMap = { firstname: 'given-name', lastname: 'family-name', email_address: 'email', address: 'street-address' }
@@ -153,9 +154,10 @@ function AccountPage() {
 
   if (loading) return <div className="loading">Loading account...</div>
 
-  return (
-    <div id="parent">
-      <div id="contentTopCompte">
+    return (
+      <div id="parent">
+        <SEOHead title="My Account" description="Manage your Family Spirit account settings." noindex />
+        <div id="contentTopCompte">
         <a href="/" onClick={(e) => { e.preventDefault(); handleLogout() }} className="deconnect">Sign Out</a>
         <h1>Welcome {firstName || lastName ? `${firstName} ${lastName}` : email}</h1>
       </div>
@@ -205,7 +207,7 @@ function AccountPage() {
               >My vouchers</div>
               <ul style={{ display: expanded.Advantage ? 'block' : 'none' }} className="smenuCompte" id="Advantage_ulid">
                 <li><a href="#sponsorship" onClick={(e) => e.preventDefault()}>My sponsorships</a></li>
-                <li><a href="#loyalty" onClick={(e) => e.preventDefault()}>My Loyalty Points / Spartoo&Me Club</a></li>
+                <li><a href="#loyalty" onClick={(e) => e.preventDefault()}>My Loyalty Points / Loyalty Club</a></li>
                 <li><a href="#gift-card" onClick={(e) => e.preventDefault()}>Activate a gift voucher</a></li>
               </ul>
             </li>
@@ -238,7 +240,7 @@ function AccountPage() {
               {address ? (
                 <>
                   <h3>My main address</h3>
-                  <div className="italic">This address is used as the main address for shipping and invoicing all your SPARTOO.EU orders.</div>
+                  <div className="italic">This address is used as the main address for shipping and invoicing all your orders.</div>
                   <div className="adresseBloc">
                     <div>
                       {firstName} {lastName}<br />

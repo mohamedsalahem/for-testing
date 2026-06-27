@@ -1,5 +1,9 @@
+import { SEOHead } from '../components/SEOHead'
+
 function ReturnsPage() {
   return (
+    <>
+    <SEOHead title="Returns & Exchanges" description="Learn about our returns and exchanges policy." />
     <div id="parent">
       <div className="panier_title">
         <div><h1>Returns & Refunds</h1></div>
@@ -31,6 +35,7 @@ function ReturnsPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

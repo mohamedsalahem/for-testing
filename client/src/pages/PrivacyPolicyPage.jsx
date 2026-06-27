@@ -1,5 +1,9 @@
+import { SEOHead } from '../components/SEOHead'
+
 function PrivacyPolicyPage() {
   return (
+    <>
+    <SEOHead title="Privacy Policy" description="Read the Family Spirit privacy policy." />
     <div id="parent">
       <div className="panier_title">
         <div><h1>Privacy Policy</h1></div>
@@ -35,6 +39,7 @@ function PrivacyPolicyPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

@@ -1,5 +1,9 @@
+import { SEOHead } from '../components/SEOHead'
+
 function HelpPage() {
   return (
+    <>
+    <SEOHead title="Help & Support" description="Get help and support for your Family Spirit shopping experience." />
     <div id="parent">
       <div className="panier_title">
         <div><h1>Help & Contact</h1></div>
@@ -73,6 +77,7 @@ function HelpPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

@@ -77,7 +77,7 @@ const COLORS = [
 ]
 
 const SELLER_OPTIONS = [
-  { id: 'sellerspartoo', filterId: 'spartoo', label: 'Spartoo' },
+  { id: 'sellerspartoo', filterId: 'spartoo', label: 'Store' },
   { id: 'sellerpartenaires', filterId: 'partenaires', label: '' },
 ]
 
@@ -177,7 +177,7 @@ function AdvancedFilters({ activeFilters, onFilterChange }) {
       return activeFilters.gender === map[value]
     }
     if (key === 'type') {
-      const map = { '1': 'shoes', '200': 'bags', '300': 'clothing', '400': 'watches', '600': 'accessories', '603': 'accessories', '611': 'underwear', '612': 'home' }
+      const map = { '1': 'shoes', '200': 'bags', '300': 'clothes', '400': 'watches', '600': 'accessories', '603': 'accessories', '611': 'underwear', '612': 'home' }
       return activeFilters.category === map[value]
     }
     if (key === 'color') return activeFilters.color && activeFilters.color.toLowerCase() === value.toLowerCase()
@@ -191,7 +191,7 @@ function AdvancedFilters({ activeFilters, onFilterChange }) {
       return
     }
     if (key === 'type') {
-      const map = { '1': 'shoes', '200': 'bags', '300': 'clothing', '600': 'accessories', '603': 'accessories', '611': 'underwear', '612': 'home' }
+      const map = { '1': 'shoes', '200': 'bags', '300': 'clothes', '600': 'accessories', '603': 'accessories', '611': 'underwear', '612': 'home' }
       handleToggle('category', map[value] || value)
       return
     }

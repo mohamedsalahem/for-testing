@@ -1,54 +1,88 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { HelmetProvider } from 'react-helmet-async'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AppProvider } from './context/AppContext'
 import Layout from './components/Layout.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
-import HomePage from './pages/HomePage.jsx'
-import ProductsPage from './pages/ProductsPage.jsx'
-import CategoryPage from './pages/CategoryPage.jsx'
-import WomenPage from './pages/WomenPage.jsx'
-import MenPage from './pages/MenPage.jsx'
-import ProductDetailPage from './pages/ProductDetailPage.jsx'
-import LoginPage from './pages/LoginPage.jsx'
-import RegisterPage from './pages/RegisterPage.jsx'
-import ForgotPasswordPage from './pages/ForgotPasswordPage.jsx'
-import ResetPasswordPage from './pages/ResetPasswordPage.jsx'
-import VerifyEmailPage from './pages/VerifyEmailPage.jsx'
-import CartPage from './pages/CartPage.jsx'
-import WishlistPage from './pages/WishlistPage.jsx'
-import BrandsPage from './pages/BrandsPage.jsx'
-import BrandDetailPage from './pages/BrandDetailPage.jsx'
-import AccountPage from './pages/AccountPage.jsx'
-import TrendsPage from './pages/TrendsPage.jsx'
-import TrendDetailPage from './pages/TrendDetailPage.jsx'
-import NewArrivalsPage from './pages/NewArrivalsPage.jsx'
-import ClearancePage from './pages/ClearancePage.jsx'
-import ExclusivesPage from './pages/ExclusivesPage.jsx'
-import SneakersPage from './pages/SneakersPage.jsx'
-import SportPage from './pages/SportPage.jsx'
-import LuxuryPage from './pages/LuxuryPage.jsx'
-import BagsPage from './pages/BagsPage.jsx'
-import BeautyPage from './pages/BeautyPage.jsx'
-import HelpPage from './pages/HelpPage.jsx'
-import FAQPage from './pages/FAQPage.jsx'
-import TermsPage from './pages/TermsPage.jsx'
-import GiftVoucherPage from './pages/GiftVoucherPage.jsx'
-import StudentPage from './pages/StudentPage.jsx'
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage.jsx'
-import ReturnsPage from './pages/ReturnsPage.jsx'
-import DataProtectionPage from './pages/DataProtectionPage.jsx'
-import EcoFriendlyPage from './pages/EcoFriendlyPage.jsx'
-import CheckoutPage from './pages/CheckoutPage.jsx'
-import OrderConfirmationPage from './pages/OrderConfirmationPage.jsx'
-import OrdersPage from './pages/OrdersPage.jsx'
-import OrderDetailPage from './pages/OrderDetailPage.jsx'
-import NotFound from './pages/NotFound.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
+import { SEOHead } from './components/SEOHead.jsx'
+
+const HomePage = lazy(() => import('./pages/HomePage.jsx'))
+const ProductsPage = lazy(() => import('./pages/ProductsPage.jsx'))
+const CategoryPage = lazy(() => import('./pages/CategoryPage.jsx'))
+const WomenPage = lazy(() => import('./pages/WomenPage.jsx'))
+const MenPage = lazy(() => import('./pages/MenPage.jsx'))
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage.jsx'))
+const LoginPage = lazy(() => import('./pages/LoginPage.jsx'))
+const RegisterPage = lazy(() => import('./pages/RegisterPage.jsx'))
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage.jsx'))
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage.jsx'))
+const VerifyEmailPage = lazy(() => import('./pages/VerifyEmailPage.jsx'))
+const CartPage = lazy(() => import('./pages/CartPage.jsx'))
+const WishlistPage = lazy(() => import('./pages/WishlistPage.jsx'))
+const BrandsPage = lazy(() => import('./pages/BrandsPage.jsx'))
+const BrandDetailPage = lazy(() => import('./pages/BrandDetailPage.jsx'))
+const AccountPage = lazy(() => import('./pages/AccountPage.jsx'))
+const TrendsPage = lazy(() => import('./pages/TrendsPage.jsx'))
+const TrendDetailPage = lazy(() => import('./pages/TrendDetailPage.jsx'))
+const NewArrivalsPage = lazy(() => import('./pages/NewArrivalsPage.jsx'))
+const ClearancePage = lazy(() => import('./pages/ClearancePage.jsx'))
+const ExclusivesPage = lazy(() => import('./pages/ExclusivesPage.jsx'))
+const SneakersPage = lazy(() => import('./pages/SneakersPage.jsx'))
+const SportPage = lazy(() => import('./pages/SportPage.jsx'))
+const LuxuryPage = lazy(() => import('./pages/LuxuryPage.jsx'))
+const BagsPage = lazy(() => import('./pages/BagsPage.jsx'))
+const BeautyPage = lazy(() => import('./pages/BeautyPage.jsx'))
+const HelpPage = lazy(() => import('./pages/HelpPage.jsx'))
+const FAQPage = lazy(() => import('./pages/FAQPage.jsx'))
+const TermsPage = lazy(() => import('./pages/TermsPage.jsx'))
+const GiftVoucherPage = lazy(() => import('./pages/GiftVoucherPage.jsx'))
+const StudentPage = lazy(() => import('./pages/StudentPage.jsx'))
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage.jsx'))
+const ReturnsPage = lazy(() => import('./pages/ReturnsPage.jsx'))
+const DataProtectionPage = lazy(() => import('./pages/DataProtectionPage.jsx'))
+const EcoFriendlyPage = lazy(() => import('./pages/EcoFriendlyPage.jsx'))
+const AccessoriesPage = lazy(() => import('./pages/AccessoriesPage.jsx'))
+const LargeSizesPage = lazy(() => import('./pages/LargeSizesPage.jsx'))
+const AboutPage = lazy(() => import('./pages/AboutPage.jsx'))
+const ContactPage = lazy(() => import('./pages/ContactPage.jsx'))
+const SponsorPage = lazy(() => import('./pages/SponsorPage.jsx'))
+const LegalMentionsPage = lazy(() => import('./pages/LegalMentionsPage.jsx'))
+const MarketplacePage = lazy(() => import('./pages/MarketplacePage.jsx'))
+const DigitalServiceActPage = lazy(() => import('./pages/DigitalServiceActPage.jsx'))
+const MobileAppPage = lazy(() => import('./pages/MobileAppPage.jsx'))
+const TrendsFashionRedirect = lazy(() => import('./pages/TrendsFashionRedirect.jsx'))
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage.jsx'))
+const OrderConfirmationPage = lazy(() => import('./pages/OrderConfirmationPage.jsx'))
+const OrdersPage = lazy(() => import('./pages/OrdersPage.jsx'))
+const OrderDetailPage = lazy(() => import('./pages/OrderDetailPage.jsx'))
+const NotFound = lazy(() => import('./pages/NotFound.jsx'))
+const ForbiddenPage = lazy(() => import('./pages/ForbiddenPage.jsx'))
+const ServerErrorPage = lazy(() => import('./pages/ServerErrorPage.jsx'))
+
+function AppFallback() {
+  return (
+    <div id="parent">
+      <div id="contenu" style={{ padding: '4em 0', textAlign: 'center' }}>
+        <div style={{
+          width: 40, height: 40, margin: '0 auto',
+          border: '3px solid #e0e0e0', borderTopColor: '#333',
+          borderRadius: '50%', animation: 'spin 0.8s linear infinite',
+        }} />
+        <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+      </div>
+    </div>
+  )
+}
 
 function App() {
   return (
+    <HelmetProvider>
+    <SEOHead />
     <ErrorBoundary>
     <AppProvider>
       <BrowserRouter>
+        <Suspense fallback={<AppFallback />}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
@@ -87,16 +121,31 @@ function App() {
             <Route path="/returns" element={<ReturnsPage />} />
             <Route path="/data-protection" element={<DataProtectionPage />} />
             <Route path="/eco-friendly" element={<EcoFriendlyPage />} />
+            <Route path="/accessories" element={<AccessoriesPage />} />
+            <Route path="/large-sizes" element={<LargeSizesPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/sponsor" element={<SponsorPage />} />
+            <Route path="/legal-mentions" element={<LegalMentionsPage />} />
+            <Route path="/marketplace" element={<MarketplacePage />} />
+            <Route path="/digital-service-act" element={<DigitalServiceActPage />} />
+            <Route path="/mobile-app" element={<MobileAppPage />} />
+            <Route path="/trends-fashion" element={<TrendsFashionRedirect />} />
+            <Route path="/mobile/women" element={<Navigate to="/women" replace />} />
             <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
             <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
             <Route path="/orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
             <Route path="/orders/:id" element={<ProtectedRoute><OrderDetailPage /></ProtectedRoute>} />
+            <Route path="/403" element={<ForbiddenPage />} />
+            <Route path="/500" element={<ServerErrorPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </AppProvider>
     </ErrorBoundary>
+    </HelmetProvider>
   )
 }
 

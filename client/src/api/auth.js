@@ -24,6 +24,10 @@ export function requestPasswordReset(email) {
   return apiPost('/auth/password-reset/request', { email })
 }
 
+export function verifySecurityAnswer(email, answer) {
+  return apiPost('/auth/password-reset/verify-security-answer', { email, answer })
+}
+
 export function resetPassword(token, password) {
   return apiPost('/auth/password-reset/confirm', { token, password })
 }

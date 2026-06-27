@@ -34,7 +34,7 @@ const ACCESSORY_STYLES = [
 const CATEGORY_SECTIONS = [
   { id: '1', title: 'Shoes', slug: 'shoes', predefined: SHOE_STYLES },
   { id: '200', title: 'Handbags', slug: 'bags', predefined: BAG_STYLES },
-  { id: '300', title: 'Clothes', slug: 'clothing', predefined: CLOTHING_STYLES },
+  { id: '300', title: 'Clothes', slug: 'clothes', predefined: CLOTHING_STYLES },
   { id: '600', title: 'Accessories', slug: 'accessories', predefined: ACCESSORY_STYLES },
 ]
 
@@ -77,14 +77,39 @@ function CategoryTree({ activeFilters, onFilterChange }) {
       const name = c.name.toLowerCase()
       if (sectionSlug === 'shoes') return name.includes('shoe') || name.includes('boot') || name.includes('sneaker') || name.includes('trainer') || name.includes('sandal') || name.includes('loafer')
       if (sectionSlug === 'bags') return name.includes('bag') || name.includes('purse') || name.includes('wallet') || name.includes('clutch')
-      if (sectionSlug === 'clothing') return !name.includes('shoe') && !name.includes('boot') && !name.includes('bag') && !name.includes('accessor') && !name.includes('purse') && !name.includes('wallet')
+      if (sectionSlug === 'clothes') return !name.includes('shoe') && !name.includes('boot') && !name.includes('bag') && !name.includes('accessor') && !name.includes('purse') && !name.includes('wallet')
       if (sectionSlug === 'accessories') return name.includes('accessor') || name.includes('hat') || name.includes('belt') || name.includes('scarf')
       return false
     })
   }
 
   function handleCategoryClick(slug) {
-    onFilterChange({ ...activeFilters, category: slug === activeFilters.category ? null : slug, page: 1 })
+    onFilterChange({ ...activeFilters, category: slug === activeFilters.category ? null : slug, style: undefined, page: 1 })
+  }
+
+  function handleStyleToggle(slug, sectionSlug) {
+    const currentStyles = activeFilters.style ? activeFilters.style.split(',').filter(Boolean) : []
+    const idx = currentStyles.indexOf(slug)
+    const newStyles = idx >= 0 ? currentStyles.filter(s => s !== slug) : [...currentStyles, slug]
+    onFilterChange({
+      ...activeFilters,
+      style: newStyles.length > 0 ? newStyles.join(',') : undefined,
+      page: 1,
+    })
+  }
+
+  function isSectionActive(section) {
+    if (activeFilters.category === section.slug) return true
+    if (!activeFilters.style || !section.predefined) return false
+    const activeStyles = activeFilters.style.split(',')
+    return section.predefined.some(name => {
+      const slug = section.slug + '-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+      return activeStyles.includes(slug)
+    })
+  }
+
+  function isStyleActive(slug) {
+    return activeFilters.style && activeFilters.style.split(',').includes(slug)
   }
 
   return (
@@ -93,11 +118,11 @@ function CategoryTree({ activeFilters, onFilterChange }) {
       <div id="style">
         {CATEGORY_SECTIONS.map((section) => {
           const items = section.predefined
-            ? section.predefined.map((name, i) => ({ id: section.id + '_' + i, name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }))
+            ? section.predefined.map((name, i) => ({ id: section.id + '_' + i, name, slug: section.slug + '-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }))
             : getStylesForSection(section.slug)
           return (
             <div key={section.id}>
-              <div className="adv_title_menu_categories">{section.title}</div>
+              <div className={"adv_title_menu_categories" + (isSectionActive(section) ? ' adv_filtre_actif' : '')} style={{ cursor: 'pointer' }} onClick={() => handleCategoryClick(section.slug)}>{section.title}</div>
               <div id={`style_${section.id}_actifs`}></div>
               <input
                 type="text"
@@ -118,9 +143,9 @@ function CategoryTree({ activeFilters, onFilterChange }) {
                       id={`style${item.id}`}
                       className={
                         'adv_filtre_default adv_filtre adv_filtre_categorie' +
-                        (activeFilters.category === item.slug ? ' adv_filtre_actif' : '')
+                        (isStyleActive(item.slug) ? ' adv_filtre_actif' : '')
                       }
-                      onClick={() => handleCategoryClick(item.slug)}
+                      onClick={() => handleStyleToggle(item.slug, section.slug)}
                     >
                       <div></div>
                       <span id={`style${item.id}_text`}>{item.name}</span>

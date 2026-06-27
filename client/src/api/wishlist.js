@@ -11,3 +11,11 @@ export async function addToWishlist(productId) {
 export async function removeWishlistItem(itemId) {
   return apiDelete('/wishlist/items/' + itemId)
 }
+
+export async function removeWishlistItems(ids) {
+  return apiDelete('/wishlist/items', { ids })
+}
+
+export async function clearWishlist() {
+  return apiDelete('/wishlist/all')
+}

@@ -14810,7 +14810,7 @@ div.dis_zoom2 > div > i {font-size: 24px;}
 }
 .dis_content_img_product {width: 150px;}
 .dis_content_img2 .dis_content_img_product {width: 180px;}
-.display_product3 .dis_content_img_product {width: 250px;}
+.display_product3 .dis_content_img_product {width: 250px; max-width: 100%; height: auto;}
 .display_product3 .displayImgBigView {width:100%;}
 .dis_zoom_ico {
 	height: 20px;

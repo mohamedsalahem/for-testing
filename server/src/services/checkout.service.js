@@ -1,7 +1,6 @@
 const prisma = require('../db/prisma')
 const crypto = require('crypto')
 const notificationService = require('./notification.service')
-const emailService = require('./email.service')
 const { AppError } = require('../utils/AppError')
 const { createModuleLogger } = require('../utils/logger')
 
@@ -157,23 +156,6 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
 
     return { ...order }
   })
-
-  orderResult.then((order) => {
-    setTimeout(async () => {
-      try {
-        const user = await prisma.user.findUnique({ where: { id: userId }, select: { email: true, firstName: true } })
-        if (user && user.email) {
-          await emailService.sendEmail({
-            to: user.email,
-            subject: `Order Confirmed #${order.id} - Family Spirit`,
-            html: `<p>Hi ${user.firstName || 'there'},</p><p>Your order <strong>#${order.id}</strong> has been placed successfully!</p><p>Total: $${order.total.toFixed(2)}</p><p>Thank you for shopping with Family Spirit!</p>`,
-          })
-        }
-      } catch (e) {
-        log.error('[EMAIL] Failed to send order confirmation:', e.message)
-      }
-    }, 0)
-  }).catch(e => log.error('[EMAIL] Failed to send order confirmation (async):', e.message))
 
   return orderResult
 }

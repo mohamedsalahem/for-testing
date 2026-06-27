@@ -1,0 +1,159 @@
+import useProductFilters from '../hooks/useProductFilters'
+import ProductCard from '../components/ProductCard'
+import CategoryTree from '../components/CategoryTree'
+import HorizontalFilters from '../components/HorizontalFilters'
+import SortBar from '../components/SortBar'
+import Pagination from '../components/Pagination'
+import ActiveFilters from '../components/ActiveFilters'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead } from '../components/SEOHead'
+
+function LargeSizesPage() {
+  const { loading, error, activeFilters, handleFilterChange, handleFilterRemove, handlePageChange, products, pagination } =
+    useProductFilters({ category: 'large-sizes' })
+
+  function resetFilters() {
+    handleFilterChange({ category: 'large-sizes', brand: '', color: '', size: '', minPrice: null, maxPrice: null, sort: '' })
+  }
+
+  if (loading) return <LoadingState>Loading products...</LoadingState>
+  if (error) return <ErrorState message="Failed to load products." />
+  if (!loading && products.length === 0) {
+    return (
+      <div id="parent">
+        <div id="contenu" style={{ textAlign: 'center', padding: '2rem' }}>
+          <div className="error">No products found matching your criteria.</div>
+          <button className="btn btn-noir" onClick={resetFilters} style={{ marginTop: '1rem' }}>
+            Reset filters
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <>
+      <SEOHead title="Large Sizes Shoes & Clothing" description="Shop large sizes in shoes and clothing for men and women." />
+      <div id="parent">
+      <div id="sban"><img src="/images/sban-201---20260507.jpg" alt="" /></div>
+
+      <div id="contenu">
+      <a id="anchor_rst" name="rst"></a>
+      <div id="title_advanced_fil_ariane">
+        <div className="title_advanced_fil_ariane_content">
+          <div className="ariane_fl">
+            <span>
+              <h1 className="seo_hn_tag">Large Sizes&nbsp;</h1>
+              <span id="adv_nb_products_span">
+                : <span id="adv_nb_products">{pagination.total}</span> articles
+              </span>
+            </span>
+          </div>
+
+          <div className="ariane_fl">
+            <SortBar
+              currentSort={activeFilters.sort}
+              onSortChange={(sort) => handleFilterChange({ sort })}
+              totalProducts={pagination.total}
+            />
+          </div>
+
+          <div className="advanced_fil_ariane_conteneur">
+            <ActiveFilters filters={activeFilters} onRemove={handleFilterRemove} />
+          </div>
+        </div>
+      </div>
+
+      <div id="gauche" style={{ overflow: 'hidden' }}>
+        <div className="srub">
+          <CategoryTree
+            activeFilters={activeFilters}
+            onFilterChange={handleFilterChange}
+          />
+        </div>
+        <div id="brandHistory"><div></div>
+        <div><br className="fin-div" />
+        </div><br className="fin-div" />
+        </div>
+      </div>
+
+      <div id="droite">
+        <div id="advanced_menu">
+        <HorizontalFilters
+          activeFilters={activeFilters}
+          onFilterChange={handleFilterChange}
+        />
+        </div>
+        <a id="anchor_rst" name="rst"></a><a name="chaussure"></a>
+        <div className="dis_saut">&nbsp;</div>
+
+        <div className="productsList">
+          {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+
+        <div id="adv_pagination">
+          <br className="fin-div" />
+          <Pagination
+            page={pagination.page}
+            totalPages={pagination.totalPages}
+            onPageChange={(page) => handlePageChange(page)}
+          />
+        </div>
+
+        <div id="rate_selected_products">
+          <div id="titleList">
+            <p>Your help is invaluable!</p>
+            <p>Before moving on to another page, how do you rate the offer presented on this one?</p>
+          </div>
+          <div>
+            <form id="rating_list" className="form" method="POST" encType="multipart/form-data">
+              <div id="scoreList">
+                <input name="score" id="score" type="hidden" value="" />
+                <input name="id_log" id="id_log" type="hidden" value="" />
+                <div id="listingScore_btnRadio">
+                  {[1,2,3,4,5,6,7,8,9,10].map((n) => (
+                    <div key={n} data-id={n}><i className="icon-etoile"></i></div>
+                  ))}
+                </div>
+                <div id="listingScore_chiffres">
+                  {[1,2,3,4,5,6,7,8,9,10].map((n) => (
+                    <span key={n}>{n}</span>
+                  ))}
+                </div>
+              </div>
+              <div id="commentList" style={{ display: 'none' }}>
+                <label htmlFor="comment">Any other comments?</label>
+                <textarea id="comment" name="comment" cols="40" rows="4"></textarea>
+                <button className="btn btn-noir" type="button" id="btn_send">Send</button>
+              </div>
+              <div id="thanksList" style={{ display: 'none' }}>Thank you for your opinion!</div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <br className="fin-div" />
+    </div>
+    </div>
+    <br className="fin-div" />
+    <div className="dis_comp_bg" style={{ textAlign: 'center' }}>
+      <div className="prodcardOtherInfosTitle">Recently viewed items</div>
+      <div className="home_carousel fewProducts 2">
+        <div className="carousel" id="carousel_2">
+        </div>
+        <i className="icon-flecheDroite suiv"></i>
+        <i className="icon-flecheGauche preced"></i>
+      </div>
+      <a href="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</a>
+    </div>
+    <div className="cust_bottom_link"><a href="/large-sizes"> <img src="/images/opeBottom_news.jpg" alt="Large Sizes" /> </a></div>
+    <div id="footerInfos">
+      <div className="show" id="new_custom"></div>
+    </div>
+    </>
+  )
+}
+
+export default LargeSizesPage

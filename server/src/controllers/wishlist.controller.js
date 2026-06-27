@@ -36,4 +36,27 @@ async function removeItem(req, res) {
   }
 }
 
-module.exports = { getWishlist, addItem, removeItem }
+async function removeItems(req, res) {
+  try {
+    const result = await wishlistService.removeItems(req.user.id, req.body.ids)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 400 || err.status === 404) {
+      return res.status(err.status).json({ error: err.message })
+    }
+    req.log.error('Error removing wishlist items: ' + err.message)
+    res.status(500).json({ error: 'Failed to remove items' })
+  }
+}
+
+async function clearAll(req, res) {
+  try {
+    const result = await wishlistService.clearAll(req.user.id)
+    res.json(result)
+  } catch (err) {
+    req.log.error('Error clearing wishlist: ' + err.message)
+    res.status(500).json({ error: 'Failed to clear wishlist' })
+  }
+}
+
+module.exports = { getWishlist, addItem, removeItem, removeItems, clearAll }

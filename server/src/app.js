@@ -7,6 +7,10 @@ for (const envVar of REQUIRED_ENV) {
   }
 }
 
+if (!process.env.GOOGLE_CLIENT_ID) {
+  console.warn('[WARN] GOOGLE_CLIENT_ID not set. Google sign-in will be disabled.')
+}
+
 if (process.env.NODE_ENV !== 'test') {
   const INSECURE_JWT_PLACEHOLDERS = [
     'your-production-jwt-secret-here-change-me',
@@ -15,6 +19,7 @@ if (process.env.NODE_ENV !== 'test') {
     'secret',
     'test-secret',
     'test-jwt-secret-do-not-use-in-production',
+    'generate-a-secure-random-secret-and-place-it-here',
   ]
 
   if (INSECURE_JWT_PLACEHOLDERS.includes(process.env.JWT_SECRET.trim().toLowerCase())) {
@@ -43,13 +48,30 @@ const path = require('path');
 const rateLimit = require('express-rate-limit');
 
 const { requestId } = require('./middleware/requestId');
+const { csrfProtection } = require('./middleware/csrf');
 const { createLogger } = require('./utils/logger');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.disable('x-powered-by');
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: {
+    useDefaults: false,
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", 'https://accounts.google.com'],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", 'https://res.cloudinary.com', 'data:'],
+      fontSrc: ["'self'"],
+      connectSrc: ["'self'", process.env.CLIENT_URL || 'http://localhost:5173'],
+      frameSrc: ['https://accounts.google.com'],
+      objectSrc: ["'none'"],
+      upgradeInsecureRequests: [],
+    },
+  },
+  referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
+}));
 app.use(requestId);
 
 app.use((req, res, next) => {
@@ -68,6 +90,7 @@ if (CLIENT_URL) {
 }
 
 app.use(express.json({ limit: '1mb' }));
+app.use('/api', csrfProtection);
 app.use(morgan('short', {
   skip: (req) => req.url === '/api/health',
 }))
@@ -142,7 +165,9 @@ const giftCardRoutes = require('./routes/giftcard');
 const addressRoutes = require('./routes/address');
 const adminRoutes = require('./routes/admin');
 const verificationRoutes = require('./routes/verification');
+const contactRoutes = require('./routes/contact');
 const uploadRoutes = require('./routes/upload');
+const sitemapRoutes = require('./routes/sitemap');
 const prisma = require('./db/prisma');
 
 app.use('/api/auth', authLimiter);
@@ -171,7 +196,9 @@ app.use('/api/giftcards', giftCardRoutes);
 app.use('/api/addresses', addressRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api', verificationRoutes);
+app.use('/api/contact', contactRoutes);
 app.use('/api', uploadRoutes);
+app.use('/', sitemapRoutes);
 
 app.get('/api/health', async (req, res) => {
   try {

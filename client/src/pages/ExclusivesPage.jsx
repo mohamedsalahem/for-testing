@@ -1,23 +1,42 @@
 import useProductFilters from '../hooks/useProductFilters'
 import ProductCard from '../components/ProductCard'
 import CategoryTree from '../components/CategoryTree'
-import AdvancedFilters from '../components/AdvancedFilters'
 import HorizontalFilters from '../components/HorizontalFilters'
 import SortBar from '../components/SortBar'
 import Pagination from '../components/Pagination'
 import ActiveFilters from '../components/ActiveFilters'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead } from '../components/SEOHead'
 
 function ExclusivesPage() {
   const { loading, error, activeFilters, handleFilterChange, handleFilterRemove, handlePageChange, products, pagination } =
     useProductFilters({ category: 'exclusives' })
 
-  if (loading) return <div className="loading">Loading products...</div>
-  if (error) return <div className="error">Failed to load products.</div>
+  function resetFilters() {
+    handleFilterChange({ category: 'exclusives', brand: '', color: '', size: '', minPrice: null, maxPrice: null, sort: '' })
+  }
+
+  if (loading) return <LoadingState>Loading products...</LoadingState>
+  if (error) return <ErrorState message="Failed to load products." />
+  if (!loading && products.length === 0) {
+    return (
+      <div id="parent">
+        <div id="contenu" style={{ textAlign: 'center', padding: '2rem' }}>
+          <div className="error">No products found matching your criteria.</div>
+          <button className="btn btn-noir" onClick={resetFilters} style={{ marginTop: '1rem' }}>
+            Reset filters
+          </button>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <>
+      <SEOHead title="Exclusive Collections" description="Shop exclusive styles and limited edition collections." />
       <div id="parent">
-      <div id="sban"><img src="/images/sban-exclusives.jpg" alt="" /></div>
+      <div id="sban"><img src="/images/sban-201---20260507.jpg" alt="" /></div>
 
       <div id="contenu">
       <a id="anchor_rst" name="rst"></a>
@@ -53,12 +72,6 @@ function ExclusivesPage() {
             onFilterChange={handleFilterChange}
           />
         </div>
-        <div id="advanced_menu">
-          <AdvancedFilters
-            activeFilters={activeFilters}
-            onFilterChange={handleFilterChange}
-          />
-        </div>
         <div id="brandHistory"><div></div>
         <div><br className="fin-div" />
         </div><br className="fin-div" />
@@ -77,14 +90,7 @@ function ExclusivesPage() {
 
         <div className="productsList">
           {products.map((product) => (
-            <div
-              key={product.id}
-              name="global_products"
-              className="dis_content_img display_product3"
-              id={`global_products${product.id}`}
-            >
-              <ProductCard product={product} />
-            </div>
+              <ProductCard key={product.id} product={product} />
           ))}
         </div>
 
@@ -142,7 +148,7 @@ function ExclusivesPage() {
       </div>
       <a href="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</a>
     </div>
-    <div className="cust_bottom_link"><a href="/exclusives"> <img src="/images/opeBottom_exclusives.jpg" alt="Exclusives" /> </a></div>
+    <div className="cust_bottom_link"><a href="/exclusives"> <img src="/images/opeBottom_news.jpg" alt="Exclusives" /> </a></div>
     <div id="footerInfos">
       <div className="show" id="new_custom"></div>
     </div>

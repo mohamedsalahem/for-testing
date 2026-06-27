@@ -11,6 +11,7 @@ const log = createModuleLogger('auth')
 const SALT_ROUNDS = 10
 const ACCESS_EXPIRY = '15m'
 const REFRESH_EXPIRY_DAYS = 7
+const REFRESH_GRACE_PERIOD_MS = 30000
 const MAX_LOGIN_ATTEMPTS = 5
 const LOCKOUT_DURATION_MINUTES = 15
 
@@ -36,7 +37,61 @@ async function generateRefreshToken(userId) {
   return token
 }
 
-async function register({ email, password, firstName, lastName, gender, address, surname, firstname, address1 }, guestId) {
+async function lookupRefreshToken(refreshTokenValue) {
+  if (!refreshTokenValue || typeof refreshTokenValue !== 'string') {
+    throw new AppError('Refresh token is required', 400)
+  }
+
+  const stored = await prisma.refreshToken.findUnique({
+    where: { token: refreshTokenValue },
+    include: { User: true },
+  })
+
+  if (!stored) {
+    throw new AppError('Invalid refresh token', 401)
+  }
+
+  if (stored.expiresAt < new Date()) {
+    await prisma.refreshToken.delete({ where: { id: stored.id } })
+    throw new AppError('Refresh token has expired', 401)
+  }
+
+  const user = stored.User
+  if (!user) {
+    throw new AppError('User not found', 404)
+  }
+
+  if (stored.usedAt) {
+    const elapsed = Date.now() - stored.usedAt.getTime()
+    if (elapsed > REFRESH_GRACE_PERIOD_MS) {
+      await prisma.refreshToken.delete({ where: { id: stored.id } })
+      throw new AppError('Refresh token has expired', 401)
+    }
+  }
+
+  return user
+}
+
+const SECURITY_QUESTIONS = [
+  'What was the name of your first pet?',
+  'What city were you born in?',
+  'What was your childhood nickname?',
+  'What was the name of your elementary school?',
+  'What is your favorite movie?',
+  'What was the make and model of your first car?',
+  'What is the name of your favorite book?',
+  'What was your mother\'s maiden name?',
+]
+
+function isSecurityQuestion(value) {
+  return SECURITY_QUESTIONS.includes(value)
+}
+
+function normalizeAnswer(answer) {
+  return answer.trim().toLowerCase().replace(/\s+/g, ' ')
+}
+
+async function register({ email, password, firstName, lastName, gender, address, surname, firstname, address1, securityQuestion, securityAnswer }, guestId) {
   if (!email || !EMAIL_RE.test(email)) {
     throw new AppError('Valid email is required', 400)
   }
@@ -61,6 +116,8 @@ async function register({ email, password, firstName, lastName, gender, address,
       lastName: lastName || surname || null,
       gender: gender || null,
       address: address || address1 || null,
+      securityQuestion: securityQuestion && isSecurityQuestion(securityQuestion) ? securityQuestion : null,
+      securityAnswerHash: securityAnswer ? await bcrypt.hash(normalizeAnswer(securityAnswer), SALT_ROUNDS) : null,
     },
   })
 
@@ -71,9 +128,6 @@ async function register({ email, password, firstName, lastName, gender, address,
 
   const accessToken = generateAccessToken(user)
   const refreshToken = await generateRefreshToken(user.id)
-
-  const verificationService = require('./verification.service')
-  verificationService.sendVerificationEmail(user).catch(() => {})
 
   return { token: accessToken, refreshToken, user }
 }
@@ -131,15 +185,19 @@ async function login(email, password, guestId) {
 }
 
 async function googleLogin(googleToken, guestId) {
-  const response = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${googleToken}`)
+  const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID
+  if (!GOOGLE_CLIENT_ID) {
+    throw new AppError('Google sign-in is not configured on this server', 501)
+  }
+
+  const response = await fetch(`https://www.googleapis.com/oauth2/v3/tokeninfo?id_token=${googleToken}`)
   if (!response.ok) {
     throw new AppError('Invalid Google token', 401)
   }
 
   const payload = await response.json()
 
-  const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID
-  if (GOOGLE_CLIENT_ID && payload.aud !== GOOGLE_CLIENT_ID) {
+  if (payload.aud !== GOOGLE_CLIENT_ID) {
     throw new AppError('Invalid token audience', 401)
   }
 
@@ -207,7 +265,19 @@ async function refreshTokens(refreshTokenValue) {
     throw new AppError('User not found', 404)
   }
 
-  await prisma.refreshToken.delete({ where: { id: stored.id } })
+  if (stored.usedAt) {
+    const elapsed = Date.now() - stored.usedAt.getTime()
+    if (elapsed > REFRESH_GRACE_PERIOD_MS) {
+      await prisma.refreshToken.delete({ where: { id: stored.id } })
+      throw new AppError('Refresh token has expired', 401)
+    }
+    await prisma.refreshToken.delete({ where: { id: stored.id } })
+  } else {
+    await prisma.refreshToken.update({
+      where: { id: stored.id },
+      data: { usedAt: new Date() },
+    })
+  }
 
   const newAccessToken = generateAccessToken(user)
   const newRefreshToken = await generateRefreshToken(user.id)
@@ -237,14 +307,23 @@ async function getProfile(userId) {
 }
 
 async function updateProfile(userId, data) {
+  const updateData = {
+    firstName: data.firstName ?? undefined,
+    lastName: data.lastName ?? undefined,
+    gender: data.gender ?? undefined,
+    address: data.address ?? undefined,
+  }
+
+  if (data.securityQuestion && isSecurityQuestion(data.securityQuestion)) {
+    updateData.securityQuestion = data.securityQuestion
+  }
+  if (data.securityAnswer) {
+    updateData.securityAnswerHash = await bcrypt.hash(normalizeAnswer(data.securityAnswer), SALT_ROUNDS)
+  }
+
   const user = await prisma.user.update({
     where: { id: userId },
-    data: {
-      firstName: data.firstName ?? undefined,
-      lastName: data.lastName ?? undefined,
-      gender: data.gender ?? undefined,
-      address: data.address ?? undefined,
-    },
+    data: updateData,
   })
   return user
 }
@@ -257,9 +336,49 @@ async function requestPasswordReset(email) {
   }
 
   const user = await prisma.user.findUnique({ where: { email } })
-  if (!user) {
-    return { message: 'If the email exists, a reset link has been sent' }
+  if (!user || !user.securityQuestion) {
+    return { hasSecurityQuestion: false, message: 'If the account exists, a security question would be presented.' }
   }
+
+  return { hasSecurityQuestion: true, securityQuestion: user.securityQuestion, email: user.email }
+}
+
+const MAX_RECOVERY_ATTEMPTS = 3
+const RECOVERY_LOCKOUT_MINUTES = 60
+
+async function verifySecurityAnswer(email, answer) {
+  if (!email || !answer) {
+    throw new AppError('Email and answer are required', 400)
+  }
+
+  const user = await prisma.user.findUnique({ where: { email } })
+  if (!user || !user.securityQuestion || !user.securityAnswerHash) {
+    throw new AppError('No security question configured for this account', 400)
+  }
+
+  if (user.recoveryLockedUntil && user.recoveryLockedUntil > new Date()) {
+    const remaining = Math.ceil((user.recoveryLockedUntil.getTime() - Date.now()) / 60000)
+    throw new AppError(`Security question locked. Try again in ${remaining} minute(s).`, 429)
+  }
+
+  const isValid = await bcrypt.compare(normalizeAnswer(answer), user.securityAnswerHash)
+  if (!isValid) {
+    const attempts = (user.recoveryAttempts || 0) + 1
+    const updateData = { recoveryAttempts: attempts }
+    if (attempts >= MAX_RECOVERY_ATTEMPTS) {
+      updateData.recoveryLockedUntil = new Date(Date.now() + RECOVERY_LOCKOUT_MINUTES * 60 * 1000)
+    }
+    await prisma.user.update({ where: { id: user.id }, data: updateData })
+    if (attempts >= MAX_RECOVERY_ATTEMPTS) {
+      throw new AppError(`Security question locked for ${RECOVERY_LOCKOUT_MINUTES} minutes due to too many failed attempts.`, 429)
+    }
+    throw new AppError('Incorrect answer', 401)
+  }
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { recoveryAttempts: 0, recoveryLockedUntil: null },
+  })
 
   await prisma.passwordResetToken.updateMany({
     where: { userId: user.id, usedAt: null, expiresAt: { gte: new Date() } },
@@ -274,15 +393,7 @@ async function requestPasswordReset(email) {
     data: { id, token, userId: user.id, expiresAt },
   })
 
-  const emailService = require('./email.service')
-  const resetUrl = `${process.env.CLIENT_URL || 'http://localhost:5173'}/reset-password?token=${token}`
-  await emailService.sendEmail({
-    to: user.email,
-    subject: 'Password Reset Request - Family Spirit',
-    html: `<p>You requested a password reset.</p><p>Click <a href="${resetUrl}">here</a> to reset your password.</p><p>This link expires in ${RESET_TOKEN_EXPIRY_HOURS} hour(s).</p><p>If you did not request this, please ignore this email.</p>`,
-  }).catch(e => log.error('[EMAIL] Failed to send password reset:', e.message))
-
-  return { message: 'If the email exists, a reset link has been sent' }
+  return { token, message: 'Answer verified. Use the token to reset your password.' }
 }
 
 async function resetPassword(token, newPassword) {
@@ -324,4 +435,4 @@ async function resetPassword(token, newPassword) {
   return { message: 'Password has been reset successfully' }
 }
 
-module.exports = { register, login, googleLogin, refreshTokens, logout, getProfile, updateProfile, requestPasswordReset, resetPassword }
+module.exports = { register, login, googleLogin, refreshTokens, logout, getProfile, updateProfile, requestPasswordReset, verifySecurityAnswer, resetPassword, lookupRefreshToken, SECURITY_QUESTIONS }

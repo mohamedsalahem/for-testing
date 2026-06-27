@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { verifyEmail } from '../api/verification'
+import { SEOHead } from '../components/SEOHead'
 
 function VerifyEmailPage() {
   const [searchParams] = useSearchParams()
@@ -29,6 +30,7 @@ function VerifyEmailPage() {
 
   return (
     <>
+      <SEOHead title="Verify Email" description="Verify your email address for Family Spirit." />
       <div id="contentTop">
         <h1>Email Verification</h1>
       </div>
@@ -38,15 +40,15 @@ function VerifyEmailPage() {
             <div className="h2overlay">Email Verification</div>
             <div className="loginContent">
               {status === 'loading' && (
-                <div className="loading" style={{ padding: '1em 0' }}>Verifying your email...</div>
+                <div className="loading">Verifying your email...</div>
               )}
               {status === 'success' && (
-                <div style={{ padding: '1em 0' }}>
+                <div>
                   <p>{message}</p>
                 </div>
               )}
               {status === 'error' && (
-                <div style={{ padding: '1em 0' }}>
+                <div>
                   <div className="registration_error">{message}</div>
                 </div>
               )}

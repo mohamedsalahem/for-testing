@@ -29,6 +29,8 @@ const registerSchema = z.object({
   surname: z.string().max(NAME_MAX).optional(),
   firstname: z.string().max(NAME_MAX).optional(),
   address1: z.string().max(500).optional(),
+  securityQuestion: z.string().max(200).optional(),
+  securityAnswer: z.string().min(1, 'Security answer is required').max(200).optional(),
 })
 
 const loginSchema = z.object({
@@ -45,6 +47,8 @@ const updateProfileSchema = z.object({
   lastName: z.string().max(NAME_MAX).optional(),
   gender: z.string().max(20).optional(),
   address: z.string().max(500).optional(),
+  securityQuestion: z.string().max(200).optional(),
+  securityAnswer: z.string().max(200).optional(),
 })
 
 const requestPasswordResetSchema = z.object({
@@ -54,6 +58,18 @@ const requestPasswordResetSchema = z.object({
 const resetPasswordSchema = z.object({
   token: z.string().min(1, 'Token is required').max(500),
   password: z.string().min(8, 'Password must be at least 8 characters').max(128),
+})
+
+const verifySecurityAnswerSchema = z.object({
+  email: z.string().email('Valid email is required').max(255),
+  answer: z.string().min(1, 'Answer is required').max(200),
+})
+
+const contactSchema = z.object({
+  name: z.string().min(1, 'Name is required').max(NAME_MAX),
+  email: z.string().email('Valid email is required').max(255),
+  subject: z.string().min(1, 'Subject is required').max(200),
+  message: z.string().min(10, 'Message must be at least 10 characters').max(2000),
 })
 
 const addCartItemSchema = z.object({
@@ -240,6 +256,7 @@ const listProductsSchema = z.object({
   search: z.string().max(200).optional(),
   gender: z.string().max(20).optional(),
   category: z.string().max(50).optional(),
+  style: z.string().max(500).optional(),
   brand: z.string().max(50).optional(),
   minPrice: z.coerce.number().min(0).max(999999).optional(),
   maxPrice: z.coerce.number().min(0).max(999999).optional(),
@@ -257,6 +274,7 @@ const listProductsSchema = z.object({
   heel: z.string().max(50).optional(),
   ethical: z.string().max(50).optional(),
   trends: z.string().max(50).optional(),
+  createdAfter: z.coerce.number().int().positive().optional(),
 })
 
 const listOrdersSchema = z.object({
@@ -284,6 +302,14 @@ const listCartSchema = z.object({})
 
 const listCategoriesSchema = z.object({})
 
+const bulkDeleteWishlistSchema = z.object({
+  ids: z.array(z.string().min(1)).min(1, 'At least one id is required'),
+})
+
+const bulkDeleteCartSchema = z.object({
+  ids: z.array(z.string().min(1)).min(1, 'At least one id is required'),
+})
+
 const listAddressesSchema = z.object({})
 
 module.exports = {
@@ -303,6 +329,8 @@ module.exports = {
   updateProfileSchema,
   requestPasswordResetSchema,
   resetPasswordSchema,
+  verifySecurityAnswerSchema,
+  contactSchema,
   addCartItemSchema,
   updateCartItemSchema,
   createOrderSchema,
@@ -326,4 +354,6 @@ module.exports = {
   createPageSchema,
   updatePageSchema,
   createReturnRequestSchema,
+  bulkDeleteWishlistSchema,
+  bulkDeleteCartSchema,
 }

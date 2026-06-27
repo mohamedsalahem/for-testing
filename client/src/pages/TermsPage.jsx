@@ -1,5 +1,9 @@
+import { SEOHead } from '../components/SEOHead'
+
 function TermsPage() {
   return (
+    <>
+    <SEOHead title="Terms & Conditions" description="Read the terms and conditions for using Family Spirit." />
     <div id="parent">
       <div className="panier_title">
         <div><h1>Terms & Conditions</h1></div>
@@ -53,6 +57,7 @@ function TermsPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

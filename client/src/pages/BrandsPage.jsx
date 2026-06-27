@@ -20,26 +20,37 @@ function groupBrands(brands) {
   return groups
 }
 
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead } from '../components/SEOHead'
+
 export default function BrandsPage() {
   const [brands, setBrands] = useState([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
   const [segment, setSegment] = useState('')
 
   useEffect(() => {
     setLoading(true)
+    setError(null)
     const fetch = segment ? getBrandsBySegment(segment) : getAllBrands()
     fetch.then(data => {
       setBrands(data)
       setLoading(false)
-    }).catch(() => setLoading(false))
+    }).catch(err => {
+      setError(err.message)
+      setLoading(false)
+    })
   }, [segment])
 
   const groups = groupBrands(brands)
 
-  if (loading) return <div className="loading">Loading brands...</div>
+  if (loading) return <LoadingState>Loading brands...</LoadingState>
+  if (error) return <ErrorState message={error} />
 
   return (
     <>
+      <SEOHead title="All Brands" description="Browse all brands available at Family Spirit. Shop top fashion brands." />
       <div id="contentTopMarquesNouveautes">
         <h1>Our brands from A to Z</h1>
       </div>

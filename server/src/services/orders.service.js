@@ -1,6 +1,5 @@
 const prisma = require('../db/prisma')
 const notificationService = require('./notification.service')
-const emailService = require('./email.service')
 const { AppError } = require('../utils/AppError')
 const { createModuleLogger } = require('../utils/logger')
 
@@ -121,14 +120,6 @@ async function updateOrderStatus(orderId, status) {
   })
 
   notificationService.sendOrderStatusUpdate({ id: order.userId }, updated)
-
-  if (order.User && order.User.email) {
-    emailService.sendEmail({
-      to: order.User.email,
-      subject: `Order #${order.id} Status Updated - Family Spirit`,
-      html: `<p>Hi ${order.User.firstName || 'there'},</p><p>Your order <strong>#${order.id}</strong> status has been updated to <strong>${status}</strong>.</p>`,
-    }).catch((e) => log.error('[EMAIL] Failed to send status update:', e.message))
-  }
 
   return updated
 }

@@ -12,14 +12,21 @@ function ProductCard({ product }) {
     ? Math.round((1 - product.price / product.originalPrice) * 100)
     : null
 
-  const isInWishlist = wishlist?.some((item) => item.id === product.id)
+  const isInWishlist = wishlist?.some((item) => item.productId === product.id)
+
+  const isOutlet = product.onSale || (product.compareAtPrice && product.compareAtPrice > product.price)
+  const isExclusive = product.category === 'exclusives'
+
+  const sizes = product.size ? product.size.split(',').filter(Boolean) : []
+
+  const colors = product.color ? product.color.split(',').filter(Boolean) : []
 
   async function handleWishlistToggle(e) {
     e.stopPropagation()
     try {
       if (user) {
         if (isInWishlist) {
-          const wishlistItem = wishlist?.find((item) => item.id === product.id)
+          const wishlistItem = wishlist?.find((item) => item.productId === product.id)
           const wishlistItemId = wishlistItem?.wishlistItemId
           if (wishlistItemId) {
             await removeWishlistItem(wishlistItemId)
@@ -28,34 +35,33 @@ function ProductCard({ product }) {
           const result = await addToWishlist(product.id)
           dispatch({
             type: 'WISHLIST_TOGGLE',
-            payload: { ...product, wishlistItemId: result?.id },
+            payload: { ...product, productId: product.id, wishlistItemId: result?.id },
           })
           return
         }
       }
-      dispatch({ type: 'WISHLIST_TOGGLE', payload: product })
+      dispatch({ type: 'WISHLIST_TOGGLE', payload: { ...product, productId: product.id } })
     } catch (err) {
       console.error('Wishlist toggle failed:', err)
     }
   }
 
   return (
-    <>
+    <div name="global_products" className="dis_content_img display_product3" id={`global_products${product.id}`}>
       {hasDiscount && (
         <div className="vignette_discount_rounded">
           -{discountPercent}<sup>%</sup>
         </div>
       )}
       <div className="dis_zoomInfo" id={`zoomInfo${product.id}`}>
-        <Link
-          to={`/products/${product.slug || product.id}`}
-          onMouseUp={() => {}}
-        >
+        <Link to={`/products/${product.slug || product.id}`}>
           <LazyImage
             src={product.image}
             id={`zoom_product_img_${product.id}`}
             alt={`${product.brandName} ${product.name}`}
             className="lazyZoom"
+            width="313"
+            height="400"
           />
         </Link>
         <div
@@ -66,50 +72,64 @@ function ProductCard({ product }) {
           <i className={'icon-coeur' + (isInWishlist ? '-plein' : '')}></i><br />
           <span id={`save_${product.id}`}>Save</span>
         </div>
-        <div id={`zoom_color_list${product.id}`} className="zoom_color_list"></div>
+        <div id={`zoom_color_list${product.id}`} className="zoom_color_list">
+          {colors.map((c, i) => (
+            <div key={i}><img className="" src={product.image} alt={c} width="30" height="30" loading="lazy" /></div>
+          ))}
+        </div>
         <div>
+          {isExclusive && <span className="dis_infoType">Exclusives</span>}
           {product.isNew && <span className="dis_infoType nouveautes">New arrivals</span>}
+          {isOutlet && <span className="dis_infoDiscountType">Outlet</span>}
           <div className="test-border"></div>
-          <Link
-            to={`/products/${product.slug || product.id}`}
-            onClick={() => {}}
-          >
+          <Link to={`/products/${product.slug || product.id}`}>
             <span className="productlist_marque">{product.brandName}</span><br />
             <span className="productlist_name">{product.name}</span>
           </Link><br />
           <span className="productlist_prix" id={`product_zoom_price${product.id}`}>
-            {hasDiscount && <s>USD/${product.originalPrice.toFixed(2)}</s>}
-            <span>USD/${product.price.toFixed(2)}</span>
+            {hasDiscount && <s>${product.originalPrice.toFixed(2)}</s>}
+            <span>${product.price.toFixed(2)}</span>
           </span>
         </div>
-        <div id={`zoom_size_list${product.id}`} className="zoom_size_list">Available sizes</div>
+        <div id={`zoom_size_list${product.id}`} className="zoom_size_list">
+          {sizes.length > 0 ? (
+            <>
+              <span>Available sizes</span>
+              {sizes.map((s, i) => (
+                <a key={i} href={`/products/${product.slug || product.id}?size=${s}`}>EUR: {s}</a>
+              ))}
+            </>
+          ) : (
+            'Available sizes'
+          )}
+        </div>
       </div>
       <Link
         to={`/products/${product.slug || product.id}`}
         className="displayLinkImg"
-        onMouseUp={() => {}}
       >
         <LazyImage
           src={product.image}
           alt={`${product.brandName} ${product.name}`}
           className="lazy dis_content_img_product"
+          width="313"
+          height="400"
         />
       </Link>
       <div className="content-vignette-bas">
         <div className="vignette-bas">
           <div className="dis_getProductVignette">
+            {isExclusive && <span className="dis_infoType">Exclusives</span>}
             {product.isNew && <span className="dis_infoType nouveautes">New arrivals</span>}
+            {isOutlet && <span className="dis_infoDiscountType">Outlet</span>}
           </div>
-          <Link
-            to={`/products/${product.slug || product.id}`}
-            onClick={() => {}}
-          >
+          <Link to={`/products/${product.slug || product.id}`}>
             <span className="productlist_marque">{product.brandName}</span><br />
             <span className="productlist_name">{product.name}</span>
           </Link><br />
           <span className="productlist_prix">
-            {hasDiscount && <s>USD/${product.originalPrice.toFixed(2)}</s>}
-            <span>USD/${product.price.toFixed(2)}</span>
+            {hasDiscount && <s>${product.originalPrice.toFixed(2)}</s>}
+            <span>${product.price.toFixed(2)}</span>
           </span>
           {product.originCountry && (
             <span className="origine_country">ORIGIN {product.originCountry}</span>
@@ -128,7 +148,7 @@ function ProductCard({ product }) {
           <i className={'icon-coeur' + (isInWishlist ? '-plein' : '')}></i>
         </div>
       </div>
-    </>
+    </div>
   )
 }
 

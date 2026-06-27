@@ -1,27 +1,40 @@
--- Add onDelete: Cascade to ProductImage → Product
--- (no ALTER needed if FK was already created; this handles new FK if needed)
--- ProductImage already has proper FK, this adds cascade behavior
+-- Add onDelete: Cascade/SetNull behavior to existing foreign keys.
+-- Uses dynamic SQL to find actual FK constraint names (which may differ in shadow DB).
 
--- Add onDelete: SetNull to CartItem → Product
-ALTER TABLE CartItem DROP FOREIGN KEY CartItem_ibfk_2;
+-- CartItem → Product: ON DELETE SET NULL
+SET @exists = (SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'CartItem' AND COLUMN_NAME = 'productId' AND REFERENCED_TABLE_NAME = 'Product' LIMIT 1);
+SET @sql = IF(@exists IS NOT NULL, CONCAT('ALTER TABLE CartItem DROP FOREIGN KEY ', @exists), 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 ALTER TABLE CartItem ADD CONSTRAINT CartItem_ibfk_2 FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE SET NULL;
 
--- Add onDelete: SetNull to OrderItem → Product
-ALTER TABLE OrderItem DROP FOREIGN KEY OrderItem_ibfk_2;
+-- OrderItem → Product: ON DELETE SET NULL
+SET @exists = (SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'OrderItem' AND COLUMN_NAME = 'productId' AND REFERENCED_TABLE_NAME = 'Product' LIMIT 1);
+SET @sql = IF(@exists IS NOT NULL, CONCAT('ALTER TABLE OrderItem DROP FOREIGN KEY ', @exists), 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 ALTER TABLE OrderItem ADD CONSTRAINT OrderItem_ibfk_2 FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE SET NULL;
 
--- Add onDelete: Cascade to WishlistItem → Product
-ALTER TABLE WishlistItem DROP FOREIGN KEY WishlistItem_ibfk_2;
+-- WishlistItem → Product: ON DELETE CASCADE
+SET @exists = (SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'WishlistItem' AND COLUMN_NAME = 'productId' AND REFERENCED_TABLE_NAME = 'Product' LIMIT 1);
+SET @sql = IF(@exists IS NOT NULL, CONCAT('ALTER TABLE WishlistItem DROP FOREIGN KEY ', @exists), 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 ALTER TABLE WishlistItem ADD CONSTRAINT WishlistItem_ibfk_2 FOREIGN KEY (productId) REFERENCES Product(id) ON DELETE CASCADE;
 
--- Add onDelete: SetNull to Order → User
-ALTER TABLE `Order` DROP FOREIGN KEY Order_ibfk_1;
+-- Order → User: ON DELETE SET NULL
+SET @exists = (SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Order' AND COLUMN_NAME = 'userId' AND REFERENCED_TABLE_NAME = 'User' LIMIT 1);
+SET @sql = IF(@exists IS NOT NULL, CONCAT('ALTER TABLE `Order` DROP FOREIGN KEY ', @exists), 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 ALTER TABLE `Order` ADD CONSTRAINT Order_ibfk_1 FOREIGN KEY (userId) REFERENCES User(id) ON DELETE SET NULL;
 
--- Add onDelete: Cascade to Cart → User
-ALTER TABLE Cart DROP FOREIGN KEY Cart_ibfk_1;
+-- Cart → User: ON DELETE CASCADE
+SET @exists = (SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Cart' AND COLUMN_NAME = 'userId' AND REFERENCED_TABLE_NAME = 'User' LIMIT 1);
+SET @sql = IF(@exists IS NOT NULL, CONCAT('ALTER TABLE Cart DROP FOREIGN KEY ', @exists), 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 ALTER TABLE Cart ADD CONSTRAINT Cart_ibfk_1 FOREIGN KEY (userId) REFERENCES User(id) ON DELETE CASCADE;
 
--- Add onDelete: SetNull to Notification → User
-ALTER TABLE Notification DROP FOREIGN KEY Notification_ibfk_1;
-ALTER TABLE Notification ADD CONSTRAINT Notification_ibfk_1 FOREIGN KEY (userId) REFERENCES User(id) ON DELETE SET NULL;
+-- Notification → User: ON DELETE SET NULL (only if Notification table exists)
+SET @tableExists = (SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Notification');
+SET @fkExists = (SELECT CONSTRAINT_NAME FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'Notification' AND COLUMN_NAME = 'userId' AND REFERENCED_TABLE_NAME = 'User' LIMIT 1);
+SET @sql = IF(@tableExists > 0 AND @fkExists IS NOT NULL, CONCAT('ALTER TABLE Notification DROP FOREIGN KEY ', @fkExists), 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+SET @sql = IF(@tableExists > 0, 'ALTER TABLE Notification ADD CONSTRAINT Notification_ibfk_1 FOREIGN KEY (userId) REFERENCES User(id) ON DELETE SET NULL', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;

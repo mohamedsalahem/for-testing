@@ -4,8 +4,20 @@ import { useApp, useAppDispatch } from '../context/AppContext'
 import { registerUser, googleLogin } from '../api/auth'
 import { getCart } from '../api/cart'
 import { addToWishlist } from '../api/wishlist'
+import { SEOHead } from '../components/SEOHead'
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
+
+const SECURITY_QUESTIONS = [
+  'What was the name of your first pet?',
+  'What city were you born in?',
+  'What was your childhood nickname?',
+  'What was the name of your elementary school?',
+  'What is your favorite movie?',
+  'What was the make and model of your first car?',
+  'What is the name of your favorite book?',
+  "What was your mother's maiden name?",
+]
 
 const COUNTRIES = [
   { value: '', label: 'Select your country' },
@@ -99,6 +111,8 @@ function RegisterPage() {
   const [sponsorEmail, setSponsorEmail] = useState('')
   const [newsletter, setNewsletter] = useState(false)
   const [survey, setSurvey] = useState(false)
+  const [securityQuestion, setSecurityQuestion] = useState('')
+  const [securityAnswer, setSecurityAnswer] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
@@ -130,6 +144,7 @@ function RegisterPage() {
 
   async function onSuccess(data) {
     localStorage.setItem('token', data.token)
+    if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken)
     localStorage.setItem('user', JSON.stringify(data.user))
     dispatch({ type: 'SET_TOKEN', payload: data.token })
     dispatch({ type: 'SET_USER', payload: data.user })
@@ -221,6 +236,8 @@ function RegisterPage() {
     if (!telephone || telephone.length < 3) { setError('Your phone number must contain at least 3 characters.'); return }
     if (!address1 || address1.length < 5) { setError('Your address must contain at least 5 characters.'); return }
     if (!country) { setError('Please select a country from the drop-down list.'); return }
+    if (!securityQuestion) { setError('Please select a security question.'); return }
+    if (!securityAnswer || securityAnswer.length < 2) { setError('Please provide a security answer (min 2 characters).'); return }
 
     setLoading(true)
     try {
@@ -229,8 +246,10 @@ function RegisterPage() {
         day, month, year, gender, telephone,
         address1, address2, postcode, country, state,
         sponsorEmail, newsletter, survey,
+        securityQuestion, securityAnswer,
       })
       localStorage.setItem('token', data.token)
+      if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken)
       localStorage.setItem('user', JSON.stringify(data.user))
       dispatch({ type: 'SET_TOKEN', payload: data.token })
       dispatch({ type: 'SET_USER', payload: data.user })
@@ -258,7 +277,15 @@ function RegisterPage() {
       } catch {}
       navigate(redirectTo, { replace: true })
     } catch (err) {
-      setError(err.message || 'Registration failed.')
+      if (err.message?.includes('Network') || err.message?.includes('Failed to fetch')) {
+        setError('Unable to connect. Please check your internet connection and try again.')
+      } else if (err.status === 409 || err.message?.includes('already used') || err.message?.includes('already exists')) {
+        setError('This email address is already registered.')
+      } else if (err.status === 429) {
+        setError('Too many attempts. Please wait a moment before trying again.')
+      } else {
+        setError(err.message || 'Registration failed. Please try again.')
+      }
     } finally {
       setLoading(false)
     }
@@ -266,6 +293,7 @@ function RegisterPage() {
 
   return (
     <>
+      <SEOHead title="Create Account" description="Create a Family Spirit account for faster checkout and exclusive offers." />
       <div id="contentTop">
         <h1>Registration</h1>
       </div>
@@ -532,22 +560,50 @@ function RegisterPage() {
                       <div className="line2">
                         <label>
                           <input type="checkbox" name="optin" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} />
-                          <span>Check the box to receive special offers &amp; promotions from Spartoo</span>
+                          <span>Check the box to receive special offers &amp; promotions</span>
                           <span className="inputRequirement">Optional</span>
                         </label>
+                      </div>
+
+                      <div className="line">
+                        <div className="label">Security question</div>
+                        <select
+                          name="securityQuestion"
+                          className="inputGrey"
+                          value={securityQuestion}
+                          onChange={(e) => setSecurityQuestion(e.target.value)}
+                        >
+                          <option value="">Select a question</option>
+                          {SECURITY_QUESTIONS.map((q) => <option key={q} value={q}>{q}</option>)}
+                        </select>
+                        <img src="/images/bluePoint.png" alt="" className="bluePoint" style={{ visibility: securityQuestion ? 'visible' : 'hidden' }} />
+                      </div>
+
+                      <div className="line">
+                        <div className="label">Your answer</div>
+                        <input
+                          type="text"
+                          name="securityAnswer"
+                          className="inputGrey"
+                          placeholder="Your answer"
+                          value={securityAnswer}
+                          onChange={(e) => setSecurityAnswer(e.target.value)}
+                          autoComplete="off"
+                        />
+                        <img src="/images/bluePoint.png" alt="" className="bluePoint" style={{ visibility: securityAnswer ? 'visible' : 'hidden' }} />
                       </div>
 
                       <div className="line2">
                         <label>
                           <input type="checkbox" name="panel" checked={survey} onChange={(e) => setSurvey(e.target.checked)} />
-                          <span>I would like to fill in Spartoo surveys for a chance to win a $100 voucher</span>
+                          <span>I would like to fill in surveys for a chance to win a $100 voucher</span>
                           <span className="inputRequirement">Optional</span>
                         </label>
                       </div>
 
                       <div className="line">
                         <img src="/images/arrowRight_grey.gif" alt="" />
-                        <a className="bleu" href="/cnil.php" target="_blank" rel="noopener noreferrer">Data Protection Policy</a>
+                        <Link className="bleu" to="/data-protection">Data Protection Policy</Link>
                       </div>
                     </div>
                   )}
@@ -572,6 +628,7 @@ function RegisterPage() {
             <div className="loginBottom"></div>
           </div>
 
+          {GOOGLE_CLIENT_ID && (
           <div className="secureLoginWithThirdParty">
             <div className="h2overlay" style={{ textAlign: 'center', margin: '1em 0 0 0' }}>
               Log in or create an account with:
@@ -582,6 +639,7 @@ function RegisterPage() {
               </a>
             </div>
           </div>
+          )}
 
           <div className="loginBottom"></div>
         </div>

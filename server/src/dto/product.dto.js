@@ -1,7 +1,27 @@
+function parseSizes(sizeStr) {
+  if (!sizeStr) return []
+  return sizeStr.split(',').map((s, i) => {
+    const val = s.trim()
+    if (!val) return null
+    return { id: `size-${val}`, name: val, inStock: true, orderby: i }
+  }).filter(Boolean)
+}
+
+const PHOTO_LETTERS = ['A', 'B', 'C', 'D', 'E']
+
 function productToDTO(product) {
   const firstImage = product.ProductImage && product.ProductImage.length > 0
     ? product.ProductImage[0].url
     : null
+
+  const images = product.ProductImage || []
+
+  const photos = {}
+  images.forEach((img, idx) => {
+    if (idx < PHOTO_LETTERS.length) {
+      photos['image_' + PHOTO_LETTERS[idx]] = img.url
+    }
+  })
 
   return {
     id: product.id,
@@ -19,14 +39,17 @@ function productToDTO(product) {
     gender: product.gender || null,
     slug: product.slug,
     isNew: product.isNew,
+    color: product.color || null,
     isEco: product.isEco,
     description: product.description,
     isVisible: product.isVisible,
-    images: product.ProductImage ? product.ProductImage.map(img => ({
+    sizes: parseSizes(product.size),
+    images: images.map(img => ({
       url: img.url,
       alt: img.alt,
       sortOrder: img.sortOrder,
-    })) : [],
+    })),
+    ...photos,
   }
 }
 

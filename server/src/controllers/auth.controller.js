@@ -131,4 +131,18 @@ async function resetPassword(req, res) {
   }
 }
 
-module.exports = { register, login, googleLogin, refresh, logout, getMe, updateMe, requestPasswordReset, resetPassword }
+async function verifySecurityAnswer(req, res) {
+  const log = createLogger(req)
+  try {
+    const result = await authService.verifySecurityAnswer(req.body.email, req.body.answer)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 400) return res.status(400).json({ error: err.message })
+    if (err.status === 401) return res.status(401).json({ error: err.message })
+    if (err.status === 429) return res.status(429).json({ error: err.message })
+    log.error('Error verifying security answer: ' + err.message)
+    res.status(500).json({ error: 'Failed to verify security answer' })
+  }
+}
+
+module.exports = { register, login, googleLogin, refresh, logout, getMe, updateMe, requestPasswordReset, resetPassword, verifySecurityAnswer }

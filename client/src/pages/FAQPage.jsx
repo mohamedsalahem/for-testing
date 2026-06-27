@@ -1,5 +1,9 @@
+import { SEOHead } from '../components/SEOHead'
+
 function FAQPage() {
   return (
+    <>
+    <SEOHead title="Frequently Asked Questions" description="Find answers to commonly asked questions about shopping at Family Spirit." />
     <div id="parent">
       <div className="panier_title">
         <div><h1>FAQ : Your questions, our answers</h1></div>
@@ -74,6 +78,7 @@ function FAQPage() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 

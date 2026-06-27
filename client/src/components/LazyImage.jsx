@@ -1,12 +1,15 @@
 import { useRef, useState, useEffect } from 'react'
 
-function LazyImage({ src, alt, className, width, height, ...props }) {
+function LazyImage({ src, alt, className, width, height, fetchPriority, ...props }) {
   const imgRef = useRef(null)
   const [loaded, setLoaded] = useState(false)
   const [inView, setInView] = useState(false)
-  const [error, setError] = useState(false)
 
   useEffect(() => {
+    if (fetchPriority === 'high') {
+      setInView(true)
+      return
+    }
     const el = imgRef.current
     if (!el) return
     const observer = new IntersectionObserver(
@@ -20,23 +23,31 @@ function LazyImage({ src, alt, className, width, height, ...props }) {
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [fetchPriority])
 
-  const actualSrc = error ? '/images/trans.gif' : (inView ? src : '/images/trans.gif')
+  const aspectRatio = width && height ? (height / width) * 100 : undefined
 
   return (
-    <img
-      ref={imgRef}
-      src={actualSrc}
-      data-src={src}
-      alt={alt}
-      className={`${className || ''}${loaded ? '' : ' lazy'}`}
-      width={width}
-      height={height}
-      onLoad={() => setLoaded(true)}
-      onError={() => setError(true)}
-      {...props}
-    />
+    <div
+      style={
+        aspectRatio && !loaded
+          ? { paddingBottom: `${aspectRatio}%`, position: 'relative', overflow: 'hidden' }
+          : undefined
+      }
+    >
+      <img
+        ref={imgRef}
+        src={inView ? src : '/images/trans.gif'}
+        data-src={src}
+        alt={alt}
+        className={`${className || ''}${loaded ? '' : ' lazy'}`}
+        width={width}
+        height={height}
+        fetchPriority={fetchPriority}
+        onLoad={() => setLoaded(true)}
+        {...props}
+      />
+    </div>
   )
 }
 

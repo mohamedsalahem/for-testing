@@ -2,6 +2,10 @@ import { useState, useEffect, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useApp, useAppDispatch } from '../context/AppContext'
 import { getCart, updateCartItem, removeCartItem } from '../api/cart'
+import LastViewedCarousel from '../components/LastViewedCarousel'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead } from '../components/SEOHead'
 
 function CartPage() {
   const { user } = useApp()
@@ -10,12 +14,14 @@ function CartPage() {
 
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
+  const [fetchError, setFetchError] = useState(null)
   const [cartError, setCartError] = useState(null)
 
   const fetchCart = useCallback(async () => {
     try {
+      setFetchError(null)
       const data = await getCart()
-      const cartItems = (data.CartItem || []).map(item => ({
+      const cartItems = (data.CartItem || []).map((item) => ({
         id: item.id,
         productId: item.productId,
         name: item.productName,
@@ -28,7 +34,8 @@ function CartPage() {
       }))
       setItems(cartItems)
       dispatch({ type: 'SET_CART', payload: cartItems })
-    } catch {
+    } catch (err) {
+      setFetchError(err.message || 'Failed to load cart')
       setItems([])
     } finally {
       setLoading(false)
@@ -39,123 +46,220 @@ function CartPage() {
     fetchCart()
   }, [fetchCart])
 
-  async function handleQuantity(item, change) {
-    const newQty = Math.max(1, item.quantity + change)
+  async function handleRemove(id) {
+    setCartError(null)
+    const prev = items
+    const next = items.filter((i) => i.id !== id)
+    setItems(next)
+    dispatch({ type: 'SET_CART', payload: next })
     try {
-      setCartError(null)
-      await updateCartItem(item.id, newQty)
-      await fetchCart()
+      await removeCartItem(id)
     } catch (err) {
-      setCartError(err.message || 'Failed to update quantity')
+      setItems(prev)
+      dispatch({ type: 'SET_CART', payload: prev })
+      setCartError(err.message || 'Failed to remove item')
     }
   }
 
-  async function handleRemove(id) {
+  async function handleQuantity(item, change) {
+    const newQty = Math.max(1, item.quantity + change)
+    setCartError(null)
+    const prev = items
+    const next = items.map((i) => i.id === item.id ? { ...i, quantity: newQty } : i)
+    setItems(next)
+    dispatch({ type: 'SET_CART', payload: next })
     try {
-      setCartError(null)
-      await removeCartItem(id)
-      await fetchCart()
+      await updateCartItem(item.id, newQty)
     } catch (err) {
-      setCartError(err.message || 'Failed to remove item')
+      setItems(prev)
+      dispatch({ type: 'SET_CART', payload: prev })
+      setCartError(err.message || 'Failed to update quantity')
     }
   }
 
   function handleCheckout() {
     if (!user) {
-      navigate('/login?redirect=%2Fcart')
-      return
-    }
-    if (!items || items.length === 0) {
+      navigate('/login?redirect=%2Fcheckout')
       return
     }
     navigate('/checkout')
   }
 
+  if (fetchError) return <ErrorState message={fetchError} onRetry={fetchCart} />
+
   if (loading) {
     return (
-      <div id="contentTop">
-        <h1>Shopping Bag</h1>
+      <div id="parent">
+        <SEOHead title="Shopping Cart" description="Review your shopping cart and proceed to checkout." noindex />
+        <div id="contenu">
+          <div id="contentTop">
+            <h1>Shopping Bag</h1>
+          </div>
+          <LoadingState>Loading your shopping bag...</LoadingState>
+        </div>
       </div>
     )
   }
 
   if (!items || items.length === 0) {
     return (
-      <div id="emptyCart">
-        <div className="panier_title"> Your shopping bag is empty </div>
-        <p>Did you already have something in your shopping bag ? <Link to={user ? '/account' : '/login?redirect=%2Fcart'}>Sign in</Link> to see.</p>
-        <p>
-          Your shopping bag is here to serve you. Help it do it's job: fill it up with <Link to="/women/shoes">shoes</Link>, <Link to="/women/bags">handbags</Link>, <Link to="/women/clothing">clothing</Link>, or even <Link to="/women/accessories">fashion accessories</Link>.<br />
-          Continue shopping on Family Spirit and check out our <Link to="/clearance">clearance items</Link>, discover our <Link to="/women/shoes">new arrivals</Link> or make your choice from among more than <Link to="/brands">5000 brands</Link>.
-        </p>
-        <div>
-          <Link className="btn btn-small btn-noir" to="/exclusives"><i className="icon-flecheGauche"></i>Continue Shopping</Link>
+      <div id="parent">
+        <SEOHead title="Shopping Cart" description="Review your shopping cart and proceed to checkout." noindex />
+        <div id="emptyCart">
+          <div className="panier_title"> Your shopping bag is empty </div>
+          <p>Did you already have something in your shopping bag ? <Link to={user ? '/account' : '/login?redirect=%2Fcart'}>Sign in</Link> to see.</p>
+          <p>
+            Your shopping bag is here to serve you. Help it do it's job: fill it up with{' '}
+            <Link to="/women/shoes">shoes</Link>, <Link to="/women/bags">handbags</Link>,{' '}
+            <Link to="/women/clothing">clothing</Link>, or even{' '}
+            <Link to="/women/accessories">fashion accessories</Link>.<br />
+            Continue shopping on Family Spirit and check out our{' '}
+            <Link to="/clearance">clearance items</Link>, discover our{' '}
+            <Link to="/women/shoes">new arrivals</Link> or make your choice from among more than{' '}
+            <Link to="/brands">5000 brands</Link>.
+          </p>
+          <div>
+            <Link className="btn btn-small btn-noir" to="/exclusives">
+              <i className="icon-flecheGauche"></i>Continue Shopping
+            </Link>
+          </div>
         </div>
       </div>
     )
   }
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-  const total = subtotal
+  const delivery = subtotal >= 50 ? 0 : 5.99
+  const total = subtotal + delivery
 
   return (
     <div id="parent">
-    <div id="contenu" className="panier_contenu">
-      <div className="panier_title">My Shopping Bag ({items.length} item{items.length > 1 ? 's' : ''})</div>
+      <SEOHead title="Shopping Cart" description="Review your shopping cart and proceed to checkout." noindex />
 
-      {cartError && <div style={{ color: '#c30040', padding: '0.5rem 0' }}>{cartError}</div>}
+      <div className="panier_fast_checkout hide4desktop">
+        <i className="icon-panier"></i>
+        <div className="panier_fast_checkout_total">
+          <b>Total: </b><br />
+          ${total.toFixed(2)}
+        </div>
+        <div className="panier_button_checkout" onClick={handleCheckout}>
+          Set and order <i className="icon-flecheDroite"></i>
+        </div>
+      </div>
 
-      <div id="panier_content">
-        <div id="panier_gauche">
+      <div className="panier_container">
+        <div className="panier_content">
+          <div className="panier_title hide4mobile">
+            Shopping bag
+          </div>
+
+          {cartError && <p style={{ color: 'red', textAlign: 'center' }}>{cartError}</p>}
+
           {items.map((item) => (
-            <div key={item.id} className="panier_product_line">
-              <div className="panier_product_img">
-                <img src={item.image} alt={item.name} />
+            <div key={item.id} className="panier_line">
+              <div className="panier_product_suppr">
+                <i className="icon-annuler" onClick={() => handleRemove(item.id)}></i>
+                <span className="panier_product_suppr_text">Delete</span>
               </div>
-              <div className="panier_product_info">
-                <div className="panier_product_brand">{item.brandName}</div>
-                <div className="panier_product_name">{item.name}</div>
-                {item.size && <div className="panier_product_size">Size: {item.size}</div>}
-                {item.color && <div className="panier_product_color">Color: {item.color}</div>}
-              </div>
-              <div className="panier_product_quantity">
-                <button onClick={() => handleQuantity(item, -1)} className="btn_qty_minus">-</button>
-                <span className="qty_value">{item.quantity}</span>
-                <button onClick={() => handleQuantity(item, 1)} className="btn_qty_plus">+</button>
-              </div>
-              <div className="panier_product_price">USD/${(item.price * item.quantity).toFixed(2)}</div>
-              <div className="panier_product_remove">
-                <button onClick={() => handleRemove(item.id)} className="btn_remove"><i className="icon-poubelle"></i></button>
+              <div className="panier_product_description">
+                <div className="panier_product">
+                  <Link to={'/products/' + item.productId}>
+                    <img src={item.image} alt={item.name} />
+                  </Link>
+                  <div className="panier_product_modifs">
+                    <div className="panier_product_modif">
+                      <a className="add-to-wish" href="#"
+                        onClick={(e) => { e.preventDefault() }}>
+                        <i className="icon-coeur"></i> Favourites
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div className="panier_product_description_infos">
+                  <div style={{ cursor: 'pointer' }} onClick={() => navigate('/products/' + item.productId)}>
+                    {item.brandName}
+                  </div>
+                  <div style={{ cursor: 'pointer' }} onClick={() => navigate('/products/' + item.productId)}>
+                    {item.name}{item.color ? ' - ' + item.color : ''}
+                  </div>
+                  <div>
+                    Size: {item.size}
+                  </div>
+                  <div className="panier_product_quantity">
+                    Quantity{' '}
+                    <span className="panier_product_adjust_quantity">
+                      {item.quantity}
+                      <div>
+                        {item.quantity > 1 && (
+                          <span onClick={() => handleQuantity(item, -1)}>
+                            <i className="icon-moins"></i>
+                          </span>
+                        )}
+                        <span onClick={() => handleQuantity(item, 1)}>
+                          <i className="icon-plus"></i>
+                        </span>
+                      </div>
+                    </span>
+                  </div>
+                  <div className="panier_product_discount">
+                    <div>${item.price.toFixed(2)}</div>
+                  </div>
+                </div>
               </div>
             </div>
           ))}
+
+          <div className="content-infos-offres">
+            <div className="panier-infos-offres">
+              <div className="part-left"><i className="icon-chequeCadeau"></i></div>
+              <div className="part-middle">
+                <div className="panier-infos-title">Gift wrap</div>
+                <p>Enjoy our gift wrapping service</p>
+              </div>
+              <div className="part-right">
+                <p>2,99 €</p>
+                <button type="button" className="btn-part-right">Add to shopping bag</button>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div id="panier_droit" className="panier_summary">
-          <div className="panier_summary_line">
-            <span>Subtotal</span>
-            <span>USD/${subtotal.toFixed(2)}</span>
+        <div className="panier_payment">
+          <div className="panier_livraison">
+            <div id="panierShippingPrice">
+              <div className="total">Delivery  :  ${delivery.toFixed(2)}</div>
+            </div>
           </div>
-          <div className="panier_summary_line">
-            <span>Shipping</span>
-            <span>Calculated at checkout</span>
+          <div className="panier_product_total">
+            <div>Total: </div>
+            <div className="panier_product_special_price"> ${total.toFixed(2)}</div>
           </div>
-          <div className="panier_summary_promo">
-            <input type="text" placeholder="Promo code" className="promo_input" />
-            <button className="btn btn-small btn-noir">Apply</button>
+          <div className="panier_buttons">
+            <div className="panier_button_checkout" onClick={handleCheckout}>
+              Set and order
+              <i className="icon-flecheDroite"></i>
+            </div>
+            <div className="panier_button_continue" onClick={() => navigate('/exclusives')}>
+              <i className="icon-flecheGauche"></i>Continue Shopping
+            </div>
+            <div className="panier_paymentsAndShippingslogos"></div>
           </div>
-          <div className="panier_summary_total">
-            <span>Total</span>
-            <span>USD/${total.toFixed(2)}</span>
+          <div className="panier_engagements">
+            <div className="engagementsTitle">Our commitments</div>
+            <div className="engagement"><i className="icon-livraisonGratuite"></i><div className="engagement_txt">fast&nbsp;delivery*<br /><p></p></div></div>
+            <div className="engagement"><i className="icon-retourGratuit"></i><div className="engagement_txt">free &nbsp;returns*<br /><p>for up to 30 days</p></div></div>
+            <div className="engagement"><i className="icon-satisfaitOuRembourse"></i><div className="engagement_txt">Money back guarantee</div></div>
+            <div className="engagement"><i className="icon-cadenas"></i><div className="engagement_txt">Secure payment</div></div>
+            <div className="engagement"><i className="icon-cochon"></i><div className="engagement_txt">Your loyalty rewarded </div></div>
+            <div className="engagement"><i className="icon-aide"></i><div className="engagement_txt">Need help <p>0044 203 318 2709</p></div></div>
           </div>
-          <button className="btn btn-rouge btn_checkout" onClick={handleCheckout}>Proceed to Checkout</button>
         </div>
       </div>
 
       <div className="panier_bottom_content">
         <div className="marketing_module_title_panier">You may also like</div>
+        <LastViewedCarousel />
       </div>
-    </div>
     </div>
   )
 }

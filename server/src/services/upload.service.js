@@ -2,11 +2,14 @@ const multer = require('multer')
 const path = require('path')
 const fs = require('fs')
 const crypto = require('crypto')
+const sharp = require('sharp')
 const { AppError } = require('../utils/AppError')
 
 const UPLOAD_DIR = path.resolve(__dirname, '..', '..', 'uploads')
 const MAX_FILE_SIZE = 5 * 1024 * 1024
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+const WEBP_QUALITY = 80
+const RESPONSIVE_WIDTHS = [400, 800, 1200]
 
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true })
@@ -37,6 +40,36 @@ const upload = multer({
   limits: { fileSize: MAX_FILE_SIZE },
 })
 
+async function optimizeImage(filePath) {
+  const ext = path.extname(filePath).toLowerCase()
+  const baseName = path.basename(filePath, ext)
+  const dir = path.dirname(filePath)
+  const webpPath = path.join(dir, `${baseName}.webp`)
+
+  try {
+    const metadata = await sharp(filePath).metadata()
+
+    await sharp(filePath)
+      .webp({ quality: WEBP_QUALITY })
+      .toFile(webpPath)
+
+    for (const width of RESPONSIVE_WIDTHS) {
+      if (metadata.width > width) {
+        const resizedPath = path.join(dir, `${baseName}-w${width}.webp`)
+        await sharp(filePath)
+          .resize({ width, withoutEnlargement: true })
+          .webp({ quality: WEBP_QUALITY })
+          .toFile(resizedPath)
+      }
+    }
+
+    return { webp: `${baseName}.webp` }
+  } catch (err) {
+    console.error(`Image optimization failed for ${filePath}:`, err.message)
+    return {}
+  }
+}
+
 function getUploadUrl(filename) {
   const baseUrl = process.env.UPLOAD_BASE_URL || `/uploads`
   return `${baseUrl}/${filename}`
@@ -47,6 +80,16 @@ function deleteFile(filename) {
   if (fs.existsSync(filePath)) {
     fs.unlinkSync(filePath)
   }
+  const webpPath = path.join(UPLOAD_DIR, `${path.parse(filename).name}.webp`)
+  if (fs.existsSync(webpPath)) {
+    fs.unlinkSync(webpPath)
+  }
+  for (const width of RESPONSIVE_WIDTHS) {
+    const resizedPath = path.join(UPLOAD_DIR, `${path.parse(filename).name}-w${width}.webp`)
+    if (fs.existsSync(resizedPath)) {
+      fs.unlinkSync(resizedPath)
+    }
+  }
 }
 
-module.exports = { upload, getUploadUrl, deleteFile, UPLOAD_DIR }
+module.exports = { upload, optimizeImage, getUploadUrl, deleteFile, UPLOAD_DIR }

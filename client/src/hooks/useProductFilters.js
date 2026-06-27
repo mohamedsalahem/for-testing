@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { getProducts } from '../api/products'
 
 const FILTER_KEYS = [
-  'sort', 'category', 'brand', 'color', 'size',
-  'minPrice', 'maxPrice', 'page',
+  'sort', 'category', 'style', 'brand', 'color', 'size',
+  'minPrice', 'maxPrice', 'page', 'isNew', 'createdAfter',
   'budget', 'collection', 'seller', 'trends', 'ethical',
 ]
 
@@ -68,6 +68,44 @@ export default function useProductFilters(defaults = {}) {
     return initial
   })
 
+  // Sync URL searchParams → activeFilters (catches same-pathname navigation)
+  useEffect(() => {
+    const urlParams = readUrlParams(searchParams)
+    setActiveFilters((prev) => {
+      let changed = false
+      let filterChanged = false
+      const next = { ...prev }
+      for (const key of FILTER_KEYS) {
+        if (key === 'page') continue
+        const urlVal = key in urlParams ? urlParams[key] : undefined
+        const prevVal = prev[key]
+        if (urlVal !== undefined) {
+          if (String(prevVal ?? '') !== String(urlVal ?? '')) {
+            next[key] = urlVal
+            changed = true
+            filterChanged = true
+          }
+        } else if (prevVal !== '' && prevVal !== null) {
+          const defaultVal = key === 'minPrice' || key === 'maxPrice' ? null : ''
+          next[key] = defaultVal
+          changed = true
+          filterChanged = true
+        }
+      }
+      if ('page' in urlParams) {
+        const urlPage = Number(urlParams.page)
+        if (prev.page !== urlPage) {
+          next.page = urlPage
+          changed = true
+        }
+      } else if (filterChanged) {
+        next.page = 1
+        changed = true
+      }
+      return changed ? next : prev
+    })
+  }, [searchParams])
+
   useEffect(() => {
     setLoading(true)
     setError(null)
@@ -82,11 +120,20 @@ export default function useProductFilters(defaults = {}) {
   }, [activeFilters, setSearchParams])
 
   function handleFilterRemove(key) {
-    setActiveFilters((prev) => ({
-      ...prev,
-      [key]: key === 'minPrice' || key === 'maxPrice' ? null : '',
-      page: 1,
-    }))
+    if (key.startsWith('style_')) {
+      const slug = key.slice(6)
+      setActiveFilters((prev) => {
+        const current = prev.style ? prev.style.split(',').filter(Boolean) : []
+        const next = current.filter(s => s !== slug)
+        return { ...prev, style: next.length > 0 ? next.join(',') : undefined, page: 1 }
+      })
+    } else {
+      setActiveFilters((prev) => ({
+        ...prev,
+        [key]: key === 'minPrice' || key === 'maxPrice' ? null : '',
+        page: 1,
+      }))
+    }
   }
 
   function handleFilterChange(updated) {

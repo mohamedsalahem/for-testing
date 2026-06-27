@@ -63,4 +63,26 @@ async function getRelated(req, res) {
   }
 }
 
-module.exports = { list, getById, getBySlug, getFeatured, getFilters, getRelated }
+async function recordView(req, res) {
+  try {
+    if (!req.user) return res.status(204).end()
+    await productsService.recordProductView(req.user.id, req.params.id)
+    res.status(204).end()
+  } catch (err) {
+    req.log.error('Error recording product view: ' + err.message)
+    res.status(204).end()
+  }
+}
+
+async function getRecentViews(req, res) {
+  try {
+    if (!req.user) return res.json([])
+    const items = await productsService.getRecentlyViewed(req.user.id)
+    res.json(items)
+  } catch (err) {
+    req.log.error('Error fetching recently viewed: ' + err.message)
+    res.status(500).json({ error: 'Failed to load recently viewed' })
+  }
+}
+
+module.exports = { list, getById, getBySlug, getFeatured, getFilters, getRelated, recordView, getRecentViews }

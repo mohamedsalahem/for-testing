@@ -4,6 +4,7 @@ import { useApp, useAppDispatch } from '../context/AppContext'
 import { loginUser, googleLogin } from '../api/auth'
 import { getCart } from '../api/cart'
 import { addToWishlist } from '../api/wishlist'
+import { SEOHead } from '../components/SEOHead'
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
 
@@ -24,6 +25,7 @@ function LoginPage() {
 
   async function onSuccess(data) {
     localStorage.setItem('token', data.token)
+    if (data.refreshToken) localStorage.setItem('refreshToken', data.refreshToken)
     localStorage.setItem('user', JSON.stringify(data.user))
     dispatch({ type: 'SET_TOKEN', payload: data.token })
     dispatch({ type: 'SET_USER', payload: data.user })
@@ -116,7 +118,15 @@ function LoginPage() {
       const data = await loginUser({ email, password })
       onSuccess(data)
     } catch (err) {
-      setError(err.message || 'Invalid email or password.')
+      if (err.message?.includes('Network') || err.message?.includes('Failed to fetch')) {
+        setError('Unable to connect. Please check your internet connection and try again.')
+      } else if (err.status === 401 || err.message?.includes('Invalid') || err.message?.includes('incorrect')) {
+        setError('Invalid email or password.')
+      } else if (err.status === 429) {
+        setError('Too many attempts. Please wait a moment before trying again.')
+      } else {
+        setError(err.message || 'An error occurred. Please try again.')
+      }
     } finally {
       setLoading(false)
     }
@@ -124,6 +134,7 @@ function LoginPage() {
 
   return (
     <>
+      <SEOHead title="Sign In" description="Sign in to your Family Spirit account." />
       <div id="contentTop">
         <h1>Sign In / Sign Up</h1>
       </div>
@@ -191,6 +202,7 @@ function LoginPage() {
             <div className="loginBottom"></div>
           </div>
 
+          {GOOGLE_CLIENT_ID && (
           <div className="secureLoginWithThirdParty">
             <div className="h2overlay" style={{ textAlign: 'center', margin: '1em 0 0 0' }}>
               Log in or create an account with:
@@ -202,6 +214,7 @@ function LoginPage() {
             </div>
             {googleLoading && <div style={{ textAlign: 'center', marginTop: '0.5em', color: '#888' }}>Signing in with Google...</div>}
           </div>
+          )}
 
           <div className="loginBottom"></div>
         </div>

@@ -208,4 +208,34 @@ async function recalcCart(cartId) {
   })
 }
 
-module.exports = { getCart, addItem, updateItem, removeItem, mergeGuestCart }
+async function removeItems(ident, itemIds) {
+  if (!Array.isArray(itemIds) || itemIds.length === 0) {
+    throw new AppError('itemIds must be a non-empty array', 400)
+  }
+
+  const cart = await getCart(ident)
+  const existingIds = cart.CartItem.filter(i => itemIds.includes(i.id)).map(i => i.id)
+
+  if (existingIds.length === 0) {
+    throw new AppError('No cart items found', 404)
+  }
+
+  await prisma.cartItem.deleteMany({
+    where: { id: { in: existingIds }, cartId: cart.id },
+  })
+
+  await recalcCart(cart.id)
+  return { message: `${existingIds.length} item(s) removed from cart` }
+}
+
+async function clearAll(ident) {
+  const cart = await getCart(ident)
+
+  if (cart.CartItem.length === 0) return { message: 'Cart already empty' }
+
+  await prisma.cartItem.deleteMany({ where: { cartId: cart.id } })
+  await recalcCart(cart.id)
+  return { message: 'Cart cleared' }
+}
+
+module.exports = { getCart, addItem, updateItem, removeItem, removeItems, clearAll, mergeGuestCart }
