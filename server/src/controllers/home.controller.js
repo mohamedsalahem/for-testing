@@ -40,4 +40,14 @@ async function getTrends(req, res) {
   }
 }
 
-module.exports = { getCarousels, getBrands, getBanners, getTrends }
+async function getInfluencers(req, res) {
+  try {
+    const data = await homeService.getInfluencers()
+    res.json(data)
+  } catch (err) {
+    req.log.error('Error fetching influencers: ' + err.message)
+    res.status(500).json({ error: 'Failed to load influencers' })
+  }
+}
+
+module.exports = { getCarousels, getBrands, getBanners, getTrends, getInfluencers }

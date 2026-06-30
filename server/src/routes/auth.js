@@ -14,5 +14,7 @@ router.post('/password-reset/verify-security-answer', validate(verifySecurityAns
 router.post('/password-reset/confirm', validate(resetPasswordSchema), authController.resetPassword)
 router.get('/me', authenticate, authController.getMe)
 router.put('/me', authenticate, validate(updateProfileSchema), authController.updateMe)
+router.get('/security-questions', authController.getSecurityQuestions)
+router.get('/register-data', authController.getRegisterData)
 
 module.exports = router

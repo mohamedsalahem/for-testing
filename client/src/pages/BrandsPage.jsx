@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getAllBrands, getBrandsBySegment } from '../api/brands'
+import { getCategories } from '../api/categories'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead } from '../components/SEOHead'
 
 const LETTERS = ['0-9', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
 
@@ -20,15 +24,22 @@ function groupBrands(brands) {
   return groups
 }
 
-import LoadingState from '../components/LoadingState'
-import ErrorState from '../components/ErrorState'
-import { SEOHead } from '../components/SEOHead'
-
 export default function BrandsPage() {
   const [brands, setBrands] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
   const [segment, setSegment] = useState('')
+  const [segmentOptions, setSegmentOptions] = useState([])
+
+  useEffect(() => {
+    getCategories().then(cats => {
+      const options = cats.filter(c => c.isVisible !== false).map(c => ({
+        value: c.id,
+        label: c.name + ' brands',
+      }))
+      setSegmentOptions(options)
+    }).catch(() => {})
+  }, [])
 
   useEffect(() => {
     setLoading(true)
@@ -44,6 +55,7 @@ export default function BrandsPage() {
   }, [segment])
 
   const groups = groupBrands(brands)
+  const totalCount = brands.length
 
   if (loading) return <LoadingState>Loading brands...</LoadingState>
   if (error) return <ErrorState message={error} />
@@ -52,7 +64,7 @@ export default function BrandsPage() {
     <>
       <SEOHead title="All Brands" description="Browse all brands available at Family Spirit. Shop top fashion brands." />
       <div id="contentTopMarquesNouveautes">
-        <h1>Our brands from A to Z</h1>
+        <h1>Our brands from A to Z ({totalCount})</h1>
       </div>
       <div id="content">
         <div className="contentMarques">
@@ -70,11 +82,10 @@ export default function BrandsPage() {
             </div>
             <div className="marquesAlpha">
               <select value={segment} onChange={e => setSegment(e.target.value)}>
-                <option value="">View all brands</option>
-                <option value="1">Shoe brands</option>
-                <option value="200">All handbag brands</option>
-                <option value="300">Ready-to-Wear Clothing brands</option>
-                <option value="400">Accessory Brands</option>
+                <option value="">View all brands ({totalCount})</option>
+                {segmentOptions.map(opt => (
+                  <option key={opt.value} value={opt.value}>{opt.label}</option>
+                ))}
               </select>
             </div>
           </div>

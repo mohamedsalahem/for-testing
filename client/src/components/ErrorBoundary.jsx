@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import { Link } from 'react-router-dom'
 
 class ErrorBoundary extends Component {
   constructor(props) {
@@ -28,9 +29,9 @@ class ErrorBoundary extends Component {
                 <button onClick={() => window.location.reload()} className="btn btn-small btn-vert">
                   <i className="icon-valider"></i> Reload page
                 </button>
-                <a href="/" className="btn btn-small btn-noir">
+                <Link to="/" className="btn btn-small btn-noir">
                   <i className="icon-flecheDroite"></i> Return to homepage
-                </a>
+                </Link>
               </div>
             </div>
           </div>

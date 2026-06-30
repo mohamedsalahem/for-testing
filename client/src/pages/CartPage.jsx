@@ -2,9 +2,11 @@ import { useState, useEffect, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useApp, useAppDispatch } from '../context/AppContext'
 import { getCart, updateCartItem, removeCartItem } from '../api/cart'
+import { calculateCheckout } from '../api/checkout'
 import LastViewedCarousel from '../components/LastViewedCarousel'
 import LoadingState from '../components/LoadingState'
 import ErrorState from '../components/ErrorState'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 import { SEOHead } from '../components/SEOHead'
 
 function CartPage() {
@@ -16,6 +18,7 @@ function CartPage() {
   const [loading, setLoading] = useState(true)
   const [fetchError, setFetchError] = useState(null)
   const [cartError, setCartError] = useState(null)
+  const [costData, setCostData] = useState(null)
 
   const fetchCart = useCallback(async () => {
     try {
@@ -45,6 +48,16 @@ function CartPage() {
   useEffect(() => {
     fetchCart()
   }, [fetchCart])
+
+  useEffect(() => {
+    if (items.length > 0) {
+      calculateCheckout({ shippingOption: 'standard' })
+        .then(data => setCostData(data))
+        .catch(() => setCostData(null))
+    } else {
+      setCostData(null)
+    }
+  }, [items])
 
   async function handleRemove(id) {
     setCartError(null)
@@ -129,8 +142,8 @@ function CartPage() {
   }
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0)
-  const delivery = subtotal >= 50 ? 0 : 5.99
-  const total = subtotal + delivery
+  const delivery = costData ? costData.shipping : 0
+  const total = costData ? costData.total : subtotal
 
   return (
     <div id="parent">
@@ -164,7 +177,7 @@ function CartPage() {
               <div className="panier_product_description">
                 <div className="panier_product">
                   <Link to={'/products/' + item.productId}>
-                    <img src={item.image} alt={item.name} />
+                    <img src={optimizeCloudinaryUrl(item.image, 150)} alt={item.name} />
                   </Link>
                   <div className="panier_product_modifs">
                     <div className="panier_product_modif">
@@ -251,7 +264,7 @@ function CartPage() {
             <div className="engagement"><i className="icon-satisfaitOuRembourse"></i><div className="engagement_txt">Money back guarantee</div></div>
             <div className="engagement"><i className="icon-cadenas"></i><div className="engagement_txt">Secure payment</div></div>
             <div className="engagement"><i className="icon-cochon"></i><div className="engagement_txt">Your loyalty rewarded </div></div>
-            <div className="engagement"><i className="icon-aide"></i><div className="engagement_txt">Need help <p>0044 203 318 2709</p></div></div>
+            <div className="engagement"><i className="icon-aide"></i><div className="engagement_txt">Need help <p>{import.meta.env.VITE_HELP_PHONE}</p></div></div>
           </div>
         </div>
       </div>

@@ -1,38 +1,29 @@
+import { usePage } from '../hooks/usePage'
+import { safeParseCMS, buildMeta } from '../utils/cms'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
 import { SEOHead } from '../components/SEOHead'
+import { CMSContent } from '../components/CMSRenderer'
 
 function AboutPage() {
+  const { page, loading, error } = usePage('about')
+  const data = page ? safeParseCMS(page.content) : null
+  const meta = buildMeta(page, { title: 'About Us', description: 'Learn more about Family Spirit and our mission.' })
+
+  if (loading) return <div id="parent"><LoadingState>Loading...</LoadingState></div>
+  if (error) return <div id="parent"><ErrorState message={error} /></div>
+
   return (
     <>
-    <SEOHead title="About Us" description="Learn more about Family Spirit and our mission." />
+    <SEOHead title={meta.title} description={meta.description} />
     <div id="parent">
       <div className="panier_title">
-        <div><h1>About Family Spirit</h1></div>
+        <div><h1>{page.title}</h1></div>
       </div>
       <div id="contenu">
         <div className="info_livraison">
           <div className="panier_contenu">
-            <h2>Our Story</h2>
-            <p>
-              Family Spirit was founded with a simple mission: to provide fashion-forward footwear, bags, and accessories for the whole family. We believe that style should be accessible, comfortable, and sustainable.
-            </p>
-
-            <h2>Our Values</h2>
-            <p>
-              We are committed to offering high-quality products at competitive prices. Our team carefully curates each collection to ensure that every item meets our standards of comfort, durability, and design.
-            </p>
-            <p>
-              Sustainability is at the heart of what we do. We work with brands that share our commitment to ethical production and environmental responsibility.
-            </p>
-
-            <h2>Our Team</h2>
-            <p>
-              Our team is composed of passionate fashion enthusiasts, dedicated customer service professionals, and logistics experts who work tirelessly to bring you the best shopping experience possible.
-            </p>
-
-            <h2>Contact Us</h2>
-            <p>
-              Have a question or feedback? We would love to hear from you. Visit our <a href="/contact">contact page</a> to get in touch with our team.
-            </p>
+            <CMSContent data={data} />
           </div>
         </div>
       </div>

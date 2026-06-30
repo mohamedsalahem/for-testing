@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useApp, useAppDispatch } from '../context/AppContext'
-import { getWishlist, removeWishlistItem, removeWishlistItems, clearWishlist } from '../api/wishlist'
+import { getWishlist, removeWishlistItem, removeWishlistItems } from '../api/wishlist'
 import { addToCart } from '../api/cart'
 import LazyImage from '../components/LazyImage'
 import LastViewedCarousel from '../components/LastViewedCarousel'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import EmptyState from '../components/EmptyState'
 import { SEOHead } from '../components/SEOHead'
 
 function WishlistPage() {
@@ -12,6 +15,7 @@ function WishlistPage() {
   const dispatch = useAppDispatch()
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
+  const [fetchError, setFetchError] = useState(null)
   const [selected, setSelected] = useState(new Set())
   const [actionMsg, setActionMsg] = useState(null)
   const [addingIds, setAddingIds] = useState(new Set())
@@ -19,6 +23,7 @@ function WishlistPage() {
   useEffect(() => {
     if (!user) return
     setLoading(true)
+    setFetchError(null)
     getWishlist()
       .then((data) => {
         const raw = Array.isArray(data) ? data : []
@@ -36,7 +41,7 @@ function WishlistPage() {
         }))
         dispatch({ type: 'SET_WISHLIST', payload: items })
       })
-      .catch((err) => console.error('Failed to load wishlist:', err))
+      .catch((err) => { setFetchError(err.message || 'Failed to load wishlist'); console.error('Failed to load wishlist:', err) })
       .finally(() => setLoading(false))
   }, [user, dispatch])
 
@@ -76,19 +81,6 @@ function WishlistPage() {
       dispatch({ type: 'WISHLIST_TOGGLE', payload: product })
     } catch (err) {
       console.error('Failed to remove wishlist item:', err)
-    }
-  }
-
-  async function handleClearAll() {
-    setActionMsg(null)
-    try {
-      if (user) {
-        await clearWishlist()
-      }
-      dispatch({ type: 'CLEAR_WISHLIST' })
-      setSelected(new Set())
-    } catch (err) {
-      setActionMsg(err.message || 'Failed to clear wishlist')
     }
   }
 
@@ -142,25 +134,18 @@ function WishlistPage() {
     }
   }
 
+  if (fetchError) return <ErrorState message={fetchError} />
+
+  if (loading) return <LoadingState>Loading wishlist...</LoadingState>
+
   if (!wishlist || wishlist.length === 0) {
     return (
-      <div id="content">
-        <SEOHead title="Wishlist" description="View your saved items." noindex />
-        <div id="wishlist">
-          <div id="wish_title" className="header_title">
-            <h1><i className="icon-coeur"></i>&nbsp;My favourites</h1>
-            {loading ? (
-              <p>Loading...</p>
-            ) : (
-              <p>Your favourites list is empty.</p>
-            )}
-            <button onClick={() => navigate('/exclusives')} id="continue_achat" className="btn btn-noir">
-              <i className="icon-flecheGauche"></i><span>Continue shopping</span>
-            </button>
-          </div>
-          <LastViewedCarousel />
-        </div>
-      </div>
+      <EmptyState
+        title="My favourites"
+        message="Your favourites list is empty."
+        actionLabel="Continue shopping"
+        onAction={() => navigate('/exclusives')}
+      />
     )
   }
 
@@ -323,10 +308,10 @@ function WishlistPage() {
 
         <div className="bas_form">
           <div className="align_bas_form">
-            <a id="delete_product" href="#" onClick={(e) => { e.preventDefault(); handleDeleteSelected() }}>
+            <a id="delete_product" onClick={(e) => { e.preventDefault(); handleDeleteSelected() }} style={{ cursor: 'pointer' }}>
               <i className="icon-poubelle"></i> Delete your current favourites
             </a>
-            <a href="/newsletter"><i className="icon-newsletter"></i> Receive news by e-mail</a>
+            <Link to="/newsletter"><i className="icon-newsletter"></i> Receive news by e-mail</Link>
           </div>
         </div>
 

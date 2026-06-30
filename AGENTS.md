@@ -262,6 +262,21 @@ Align all UI components with Spartoo HTML/CSS references — ProductCard structu
 - `client/src/pages/TrendsFashionRedirect.jsx` — redirect /trends-fashion → /trends
 - `client/src/App.jsx` — 11 new routes added
 
+## Cloudinary
+
+| Setting | Value |
+|---------|-------|
+| Cloud name | `dal4dijej` |
+| Upload folder | `family-spirit/products` |
+| Migration folder | `spartoo-migration` |
+
+- 276 total images migrated to Cloudinary (160 newly uploaded, 112 already Cloudinary).
+- All ProductImage records have `publicId` backfilled (needed for Cloudinary cleanup on delete).
+- CSRF middleware exempts `Authorization: Bearer` requests (JWT auth = no CSRF risk).
+- `imageUrlValidationMiddleware` exempts `/api/admin/*` routes.
+- Admin upload/create/delete product → Cloudinary image is cleaned up on product delete.
+- Store frontend receives Cloudinary URLs from API; no `q_auto,f_auto` transforms applied yet.
+
 ## Pixel reference
 
 `references/snapshot/` contains the original Spartoo HTML/CSS/JS. Match class names, DOM nesting, and styling precisely. Do not redesign or add CSS.

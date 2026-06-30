@@ -38,6 +38,9 @@ function validateImageUrls(obj, path = '') {
 }
 
 function imageUrlValidationMiddleware(req, res, next) {
+  // Skip for admin routes — admin manages Cloudinary images
+  if (req.path.startsWith('/admin')) return next()
+
   if (req.body && typeof req.body === 'object') {
     const errors = validateImageUrls(req.body)
     if (errors.length > 0) {

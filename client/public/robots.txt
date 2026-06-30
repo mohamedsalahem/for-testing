@@ -13,4 +13,4 @@ Disallow: /reset-password
 Disallow: /verify-email
 Disallow: /admin
 
-Sitemap: http://localhost:3001/sitemap.xml
+Sitemap: /sitemap.xml

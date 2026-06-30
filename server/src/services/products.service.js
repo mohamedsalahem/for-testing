@@ -2,6 +2,33 @@ const prisma = require('../db/prisma')
 const crypto = require('crypto')
 const { AppError } = require('../utils/AppError')
 
+const PROD_LIST_SELECT = {
+  id: true, name: true, slug: true, price: true, compareAtPrice: true,
+  gender: true, color: true, size: true, isNew: true, isEco: true,
+  stock: true, brandId: true, categoryId: true, isVisible: true,
+  Brand: { select: { id: true, name: true, slug: true } },
+  Category: { select: { id: true, name: true, slug: true } },
+  ProductImage: { orderBy: { sortOrder: 'asc' }, take: 5, select: { id: true, url: true, sortOrder: true } },
+}
+
+const PROD_FEATURED_SELECT = {
+  id: true, name: true, slug: true, price: true, compareAtPrice: true,
+  gender: true, color: true, size: true, isNew: true, isEco: true,
+  stock: true, brandId: true, categoryId: true,
+  Brand: { select: { id: true, name: true, slug: true } },
+  Category: { select: { id: true, name: true, slug: true } },
+  ProductImage: { orderBy: { sortOrder: 'asc' }, take: 1, select: { id: true, url: true, sortOrder: true } },
+}
+
+const PROD_DETAIL_SELECT = {
+  id: true, name: true, slug: true, price: true, compareAtPrice: true,
+  description: true, gender: true, color: true, size: true,
+  isNew: true, isEco: true, stock: true, brandId: true, categoryId: true,
+  Brand: { select: { id: true, name: true, slug: true } },
+  Category: { select: { id: true, name: true, slug: true } },
+  ProductImage: { orderBy: { sortOrder: 'asc' }, take: 10, select: { id: true, url: true, sortOrder: true } },
+}
+
 function buildWhereClause(filters) {
   const where = {
     isVisible: true,
@@ -274,11 +301,7 @@ async function getProducts(filters) {
     const idOrder = productIds.reduce((acc, id, idx) => { acc[id] = idx; return acc }, {})
     const products = await prisma.product.findMany({
       where: { id: { in: productIds } },
-      include: {
-        Brand: true,
-        Category: true,
-        ProductImage: { orderBy: { sortOrder: 'asc' }, take: 5 },
-      },
+      select: PROD_LIST_SELECT,
     })
     products.sort((a, b) => idOrder[a.id] - idOrder[b.id])
 
@@ -291,11 +314,7 @@ async function getProducts(filters) {
       orderBy,
       skip,
       take: limit,
-      include: {
-        Brand: true,
-        Category: true,
-        ProductImage: { orderBy: { sortOrder: 'asc' }, take: 5 },
-      },
+      select: PROD_LIST_SELECT,
     }),
     prisma.product.count({ where }),
   ])
@@ -306,22 +325,14 @@ async function getProducts(filters) {
 async function getProductById(id) {
   return prisma.product.findUnique({
     where: { id },
-    include: {
-      Brand: true,
-      Category: true,
-      ProductImage: { orderBy: { sortOrder: 'asc' }, take: 10 },
-    },
+    select: PROD_DETAIL_SELECT,
   })
 }
 
 async function getProductBySlug(slug) {
   return prisma.product.findUnique({
     where: { slug },
-    include: {
-      Brand: true,
-      Category: true,
-      ProductImage: { orderBy: { sortOrder: 'asc' }, take: 10 },
-    },
+    select: PROD_DETAIL_SELECT,
   })
 }
 
@@ -330,16 +341,14 @@ async function getFeaturedProducts() {
     where: { isVisible: true },
     orderBy: { createdAt: 'desc' },
     take: 12,
-    include: {
-      Brand: true,
-      Category: true,
-      ProductImage: { orderBy: { sortOrder: 'asc' }, take: 1 },
-    },
+    select: PROD_FEATURED_SELECT,
   })
 }
 
 async function getFilters() {
-  const [categories, brands, genders] = await Promise.all([
+  const [
+    categories, brands, genders, colors, sizes, trendsDb, totalBrands,
+  ] = await Promise.all([
     prisma.product.groupBy({
       by: ['categoryId'],
       _count: true,
@@ -355,15 +364,64 @@ async function getFilters() {
       _count: true,
       where: { isVisible: true, gender: { not: null } },
     }),
+    prisma.product.groupBy({
+      by: ['color'],
+      _count: true,
+      where: { isVisible: true, color: { not: null } },
+    }),
+    prisma.product.groupBy({
+      by: ['size'],
+      _count: true,
+      where: { isVisible: true, size: { not: null } },
+    }),
+    prisma.trend.findMany({
+      orderBy: { title: 'asc' },
+    }),
+    prisma.brand.count({ where: { isVisible: true } }),
   ])
 
-  const categoryNames = await prisma.category.findMany({
-    where: { id: { in: categories.map(c => c.categoryId) } },
-  })
+  const [categoryNames, brandNames] = await Promise.all([
+    prisma.category.findMany({
+      where: { id: { in: categories.map(c => c.categoryId) } },
+    }),
+    prisma.brand.findMany({
+      where: { id: { in: brands.map(b => b.brandId) } },
+      orderBy: { name: 'asc' },
+    }),
+  ])
 
-  const brandNames = await prisma.brand.findMany({
-    where: { id: { in: brands.map(b => b.brandId) } },
-  })
+  const validColors = [
+    { id: 38, value: 'Black', label: 'Black' },
+    { id: 8, value: 'Red', label: 'Red' },
+    { id: 1, value: 'White', label: 'White' },
+    { id: 19, value: 'Blue', label: 'Blue' },
+    { id: 28, value: 'Brown', label: 'Brown' },
+    { id: 35, value: 'Grey', label: 'Grey' },
+    { id: 46, value: 'Silver', label: 'Silver' },
+    { id: 41, value: 'Gold', label: 'Gold' },
+    { id: 4, value: 'Yellow', label: 'Yellow' },
+    { id: 13, value: 'Pink', label: 'Pink' },
+    { id: 6887, value: 'Beige', label: 'Beige' },
+    { id: 25, value: 'Green', label: 'Green' },
+    { id: 7, value: 'Orange', label: 'Orange' },
+    { id: 594, value: 'Multicolour', label: 'Multicolour' },
+    { id: 6889, value: 'Marine', label: 'Marine' },
+    { id: 15, value: 'Purple', label: 'Purple' },
+    { id: 7136, value: 'Burgundy', label: 'Burgundy' },
+    { id: 7124, value: 'Kaki', label: 'Kaki' },
+  ]
+
+  const availableColors = validColors.filter(vc =>
+    colors.some(c => c.color && c.color.toLowerCase() === vc.value.toLowerCase())
+  )
+
+  const allSizes = sizes.map(s => s.size).filter(Boolean)
+
+  const sizeGroups = {
+    shoes: allSizes.filter(s => /^\d{1,2}$/.test(s)).sort((a, b) => parseInt(a) - parseInt(b)),
+    clothes: allSizes.filter(s => /^XX?S|M|L|XL|XXL|3XL$/.test(s)),
+    home: allSizes.filter(s => /cm/.test(s)),
+  }
 
   return {
     categories: categories.map(c => {
@@ -376,6 +434,93 @@ async function getFilters() {
     }).filter(b => b.value),
     genders: genders.map(g => ({ value: g.gender, count: g._count })),
     priceRange: { min: 0, max: 500 },
+    totalBrands,
+    colors: availableColors,
+    sizes: {
+      shoes: sizeGroups.shoes,
+      clothes: sizeGroups.clothes,
+      home: sizeGroups.home,
+    },
+    trends: trendsDb.map(t => ({ value: t.title.toLowerCase().replace(/\s+/g, '-'), label: t.title })),
+    budget: [
+      { id: 'spinf', value: 'inf', label: '< 70 €' },
+      { id: 'spsup', value: 'sup', label: '> 70 €' },
+    ],
+    genderOptions: [
+      { value: 'H', label: 'Men' },
+      { value: 'F', label: 'Women' },
+      { value: 'B', label: 'Boy' },
+      { value: 'G', label: 'Girl' },
+    ],
+    typeOptions: [
+      { value: '1', label: 'Shoes' },
+      { value: '200', label: 'Bags' },
+      { value: '300', label: 'Clothing' },
+      { value: '400', label: 'Watches & Jewellery' },
+      { value: '600', label: 'Accessorie' },
+      { value: '603', label: 'Accessorie' },
+      { value: '611', label: 'Underwear' },
+      { value: '612', label: 'Home' },
+    ],
+    sellers: [
+      { value: 'spartoo', label: 'Store' },
+    ],
+    countries: [
+      { value: '250', label: 'Europe' },
+      { value: '73', label: 'France' },
+      { value: '105', label: 'Italia' },
+      { value: '171', label: 'Portugal' },
+      { value: '195', label: 'Spain' },
+    ],
+    collections: [
+      { value: 'AH', label: 'Autumn/Winter' },
+      { value: 'PE', label: 'Spring/Summer' },
+    ],
+    toeShapes: [
+      { value: '245', label: 'Peep' },
+      { value: '243', label: 'Pointed' },
+      { value: '244', label: 'Round' },
+      { value: '242', label: 'Square' },
+    ],
+    heels: [
+      { value: '1', label: 'Flat : 0 cm' },
+      { value: '2', label: 'Small : 1 to 2cm' },
+      { value: '3', label: 'Medium : 3 to 5cm' },
+      { value: '4', label: 'High : 6 to 8cm' },
+      { value: '5', label: 'Extra High : 9cm and up' },
+    ],
+    ethical: [
+      { value: '5', label: 'Certified products' },
+      { value: '1', label: 'Vegan' },
+      { value: '3', label: 'Eco-friendly products' },
+      { value: '2', label: 'Upcycling' },
+      { value: '4', label: 'Ethical products' },
+    ],
+    styleLabels: {
+      'shoes-trainers': 'Trainers', 'shoes-sandals': 'Sandals', 'shoes-mules-clogs': 'Mules / Clogs',
+      'shoes-flip-flops-slides': 'Flip-flops / Slides', 'shoes-loafers-boat-shoes': 'Loafers & Boat shoes',
+      'shoes-ankle-boots-boots': 'Ankle boots / Boots', 'shoes-skate-shoes': 'Skate shoes',
+      'shoes-flat-shoes': 'Flat shoes', 'shoes-roller-shoes': 'Roller shoes',
+      'shoes-derby-shoes-brogue-shoes': 'Derby shoes & Brogue shoes', 'shoes-boots': 'Boots',
+      'shoes-court-shoes': 'Court shoes', 'shoes-espadrilles': 'Espadrilles', 'shoes-slip-ons': 'Slip ons',
+      'shoes-slippers': 'Slippers', 'shoes-sports-shoes': 'Sports shoes',
+      'bags-messenger-shoulder-bags': 'Messenger / Shoulder bags', 'bags-rucksacks': 'Rucksacks',
+      'bags-shopper-bags': 'Shopper bags', 'bags-briefcases': 'Briefcases',
+      'bags-computer-bags': 'Computer bags', 'bags-pencil-cases': 'Pencil Cases',
+      'bags-pouches-clutches': 'Pouches / Clutches', 'bags-sports-bags': 'Sports bags',
+      'bags-suitcase': 'Suitcase', 'bags-travel-bags': 'Travel bags',
+      'bags-vanity-bags-toiletry-bags': 'Vanity bags / Toiletry bags', 'bags-wallets-purses': 'Wallets / Purses',
+      'clothes-jackets': 'Jackets', 'clothes-t-shirts-polo-shirts': 'T-shirts & Polo shirts',
+      'clothes-joggers-tracksuits': 'Joggers & Tracksuits', 'clothes-jumpers-cardigans': 'Jumpers & Cardigans',
+      'clothes-swimwear': 'Swimwear', 'clothes-bodysuits': 'Bodysuits',
+      'clothes-boxer-shorts': 'Boxer shorts', 'clothes-boxers': 'Boxers', 'clothes-coats': 'Coats',
+      'clothes-dress-shirts': 'Dress shirts', 'clothes-fleece': 'Fleece', 'clothes-jeans': 'Jeans',
+      'clothes-jumpsuits-dungarees': 'Jumpsuits / Dungarees', 'clothes-leggings': 'Leggings',
+      'clothes-pyjamas-nightgowns': 'Pyjamas / Nightgowns', 'clothes-shorts': 'Shorts',
+      'clothes-socks-tights': 'Socks and tights', 'clothes-suits-ties': 'Suits and Ties',
+      'clothes-trousers': 'Trousers', 'clothes-underpants-brief': 'Underpants / Brief',
+      'accessories-shoe-accessories': 'Shoe accessories', 'accessories-care': 'Care',
+    },
   }
 }
 
@@ -412,7 +557,7 @@ async function createProduct(data) {
       brandId: data.brandId,
       categoryId: data.categoryId,
     },
-    include: { Brand: true, Category: true, ProductImage: true },
+    select: PROD_LIST_SELECT,
   })
 }
 
@@ -445,7 +590,7 @@ async function updateProduct(id, data) {
   return prisma.product.update({
     where: { id },
     data: patch,
-    include: { Brand: true, Category: true, ProductImage: true },
+    select: PROD_LIST_SELECT,
   })
 }
 
@@ -458,6 +603,7 @@ async function deleteProduct(id) {
     where: { id },
     data: { deletedAt: new Date(), isVisible: false },
   })
+  await prisma.recentlyViewed.deleteMany({ where: { productId: id } })
   return { message: 'Product soft-deleted' }
 }
 
@@ -479,11 +625,7 @@ async function getRelatedProducts(id) {
       ],
     },
     take: 8,
-    include: {
-      Brand: true,
-      Category: true,
-      ProductImage: { orderBy: { sortOrder: 'asc' }, take: 1 },
-    },
+    select: PROD_FEATURED_SELECT,
   })
 }
 
@@ -537,26 +679,31 @@ async function getRecentlyViewed(userId, limit = RECENTLY_VIEWED_MAX) {
     take: limit,
     include: {
       Product: {
-        include: {
-          Brand: true,
-          ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } },
+        where: { isVisible: true, deletedAt: null },
+        select: {
+          id: true, name: true, slug: true, price: true, compareAtPrice: true,
+          isNew: true, isEco: true,
+          Brand: { select: { name: true } },
+          ProductImage: { take: 1, orderBy: { sortOrder: 'asc' }, select: { url: true } },
         },
       },
     },
   })
 
-  return items.map(item => ({
-    id: item.productId,
-    name: item.Product?.name || '',
-    slug: item.Product?.slug || '',
-    price: item.Product?.price || 0,
-    originalPrice: item.Product?.compareAtPrice || null,
-    brandName: item.Product?.Brand?.name || null,
-    image: item.Product?.ProductImage?.[0]?.url || null,
-    isNew: item.Product?.isNew || false,
-    isEco: item.Product?.isEco || false,
-    viewedAt: item.viewedAt,
-  }))
+  return items
+    .filter(item => item.Product)
+    .map(item => ({
+      id: item.productId,
+      name: item.Product.name,
+      slug: item.Product.slug,
+      price: item.Product.price,
+      originalPrice: item.Product.compareAtPrice || null,
+      brandName: item.Product.Brand?.name || null,
+      image: item.Product.ProductImage?.[0]?.url || null,
+      isNew: item.Product.isNew || false,
+      isEco: item.Product.isEco || false,
+      viewedAt: item.viewedAt,
+    }))
 }
 
 module.exports = { getProducts, getProductById, getProductBySlug, getFeaturedProducts, getFilters, createProduct, updateProduct, deleteProduct, getRelatedProducts, recordProductView, getRecentlyViewed }

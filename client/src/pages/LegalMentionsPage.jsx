@@ -1,44 +1,29 @@
+import { usePage } from '../hooks/usePage'
+import { safeParseCMS, buildMeta } from '../utils/cms'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
 import { SEOHead } from '../components/SEOHead'
+import { CMSContent } from '../components/CMSRenderer'
 
 function LegalMentionsPage() {
+  const { page, loading, error } = usePage('legal-mentions')
+  const data = page ? safeParseCMS(page.content) : null
+  const meta = buildMeta(page, { title: 'Legal Mentions', description: 'Legal information about Family Spirit.' })
+
+  if (loading) return <div id="parent"><LoadingState>Loading...</LoadingState></div>
+  if (error) return <div id="parent"><ErrorState message={error} /></div>
+
   return (
     <>
-    <SEOHead title="Legal Mentions" description="Legal information about Family Spirit." />
+    <SEOHead title={meta.title} description={meta.description} />
     <div id="parent">
       <div className="panier_title">
-        <div><h1>Legal Mentions</h1></div>
+        <div><h1>{page.title}</h1></div>
       </div>
       <div id="contenu">
         <div className="info_livraison">
           <div className="panier_contenu">
-            <h2>Publisher Information</h2>
-            <p>
-              This website is published by Family Spirit, a company registered under the laws of the State of Delaware.
-            </p>
-            <p>
-              Registered address: 123 Fashion Avenue, Suite 400, Wilmington, DE 19801, United States.
-            </p>
-
-            <h2>Contact</h2>
-            <p>
-              Email: support@familyspirit.com<br />
-              Phone: +1 (555) 123-4567
-            </p>
-
-            <h2>Hosting</h2>
-            <p>
-              This website is hosted by Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, United States.
-            </p>
-
-            <h2>Intellectual Property</h2>
-            <p>
-              All content on this website, including text, images, logos, and product descriptions, is the property of Family Spirit or its content providers and is protected by applicable intellectual property laws.
-            </p>
-
-            <h2>Limitation of Liability</h2>
-            <p>
-              Family Spirit shall not be held liable for any direct or indirect damages resulting from the use of this website or the inability to access it.
-            </p>
+            <CMSContent data={data} />
           </div>
         </div>
       </div>

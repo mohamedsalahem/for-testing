@@ -82,11 +82,34 @@ router.get('/sitemap.xml', async (req, res) => {
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`
     res.header('Content-Type', 'application/xml; charset=utf-8')
+    res.set('Cache-Control', 'public, max-age=3600, s-maxage=7200')
     res.send(xml)
   } catch (err) {
     req.log?.error('Sitemap generation failed: ' + err.message)
     res.status(500).send('Internal server error')
   }
+})
+
+router.get('/robots.txt', (req, res) => {
+  res.type('text/plain')
+  res.send([
+    'User-agent: *',
+    'Allow: /',
+    '',
+    'Disallow: /cart',
+    'Disallow: /checkout',
+    'Disallow: /account',
+    'Disallow: /orders',
+    'Disallow: /wishlist',
+    'Disallow: /login',
+    'Disallow: /register',
+    'Disallow: /password_forgotten',
+    'Disallow: /reset-password',
+    'Disallow: /verify-email',
+    'Disallow: /admin',
+    '',
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+  ].join('\n'))
 })
 
 module.exports = router

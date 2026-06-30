@@ -12,18 +12,23 @@ function LastViewedCarousel() {
   const { carouselRef, scroll } = useCarousel()
 
   useEffect(() => {
-    if (!user) {
-      setProducts([])
-      return
+    if (user) {
+      setLoading(true)
+      getRecentlyViewed()
+        .then((data) => setProducts(Array.isArray(data) ? data : []))
+        .catch(() => setProducts([]))
+        .finally(() => setLoading(false))
+    } else {
+      try {
+        const raw = JSON.parse(localStorage.getItem('recentlyViewed') || '[]')
+        setProducts(raw)
+      } catch {
+        setProducts([])
+      }
     }
-    setLoading(true)
-    getRecentlyViewed()
-      .then((data) => setProducts(Array.isArray(data) ? data : []))
-      .catch(() => setProducts([]))
-      .finally(() => setLoading(false))
   }, [user])
 
-  if (!user || loading) return null
+  if (loading) return null
   if (products.length === 0) return null
 
   return (

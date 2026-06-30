@@ -1,41 +1,13 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { getCategories } from '../api/categories'
-import { getProducts } from '../api/products'
-
-const SHOE_STYLES = [
-  'Trainers', 'Sandals', 'Mules / Clogs', 'Flip-flops / Slides',
-  'Loafers & Boat shoes', 'Ankle boots / Boots', 'Skate shoes',
-  'Flat shoes', 'Roller shoes', 'Derby shoes & Brogue shoes',
-  'Boots', 'Court shoes', 'Espadrilles', 'Slip ons',
-  'Slippers', 'Sports shoes',
-]
-
-const BAG_STYLES = [
-  'Messenger / Shoulder bags', 'Rucksacks', 'Shopper bags',
-  'Briefcases', 'Computer bags', 'Pencil Cases',
-  'Pouches / Clutches', 'Sports bags', 'Suitcase',
-  'Travel bags', 'Vanity bags / Toiletry bags', 'Wallets / Purses',
-]
-
-const CLOTHING_STYLES = [
-  'Jackets', 'T-shirts & Polo shirts', 'Joggers & Tracksuits',
-  'Jumpers & Cardigans', 'Swimwear', 'Bodysuits',
-  'Boxer shorts', 'Boxers', 'Coats',
-  'Dress shirts', 'Fleece', 'Jeans',
-  'Jumpsuits / Dungarees', 'Leggings', 'Pyjamas / Nightgowns',
-  'Shorts', 'Socks and tights', 'Suits and Ties',
-  'Trousers', 'Underpants / Brief',
-]
-
-const ACCESSORY_STYLES = [
-  'Shoe accessories', 'Care',
-]
+import { getProducts, getProductFilters } from '../api/products'
 
 const CATEGORY_SECTIONS = [
-  { id: '1', title: 'Shoes', slug: 'shoes', predefined: SHOE_STYLES },
-  { id: '200', title: 'Handbags', slug: 'bags', predefined: BAG_STYLES },
-  { id: '300', title: 'Clothes', slug: 'clothes', predefined: CLOTHING_STYLES },
-  { id: '600', title: 'Accessories', slug: 'accessories', predefined: ACCESSORY_STYLES },
+  { id: '1', title: 'Shoes', slug: 'shoes', subcat: ['shoe', 'boot', 'sneaker', 'trainer', 'sandal', 'loafer'] },
+  { id: '200', title: 'Handbags', slug: 'bags', subcat: ['bag', 'purse', 'wallet', 'clutch'] },
+  { id: '300', title: 'Clothes', slug: 'clothes', subcat: ['cloth', 'shirt', 'pant', 'dress', 'jacket', 'coat', 'jean', 'trouser', 'sweater', 'jumper', 'short', 'sock'] },
+  { id: '600', title: 'Accessories', slug: 'accessories', subcat: ['accessor', 'hat', 'belt', 'scarf'] },
 ]
 
 const _ct_css = `
@@ -64,30 +36,35 @@ function CategoryTree({ activeFilters, onFilterChange }) {
   const [categories, setCategories] = useState([])
   const [topProducts, setTopProducts] = useState([])
   const [styleSearch, setStyleSearch] = useState({})
+  const [styleLabels, setStyleLabels] = useState({})
 
   useEffect(() => {
     getCategories().then(setCategories).catch(() => {})
     getProducts({ limit: 5, sort: 'newest' })
       .then((res) => setTopProducts(res.products || []))
       .catch(() => {})
+    getProductFilters().then(data => {
+      if (data?.styleLabels) setStyleLabels(data.styleLabels)
+    }).catch(() => {})
   }, [])
 
   function getStylesForSection(sectionSlug) {
+    const keywords = CATEGORY_SECTIONS.find(s => s.slug === sectionSlug)?.subcat || []
     return categories.filter((c) => {
       const name = c.name.toLowerCase()
-      if (sectionSlug === 'shoes') return name.includes('shoe') || name.includes('boot') || name.includes('sneaker') || name.includes('trainer') || name.includes('sandal') || name.includes('loafer')
-      if (sectionSlug === 'bags') return name.includes('bag') || name.includes('purse') || name.includes('wallet') || name.includes('clutch')
-      if (sectionSlug === 'clothes') return !name.includes('shoe') && !name.includes('boot') && !name.includes('bag') && !name.includes('accessor') && !name.includes('purse') && !name.includes('wallet')
-      if (sectionSlug === 'accessories') return name.includes('accessor') || name.includes('hat') || name.includes('belt') || name.includes('scarf')
-      return false
-    })
+      return keywords.some(k => name.includes(k))
+    }).map(c => ({
+      id: c.id,
+      name: c.name,
+      slug: sectionSlug + '-' + c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    }))
   }
 
   function handleCategoryClick(slug) {
     onFilterChange({ ...activeFilters, category: slug === activeFilters.category ? null : slug, style: undefined, page: 1 })
   }
 
-  function handleStyleToggle(slug, sectionSlug) {
+  function handleStyleToggle(slug) {
     const currentStyles = activeFilters.style ? activeFilters.style.split(',').filter(Boolean) : []
     const idx = currentStyles.indexOf(slug)
     const newStyles = idx >= 0 ? currentStyles.filter(s => s !== slug) : [...currentStyles, slug]
@@ -100,12 +77,9 @@ function CategoryTree({ activeFilters, onFilterChange }) {
 
   function isSectionActive(section) {
     if (activeFilters.category === section.slug) return true
-    if (!activeFilters.style || !section.predefined) return false
+    if (!activeFilters.style) return false
     const activeStyles = activeFilters.style.split(',')
-    return section.predefined.some(name => {
-      const slug = section.slug + '-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-      return activeStyles.includes(slug)
-    })
+    return activeStyles.some(s => s.startsWith(section.slug + '-'))
   }
 
   function isStyleActive(slug) {
@@ -117,9 +91,7 @@ function CategoryTree({ activeFilters, onFilterChange }) {
       <style>{_ct_css}</style>
       <div id="style">
         {CATEGORY_SECTIONS.map((section) => {
-          const items = section.predefined
-            ? section.predefined.map((name, i) => ({ id: section.id + '_' + i, name, slug: section.slug + '-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') }))
-            : getStylesForSection(section.slug)
+          const items = getStylesForSection(section.slug)
           return (
             <div key={section.id}>
               <div className={"adv_title_menu_categories" + (isSectionActive(section) ? ' adv_filtre_actif' : '')} style={{ cursor: 'pointer' }} onClick={() => handleCategoryClick(section.slug)}>{section.title}</div>
@@ -145,10 +117,10 @@ function CategoryTree({ activeFilters, onFilterChange }) {
                         'adv_filtre_default adv_filtre adv_filtre_categorie' +
                         (isStyleActive(item.slug) ? ' adv_filtre_actif' : '')
                       }
-                      onClick={() => handleStyleToggle(item.slug, section.slug)}
+                      onClick={() => handleStyleToggle(item.slug)}
                     >
                       <div></div>
-                      <span id={`style${item.id}_text`}>{item.name}</span>
+                      <span id={`style${item.id}_text`}>{styleLabels[item.slug] || item.name}</span>
                     </div>
                   ))}
               </div>
@@ -161,11 +133,11 @@ function CategoryTree({ activeFilters, onFilterChange }) {
       <div className="dis_top_5">
         {topProducts.slice(0, 5).map((product, i) => (
           <div key={product.id} className={`dis_top_5_img borderColor${i + 1}`}>
-            <a className="spirit" href={`/products/${product.slug || product.id}`}>
+            <Link to={`/products/${product.slug || product.id}`} className="spirit">
               <div className={`dis_top_5_number numberColor${i + 1}`}>{i + 1}</div>
               <img src={product.image || '/images/trans.gif'} alt={product.name} className="" />
               <b>{product.brandName}</b>{product.name}
-            </a>
+            </Link>
           </div>
         ))}
       </div>

@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp, useAppDispatch } from '../context/AppContext'
 import { getMe, updateMe } from '../api/auth'
+import LoadingState from '../components/LoadingState'
 import { SEOHead } from '../components/SEOHead'
 
 function Field({ label, value, field, type, maxLen, editing, onChange }) {
@@ -152,13 +153,13 @@ function AccountPage() {
     setSaveError('')
   }
 
-  if (loading) return <div className="loading">Loading account...</div>
+  if (loading) return <LoadingState>Loading account...</LoadingState>
 
     return (
       <div id="parent">
         <SEOHead title="My Account" description="Manage your Family Spirit account settings." noindex />
         <div id="contentTopCompte">
-        <a href="/" onClick={(e) => { e.preventDefault(); handleLogout() }} className="deconnect">Sign Out</a>
+        <a onClick={(e) => { e.preventDefault(); handleLogout() }} className="deconnect" style={{ cursor: 'pointer' }}>Sign Out</a>
         <h1>Welcome {firstName || lastName ? `${firstName} ${lastName}` : email}</h1>
       </div>
       <div id="contentCompte" style={{ position: 'relative' }}>

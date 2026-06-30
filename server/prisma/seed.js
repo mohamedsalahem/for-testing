@@ -708,6 +708,262 @@ async function main() {
   }
   console.log(`  ✓ ${productUpdates.length} products assigned color/size`)
 
+  // ── CMS Pages ──
+  const meta = (overrides) => ({
+    description: '',
+    keywords: '',
+    canonical: '',
+    ogTitle: '',
+    ogDescription: '',
+    ogImage: '',
+    twitterCard: 'summary',
+    ...overrides,
+  })
+
+  const pagesData = [
+    {
+      id: 'page-about',
+      title: 'About Us',
+      slug: 'about',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Learn more about Family Spirit and our mission.' }),
+        sections: [
+          { heading: 'Our Story', paragraphs: ['Family Spirit was founded with a simple mission: to provide fashion-forward footwear, bags, and accessories for the whole family. We believe that style should be accessible, comfortable, and sustainable.'] },
+          { heading: 'Our Values', paragraphs: ['We are committed to offering high-quality products at competitive prices. Our team carefully curates each collection to ensure that every item meets our standards of comfort, durability, and design.', 'Sustainability is at the heart of what we do. We work with brands that share our commitment to ethical production and environmental responsibility.'] },
+          { heading: 'Our Team', paragraphs: ['Our team is composed of passionate fashion enthusiasts, dedicated customer service professionals, and logistics experts who work tirelessly to bring you the best shopping experience possible.'] },
+          { heading: 'Contact Us', paragraphs: ['Have a question or feedback? We would love to hear from you. Visit our <a href="/contact">contact page</a> to get in touch with our team.'] },
+        ],
+      }),
+    },
+    {
+      id: 'page-help',
+      title: 'Help & Support',
+      slug: 'help',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Get help and support for your Family Spirit shopping experience.' }),
+        sections: [
+          {
+            id: 'level1_1', heading: 'Before your order',
+            items: [
+              { id: 'level2_1', heading: 'How can I find my size?', content: 'Each product has a size guide available on the product page. You can also refer to the brand\'s specific sizing chart by clicking on the "Size guide" link. If you are unsure between two sizes, we recommend choosing the larger size.' },
+              { id: 'level2_2', heading: 'Is it safe to order online?', content: 'Yes, our site uses SSL encryption to protect your personal and payment information. Your data is processed securely and never shared with third parties.' },
+            ],
+          },
+          {
+            id: 'level1_2', heading: 'My orders',
+            items: [
+              { id: 'level2_3', heading: 'How can I track my order?', content: 'Once your order has been dispatched, you will receive an email with a tracking link. You can also track your order from your customer account under "My Orders".' },
+              { id: 'level2_4', heading: 'Can I cancel or modify my order?', content: 'You can cancel your order within 1 hour of placing it by contacting our customer service. Once the order has been prepared, it cannot be modified or cancelled.' },
+            ],
+          },
+          {
+            id: 'level1_3', heading: 'Delivery',
+            items: [
+              { id: 'level2_5', heading: 'What are the delivery options?', content: 'We offer standard delivery (5-7 business days) and express delivery (2-3 business days). Free standard delivery on orders over $50.' },
+            ],
+          },
+          {
+            id: 'level1_4', heading: 'Returns & Refunds',
+            items: [
+              { id: 'level2_6', heading: 'How do I return a product?', content: 'You have 30 days from receipt to return your items. Simply log in to your account, select the order and items you wish to return, and print the prepaid return label. Returns are free.' },
+              { id: 'level2_7', heading: 'When will I receive my refund?', content: 'Refunds are processed within 3-5 business days after we receive your return. The amount will be credited to your original payment method.' },
+            ],
+          },
+        ],
+        bottomLink: { text: 'If you need more information, click here to contact our customer service centre', href: '/contact' },
+      }),
+    },
+    {
+      id: 'page-faq',
+      title: 'Frequently Asked Questions',
+      slug: 'faq',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Find answers to commonly asked questions about shopping at Family Spirit.' }),
+        sections: [
+          {
+            heading: 'Orders',
+            items: [
+              { heading: 'How do I place an order?', content: 'Browse our catalog, select your items, choose your size and color, and click "Add to shopping bag". When you are ready, proceed to checkout, enter your delivery details, and confirm your order.' },
+              { heading: 'What payment methods do you accept?', content: 'We accept Visa, Mastercard, American Express, PayPal, and bank transfers. All transactions are secured with SSL encryption.' },
+            ],
+          },
+          {
+            heading: 'Shipping',
+            items: [
+              { heading: 'How long does delivery take?', content: 'Standard delivery takes 5-7 business days. Express delivery takes 2-3 business days. Delivery times are calculated from the date of dispatch.' },
+              { heading: 'Do you ship internationally?', content: 'Yes, we ship to most countries worldwide. Shipping costs and delivery times vary depending on the destination. You can see the exact cost at checkout.' },
+            ],
+          },
+          {
+            heading: 'Returns',
+            items: [
+              { heading: 'What is your return policy?', content: 'You have 30 days from the delivery date to return your items. Items must be unworn, in their original packaging, with all tags attached. Returns are free for all orders.' },
+              { heading: 'How do I return an item?', content: 'Log in to your account, go to "My Orders", select the items you want to return, and follow the instructions to generate your prepaid return label.' },
+            ],
+          },
+          {
+            heading: 'Account',
+            items: [
+              { heading: 'How do I create an account?', content: 'Click on "Sign in" at the top of the page, then select "Create an account". Fill in your details and confirm your email address to start shopping.' },
+              { heading: 'I forgot my password', content: 'Click on "Forgot your password?" on the login page. Enter your email address and we will send you a link to reset your password.' },
+            ],
+          },
+        ],
+      }),
+    },
+    {
+      id: 'page-terms',
+      title: 'Terms & Conditions',
+      slug: 'terms',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Read the terms and conditions for using Family Spirit.' }),
+        sections: [
+          { heading: '1. General Information', paragraphs: ['These Terms and Conditions govern your use of the Family Spirit website. By accessing or using our site, you agree to be bound by these terms.'] },
+          { heading: '2. Products and Orders', paragraphs: ['All products displayed on our website are subject to availability. We reserve the right to discontinue any product at any time. Prices are subject to change without notice.', 'When you place an order, you will receive an acknowledgment email confirming receipt. A contract is formed when we send you the order confirmation email.'] },
+          { heading: '3. Pricing and Payment', paragraphs: ['All prices are displayed in USD and include applicable taxes. Shipping costs are additional and will be clearly displayed at checkout. We accept major credit cards and PayPal.'] },
+          { heading: '4. Shipping and Delivery', paragraphs: ['We aim to dispatch all orders within 1-2 business days. Delivery times are estimates and not guaranteed. Risk of loss passes to you upon delivery.'] },
+          { heading: '5. Returns and Refunds', paragraphs: ['You have 30 days from the date of delivery to return items. Items must be unused and in original condition. Refunds are processed within 5-10 business days after we receive your return.'] },
+          { heading: '6. Privacy', paragraphs: ['Your personal data is collected and processed in accordance with our Privacy Policy. We do not share your information with third parties without your consent.'] },
+          { heading: '7. Limitation of Liability', paragraphs: ['We are not liable for any indirect, incidental, or consequential damages arising from your use of our site or products. Our total liability is limited to the purchase price of the products.'] },
+          { heading: '8. Contact', paragraphs: ['For any questions regarding these terms, please contact our customer service team.'] },
+        ],
+      }),
+    },
+    {
+      id: 'page-privacy',
+      title: 'Privacy Policy',
+      slug: 'privacy',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Read the Family Spirit privacy policy.' }),
+        sections: [
+          { heading: 'Data Controller', paragraphs: ['Family Spirit is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your personal data.'] },
+          { heading: 'Information We Collect', paragraphs: ['We collect personal information you provide when creating an account, placing an order, or contacting us. This includes your name, email address, shipping address, and payment information.'] },
+          { heading: 'How We Use Your Data', paragraphs: ['We use your data to process orders, communicate with you, improve our services, and send marketing communications if you have opted in.'] },
+          { heading: 'Data Sharing', paragraphs: ['We do not sell your personal data. We may share information with trusted third parties for payment processing, shipping, and analytics purposes.'] },
+          { heading: 'Your Rights', paragraphs: ['You have the right to access, correct, or delete your personal data. You can exercise these rights by logging into your account or contacting us.'] },
+          { heading: 'Cookies', paragraphs: ['We use cookies to enhance your browsing experience. You can manage cookie preferences in your browser settings.'] },
+        ],
+      }),
+    },
+    {
+      id: 'page-returns',
+      title: 'Returns & Exchanges',
+      slug: 'returns',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Learn about our returns and exchanges policy.' }),
+        sections: [
+          { heading: 'Return Policy', paragraphs: ['You have 30 days from the date of delivery to return your items. Returns are free for all orders. Items must be unworn, in their original packaging, with all tags attached.'] },
+          { heading: 'How to Return', type: 'orderedList', items: ['Log in to your account and go to "My Orders"', 'Select the items you wish to return', 'Print the prepaid return label', 'Pack the items securely and attach the label', 'Drop off at the designated shipping carrier'] },
+          { heading: 'Refunds', paragraphs: ['Refunds are processed within 3-5 business days after we receive your return. The amount will be credited to your original payment method. You will receive an email confirmation once your refund has been processed.'] },
+          { heading: 'Exchanges', paragraphs: ['We do not offer direct exchanges. If you need a different size or color, please return the unwanted item and place a new order.'] },
+        ],
+      }),
+    },
+    {
+      id: 'page-legal-mentions',
+      title: 'Legal Mentions',
+      slug: 'legal-mentions',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Legal information about Family Spirit.' }),
+        sections: [
+          { heading: 'Publisher Information', paragraphs: ['This website is published by Family Spirit, a company registered under the laws of the State of Delaware.', 'Registered address: 123 Fashion Avenue, Suite 400, Wilmington, DE 19801, United States.'] },
+          { heading: 'Contact', paragraphs: ['Email: support@familyspirit.com<br />Phone: +1 (555) 123-4567'] },
+          { heading: 'Hosting', paragraphs: ['This website is hosted by Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, United States.'] },
+          { heading: 'Intellectual Property', paragraphs: ['All content on this website, including text, images, logos, and product descriptions, is the property of Family Spirit or its content providers and is protected by applicable intellectual property laws.'] },
+          { heading: 'Limitation of Liability', paragraphs: ['Family Spirit shall not be held liable for any direct or indirect damages resulting from the use of this website or the inability to access it.'] },
+        ],
+      }),
+    },
+    {
+      id: 'page-marketplace',
+      title: 'Marketplace',
+      slug: 'marketplace',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Discover our marketplace of brands and products.' }),
+        sections: [
+          { heading: 'Sell on Family Spirit', paragraphs: ['Join our marketplace and reach millions of fashion-conscious customers. We offer a seamless platform for brands and retailers to showcase their products alongside our curated collection.'] },
+          { heading: 'Why sell with us?', type: 'html', html: '<p><b>Reach:</b> Our platform attracts thousands of visitors daily, looking for the latest footwear, bags, and accessories.<br /><b>Simplicity:</b> Easy product listing management, order processing, and fulfillment support.<br /><b>Support:</b> Dedicated account managers to help you grow your business on our platform.</p>' },
+          { heading: 'Requirements', paragraphs: ['To become a marketplace seller, you must be a registered business with authentic products. We review all applications to ensure quality and authenticity.'] },
+          { heading: 'Interested?', paragraphs: ['Contact our partnerships team at marketplace@familyspirit.com to start the onboarding process.'] },
+        ],
+      }),
+    },
+    {
+      id: 'page-digital-service-act',
+      title: 'Digital Service Act',
+      slug: 'digital-service-act',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Information about the Digital Service Act compliance.' }),
+        sections: [
+          { heading: 'About the Digital Service Act', paragraphs: ['The Digital Service Act (DSA) is a European Union regulation that aims to create a safer digital space by clarifying the responsibilities of online platforms. Family Spirit is committed to full compliance with the DSA requirements.'] },
+          { heading: 'Point of Contact', paragraphs: ['In accordance with the DSA, we designate the following point of contact for regulatory authorities and users:', 'Email: dsa@familyspirit.com<br />Address: 123 Fashion Avenue, Suite 400, Wilmington, DE 19801, United States'] },
+          { heading: 'Content Moderation', paragraphs: ['We have implemented transparent content moderation policies. Users can report content that they believe violates our terms of service or applicable laws. We review all reports promptly and take appropriate action.'] },
+          { heading: 'Transparency Reporting', paragraphs: ['We publish periodic transparency reports detailing our content moderation activities, including the number of items removed, the number of user complaints received, and the actions taken.'] },
+          { heading: 'User Rights', paragraphs: ['Users have the right to access clear information about our content moderation decisions, to appeal decisions affecting their content, and to seek out-of-court dispute resolution.'] },
+        ],
+      }),
+    },
+    {
+      id: 'page-student',
+      title: 'Student Discount',
+      slug: 'student',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Get 20% off as a student. Register for your student discount at Family Spirit.' }),
+        intro: 'Are you a student? Enjoy a 20% discount on all full-price items! Register with your student email address to verify your status and start saving on your favorite fashion.',
+        steps: [
+          'Create an account with your student email address (.edu or similar)',
+          'Upload a copy of your student ID or enrollment certificate',
+          'Receive your unique discount code within 48 hours',
+          'Enjoy 20% off on all full-price items',
+        ],
+        ctaText: 'Create your student account now',
+        ctaHref: '/register',
+      }),
+    },
+    {
+      id: 'page-mobile-app',
+      title: 'Mobile Application',
+      slug: 'mobile-app',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Download the Family Spirit mobile app for iOS and Android.' }),
+        sections: [
+          { heading: 'Shop on the Go', paragraphs: ['Download the Family Spirit app and enjoy a seamless shopping experience wherever you are. Browse our latest collections, track your orders, and receive exclusive app-only offers.'] },
+          { heading: 'Features', type: 'html', html: '<p><b>Easy browsing:</b> Browse thousands of products with intuitive navigation and powerful search filters.<br /><b>Secure checkout:</b> Fast and secure payment with multiple payment options.<br /><b>Order tracking:</b> Real-time updates on your order status and delivery.<br /><b>Push notifications:</b> Stay informed about sales, new arrivals, and exclusive deals.<br /><b>Wishlist sync:</b> Your favourites are synced across all your devices.</p>' },
+          { heading: 'Download', paragraphs: ['The Family Spirit app is available for both iOS and Android devices.', '<b>iOS:</b> Available on the App Store<br /><b>Android:</b> Available on Google Play'] },
+        ],
+      }),
+    },
+    {
+      id: 'page-contact',
+      title: 'Contact Us',
+      slug: 'contact',
+      isPublished: true,
+      content: JSON.stringify({
+        meta: meta({ description: 'Get in touch with the Family Spirit team.' }),
+        intro: 'We\'d love to hear from you. Send us a message and we\'ll respond as soon as possible.',
+        address: '123 Fashion Avenue, Suite 400, Wilmington, DE 19801, United States',
+        phone: '+1 (555) 123-4567',
+        email: 'support@familyspirit.com',
+        hours: 'Monday - Friday: 8h - 16h GMT',
+        officeDescription: 'Our customer service team is available during business hours to assist you with any questions or concerns.',
+      }),
+    },
+  ]
+
+  await prisma.page.createMany({ data: pagesData })
+  console.log(`  ✓ ${pagesData.length} CMS pages seeded`)
+
   console.log('Database seeded successfully!')
 }
 

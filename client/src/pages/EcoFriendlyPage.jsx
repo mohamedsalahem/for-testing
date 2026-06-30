@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import useProductFilters from '../hooks/useProductFilters'
 import ProductCard from '../components/ProductCard'
 import CategoryTree from '../components/CategoryTree'
@@ -85,7 +86,7 @@ function EcoFriendlyPage() {
           onFilterChange={handleFilterChange}
         />
         </div>
-        <a id="anchor_rst" name="rst"></a><a name="chaussure"></a>
+        <a name="rst"></a><a name="chaussure"></a>
         <div className="dis_saut">&nbsp;</div>
 
         <div className="productsList">
@@ -146,9 +147,9 @@ function EcoFriendlyPage() {
         <i className="icon-flecheDroite suiv"></i>
         <i className="icon-flecheGauche preced"></i>
       </div>
-      <a href="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</a>
+      <Link to="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</Link>
     </div>
-    <div className="cust_bottom_link"><a href="/eco-friendly"> <img src="/images/sban-201---20260507.jpg" alt="Ecofriendly" /> </a></div>
+    <div className="cust_bottom_link"><Link to="/eco-friendly"> <img src="/images/sban-201---20260507.jpg" alt="Ecofriendly" /> </Link></div>
     <div id="footerInfos">
       <div className="show" id="new_custom"></div>
     </div>

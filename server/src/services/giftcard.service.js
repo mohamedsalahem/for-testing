@@ -24,4 +24,10 @@ async function validateGiftCard(code) {
   return { code: card.code, balance: card.balance }
 }
 
-module.exports = { validateGiftCard }
+const DENOMINATIONS = [30, 50, 75, 100, 150]
+
+function getDenominations() {
+  return DENOMINATIONS
+}
+
+module.exports = { validateGiftCard, getDenominations }

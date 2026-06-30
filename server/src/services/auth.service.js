@@ -2,18 +2,19 @@ const prisma = require('../db/prisma')
 const crypto = require('crypto')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
-const { JWT_SECRET } = require('../middleware/auth')
+const { OAuth2Client } = require('google-auth-library')
+const JWT_SECRET = process.env.JWT_SECRET
 const { AppError } = require('../utils/AppError')
 const { createModuleLogger } = require('../utils/logger')
 
 const log = createModuleLogger('auth')
 
-const SALT_ROUNDS = 10
-const ACCESS_EXPIRY = '15m'
-const REFRESH_EXPIRY_DAYS = 7
-const REFRESH_GRACE_PERIOD_MS = 30000
-const MAX_LOGIN_ATTEMPTS = 5
-const LOCKOUT_DURATION_MINUTES = 15
+const SALT_ROUNDS = parseInt(process.env.SALT_ROUNDS || '10', 10)
+const ACCESS_EXPIRY = process.env.ACCESS_TOKEN_EXPIRES || '15m'
+const REFRESH_EXPIRY_DAYS = parseInt(process.env.REFRESH_TOKEN_EXPIRES_DAYS || '7', 10)
+const REFRESH_GRACE_PERIOD_MS = parseInt(process.env.REFRESH_GRACE_PERIOD_MS || '30000', 10)
+const MAX_LOGIN_ATTEMPTS = parseInt(process.env.MAX_LOGIN_ATTEMPTS || '5', 10)
+const LOCKOUT_DURATION_MINUTES = parseInt(process.env.LOCKOUT_DURATION_MINUTES || '15', 10)
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -44,7 +45,7 @@ async function lookupRefreshToken(refreshTokenValue) {
 
   const stored = await prisma.refreshToken.findUnique({
     where: { token: refreshTokenValue },
-    include: { User: true },
+    include: { User: { select: { id: true, email: true, role: true } } },
   })
 
   if (!stored) {
@@ -119,6 +120,10 @@ async function register({ email, password, firstName, lastName, gender, address,
       securityQuestion: securityQuestion && isSecurityQuestion(securityQuestion) ? securityQuestion : null,
       securityAnswerHash: securityAnswer ? await bcrypt.hash(normalizeAnswer(securityAnswer), SALT_ROUNDS) : null,
     },
+    select: {
+      id: true, email: true, firstName: true, lastName: true,
+      gender: true, address: true, role: true, createdAt: true,
+    },
   })
 
   if (guestId) {
@@ -190,15 +195,20 @@ async function googleLogin(googleToken, guestId) {
     throw new AppError('Google sign-in is not configured on this server', 501)
   }
 
-  const response = await fetch(`https://www.googleapis.com/oauth2/v3/tokeninfo?id_token=${googleToken}`)
-  if (!response.ok) {
+  let payload
+  try {
+    const client = new OAuth2Client(GOOGLE_CLIENT_ID)
+    const ticket = await client.verifyIdToken({
+      idToken: googleToken,
+      audience: GOOGLE_CLIENT_ID,
+    })
+    payload = ticket.getPayload()
+  } catch (err) {
     throw new AppError('Invalid Google token', 401)
   }
 
-  const payload = await response.json()
-
-  if (payload.aud !== GOOGLE_CLIENT_ID) {
-    throw new AppError('Invalid token audience', 401)
+  if (!payload) {
+    throw new AppError('Invalid Google token', 401)
   }
 
   const { sub: googleId, email, given_name, family_name } = payload
@@ -245,10 +255,9 @@ async function refreshTokens(refreshTokenValue) {
   if (!refreshTokenValue || typeof refreshTokenValue !== 'string') {
     throw new AppError('Refresh token is required', 400)
   }
-
   const stored = await prisma.refreshToken.findUnique({
     where: { token: refreshTokenValue },
-    include: { User: true },
+    include: { User: { select: { id: true, email: true, role: true } } },
   })
 
   if (!stored) {
@@ -271,6 +280,7 @@ async function refreshTokens(refreshTokenValue) {
       await prisma.refreshToken.delete({ where: { id: stored.id } })
       throw new AppError('Refresh token has expired', 401)
     }
+
     await prisma.refreshToken.delete({ where: { id: stored.id } })
   } else {
     await prisma.refreshToken.update({
@@ -282,7 +292,7 @@ async function refreshTokens(refreshTokenValue) {
   const newAccessToken = generateAccessToken(user)
   const newRefreshToken = await generateRefreshToken(user.id)
 
-  return { token: newAccessToken, refreshToken: newRefreshToken }
+  return { token: newAccessToken, refreshToken: newRefreshToken, user: { id: user.id, email: user.email, role: user.role } }
 }
 
 async function logout(userId, refreshTokenValue) {
@@ -299,7 +309,15 @@ async function logout(userId, refreshTokenValue) {
 }
 
 async function getProfile(userId) {
-  const user = await prisma.user.findUnique({ where: { id: userId } })
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: {
+      id: true, email: true, firstName: true, lastName: true,
+      gender: true, address: true, role: true, isGuest: true,
+      googleId: true, securityQuestion: true,
+      createdAt: true, updatedAt: true,
+    },
+  })
   if (!user) {
     throw new AppError('User not found', 404)
   }
@@ -324,11 +342,16 @@ async function updateProfile(userId, data) {
   const user = await prisma.user.update({
     where: { id: userId },
     data: updateData,
+    select: {
+      id: true, email: true, firstName: true, lastName: true,
+      gender: true, address: true, role: true, securityQuestion: true,
+      createdAt: true, updatedAt: true,
+    },
   })
   return user
 }
 
-const RESET_TOKEN_EXPIRY_HOURS = 1
+const RESET_TOKEN_EXPIRY_HOURS = parseInt(process.env.PASSWORD_RESET_EXPIRY_HOURS || '1', 10)
 
 async function requestPasswordReset(email) {
   if (!email || typeof email !== 'string') {
@@ -343,8 +366,8 @@ async function requestPasswordReset(email) {
   return { hasSecurityQuestion: true, securityQuestion: user.securityQuestion, email: user.email }
 }
 
-const MAX_RECOVERY_ATTEMPTS = 3
-const RECOVERY_LOCKOUT_MINUTES = 60
+const MAX_RECOVERY_ATTEMPTS = parseInt(process.env.MAX_RECOVERY_ATTEMPTS || '3', 10)
+const RECOVERY_LOCKOUT_MINUTES = parseInt(process.env.RECOVERY_LOCKOUT_MINUTES || '60', 10)
 
 async function verifySecurityAnswer(email, answer) {
   if (!email || !answer) {
@@ -406,7 +429,7 @@ async function resetPassword(token, newPassword) {
 
   const stored = await prisma.passwordResetToken.findUnique({
     where: { token },
-    include: { User: true },
+    select: { userId: true, expiresAt: true, usedAt: true, id: true },
   })
 
   if (!stored) {
@@ -435,4 +458,33 @@ async function resetPassword(token, newPassword) {
   return { message: 'Password has been reset successfully' }
 }
 
-module.exports = { register, login, googleLogin, refreshTokens, logout, getProfile, updateProfile, requestPasswordReset, verifySecurityAnswer, resetPassword, lookupRefreshToken, SECURITY_QUESTIONS }
+const COUNTRIES = [
+  { value: '', label: 'Select your country' },
+  { value: '223', label: 'United States' },
+  { value: '38', label: 'Canada' },
+  { value: '73', label: 'France' },
+  { value: '101', label: 'United Kingdom' },
+  { value: '82', label: 'Germany' },
+  { value: '83', label: 'Italy' },
+  { value: '68', label: 'Spain' },
+  { value: '13', label: 'Australia' },
+]
+
+const US_STATES = [
+  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California',
+  'Colorado', 'Connecticut', 'Delaware', 'District of Columbia',
+  'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana',
+  'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland',
+  'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri',
+  'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey',
+  'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio',
+  'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina',
+  'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia',
+  'Washington', 'West Virginia', 'Wisconsin', 'Wyoming',
+]
+
+function getRegisterData() {
+  return { countries: COUNTRIES, states: US_STATES, securityQuestions: SECURITY_QUESTIONS }
+}
+
+module.exports = { register, login, googleLogin, refreshTokens, logout, getProfile, updateProfile, requestPasswordReset, verifySecurityAnswer, resetPassword, lookupRefreshToken, SECURITY_QUESTIONS, getRegisterData }

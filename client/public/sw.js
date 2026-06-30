@@ -143,12 +143,23 @@ async function networkFirst(request, cacheName, ttlSeconds) {
     const response = await fetch(request)
     if (response.ok) {
       const cache = await caches.open(cacheName)
-      cache.put(request, response.clone())
+      const headers = new Headers(response.headers)
+      headers.append('sw-cached-at', Date.now().toString())
+      const cacheResponse = new Response(response.clone().body, { status: response.status, statusText: response.statusText, headers })
+      cache.put(request, cacheResponse)
     }
     return response
   } catch (err) {
     const cached = await caches.match(request)
-    if (cached) return cached
+    if (cached) {
+      if (ttlSeconds) {
+        const cachedAt = cached.headers.get('sw-cached-at')
+        if (cachedAt && (Date.now() - parseInt(cachedAt, 10)) / 1000 > ttlSeconds) {
+          return caches.match(OFFLINE_URL)
+        }
+      }
+      return cached
+    }
     return caches.match(OFFLINE_URL)
   }
 }

@@ -59,6 +59,7 @@ const OrderDetailPage = lazy(() => import('./pages/OrderDetailPage.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 const ForbiddenPage = lazy(() => import('./pages/ForbiddenPage.jsx'))
 const ServerErrorPage = lazy(() => import('./pages/ServerErrorPage.jsx'))
+const AdminRoutes = lazy(() => import('./admin/routes/AdminRoutes.jsx'))
 
 function AppFallback() {
   return (
@@ -84,6 +85,7 @@ function App() {
       <BrowserRouter>
         <Suspense fallback={<AppFallback />}>
         <Routes>
+          <Route path="/admin/*" element={<AdminRoutes />} />
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
             <Route path="/products" element={<ProductsPage />} />

@@ -10,7 +10,7 @@ async function getStats() {
       orderBy: { createdAt: 'desc' },
       take: 10,
       include: {
-        OrderItem: true,
+        OrderItem: { select: { id: true, productId: true, productName: true, quantity: true, unitPrice: true, totalPrice: true } },
         User: { select: { id: true, email: true, firstName: true, lastName: true } },
       },
     }),
@@ -55,19 +55,14 @@ async function getTopProducts(limit = 10) {
 }
 
 async function getUserGrowth() {
-  const users = await prisma.user.findMany({
-    where: { isGuest: false },
-    orderBy: { createdAt: 'asc' },
-    select: { createdAt: true },
-  })
-
-  const monthly = {}
-  for (const user of users) {
-    const key = user.createdAt.toISOString().slice(0, 7)
-    monthly[key] = (monthly[key] || 0) + 1
-  }
-
-  return Object.entries(monthly).map(([month, count]) => ({ month, count }))
+  const results = await prisma.$queryRaw`
+    SELECT DATE_FORMAT(createdAt, '%Y-%m') as month, COUNT(*) as count
+    FROM User
+    WHERE isGuest = false
+    GROUP BY month
+    ORDER BY month ASC
+  `
+  return results.map(r => ({ month: r.month, count: Number(r.count) }))
 }
 
 module.exports = { getStats, getOrdersByStatus, getTopProducts, getUserGrowth }

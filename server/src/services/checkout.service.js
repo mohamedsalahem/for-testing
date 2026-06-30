@@ -64,7 +64,7 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
 
     const cart = await tx.cart.findUnique({
       where: { id: cartLock.id },
-      include: { CartItem: true },
+      select: { id: true, userId: true, subtotal: true, shipping: true, total: true, couponCode: true, discount: true, CartItem: { select: { id: true, cartId: true, productId: true, productName: true, productImage: true, brandName: true, quantity: true, unitPrice: true, size: true, color: true } } },
     })
 
     if (!cart || cart.CartItem.length === 0 || cart.total === 0) {
@@ -121,10 +121,10 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
           })),
         },
       },
-      include: { OrderItem: true },
+      include: { OrderItem: { select: { id: true, productId: true, productName: true, productImage: true, brandName: true, quantity: true, unitPrice: true, totalPrice: true } } },
     })
 
-    for (const item of cart.CartItem) {
+    await Promise.all(cart.CartItem.map(async (item) => {
       if (item.productId) {
         const result = await tx.product.updateMany({
           where: { id: item.productId, stock: { gte: item.quantity } },
@@ -134,7 +134,7 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
           throw new AppError(`Stock conflict for "${item.productName}". Please retry.`, 409, 'STOCK_CONFLICT')
         }
       }
-    }
+    }))
 
     await tx.cartItem.deleteMany({ where: { cartId: cart.id } })
     await tx.cart.update({
@@ -163,7 +163,7 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
 async function calculate(ident, { shippingOption, couponCode }) {
   const cart = await prisma.cart.findFirst({
     where: ident.userId ? { userId: ident.userId } : { guestId: ident.guestId },
-    include: { CartItem: true },
+    select: { id: true, subtotal: true, shipping: true, total: true, CartItem: { select: { id: true, productId: true, productName: true, quantity: true, unitPrice: true } } },
   })
 
   if (!cart || cart.CartItem.length === 0) {

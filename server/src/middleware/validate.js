@@ -229,6 +229,11 @@ const updatePageSchema = z.object({
   isPublished: z.boolean().optional(),
 })
 
+const sponsorSchema = z.object({
+  senderName: z.string().min(1, 'Your name is required').max(NAME_MAX),
+  friendEmail: z.string().email('A valid friend email is required').max(255),
+})
+
 const createReturnRequestSchema = z.object({
   reason: z.string().min(10, 'Please provide a reason (min 10 characters)').max(2000),
 })
@@ -354,6 +359,7 @@ module.exports = {
   createPageSchema,
   updatePageSchema,
   createReturnRequestSchema,
+  sponsorSchema,
   bulkDeleteWishlistSchema,
   bulkDeleteCartSchema,
 }

@@ -146,7 +146,7 @@ function LoginPage() {
               <form name="loginForm" onSubmit={handleSubmit}>
                 <div id="login2">
                   <div className="line1">
-                    <div className="label">Email address</div>
+                    <label className="label" htmlFor="loginForm_emailAddress">Email address</label>
                     <input
                       type="email"
                       name="email_address"
@@ -159,10 +159,11 @@ function LoginPage() {
                     />
                   </div>
                   <div className="line2">
-                    <div className="label">Password</div>
+                    <label className="label" htmlFor="loginForm_password">Password</label>
                     <input
                       type="password"
                       name="password"
+                      id="loginForm_password"
                       placeholder="Password"
                       className="inputGrey"
                       value={password}
@@ -170,7 +171,7 @@ function LoginPage() {
                     />
                   </div>
                 </div>
-                {error && <div className="registration_error" style={{ margin: '0.5em 0' }}>{error}</div>}
+                {error && <div className="registration_error" style={{ margin: '0.5em 0' }} role="alert">{error}</div>}
                 <div className="loginValid">
                   <button id="loginVal" type="submit" className="btn btn-small btn-vert" disabled={loading}>
                     <i className="icon-valider"></i> Sign in
@@ -189,8 +190,8 @@ function LoginPage() {
             <div className="loginContent">
               <div id="creaCompte2">
                 <div className="line" style={{ marginBottom: '1em' }}>
-                  <div className="label">Email address</div>
-                  <input type="email" className="inputGrey" placeholder="Email address" />
+                  <label className="label" htmlFor="regForm_emailAddress">Email address</label>
+                  <input type="email" id="regForm_emailAddress" className="inputGrey" placeholder="Email address" />
                 </div>
                 <div className="loginValid">
                   <Link to="/register" className="btn btn-small btn-noir">

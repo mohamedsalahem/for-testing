@@ -1,36 +1,23 @@
-const STYLE_LABELS = {
-  'shoes-trainers': 'Trainers', 'shoes-sandals': 'Sandals', 'shoes-mules-clogs': 'Mules / Clogs',
-  'shoes-flip-flops-slides': 'Flip-flops / Slides', 'shoes-loafers-boat-shoes': 'Loafers & Boat shoes',
-  'shoes-ankle-boots-boots': 'Ankle boots / Boots', 'shoes-skate-shoes': 'Skate shoes',
-  'shoes-flat-shoes': 'Flat shoes', 'shoes-roller-shoes': 'Roller shoes',
-  'shoes-derby-shoes-brogue-shoes': 'Derby shoes & Brogue shoes', 'shoes-boots': 'Boots',
-  'shoes-court-shoes': 'Court shoes', 'shoes-espadrilles': 'Espadrilles', 'shoes-slip-ons': 'Slip ons',
-  'shoes-slippers': 'Slippers', 'shoes-sports-shoes': 'Sports shoes',
-  'bags-messenger-shoulder-bags': 'Messenger / Shoulder bags', 'bags-rucksacks': 'Rucksacks',
-  'bags-shopper-bags': 'Shopper bags', 'bags-briefcases': 'Briefcases',
-  'bags-computer-bags': 'Computer bags', 'bags-pencil-cases': 'Pencil Cases',
-  'bags-pouches-clutches': 'Pouches / Clutches', 'bags-sports-bags': 'Sports bags',
-  'bags-suitcase': 'Suitcase', 'bags-travel-bags': 'Travel bags',
-  'bags-vanity-bags-toiletry-bags': 'Vanity bags / Toiletry bags', 'bags-wallets-purses': 'Wallets / Purses',
-  'clothes-jackets': 'Jackets', 'clothes-t-shirts-polo-shirts': 'T-shirts & Polo shirts',
-  'clothes-joggers-tracksuits': 'Joggers & Tracksuits', 'clothes-jumpers-cardigans': 'Jumpers & Cardigans',
-  'clothes-swimwear': 'Swimwear', 'clothes-bodysuits': 'Bodysuits',
-  'clothes-boxer-shorts': 'Boxer shorts', 'clothes-boxers': 'Boxers', 'clothes-coats': 'Coats',
-  'clothes-dress-shirts': 'Dress shirts', 'clothes-fleece': 'Fleece', 'clothes-jeans': 'Jeans',
-  'clothes-jumpsuits-dungarees': 'Jumpsuits / Dungarees', 'clothes-leggings': 'Leggings',
-  'clothes-pyjamas-nightgowns': 'Pyjamas / Nightgowns', 'clothes-shorts': 'Shorts',
-  'clothes-socks-tights': 'Socks and tights', 'clothes-suits-ties': 'Suits and Ties',
-  'clothes-trousers': 'Trousers', 'clothes-underpants-brief': 'Underpants / Brief',
-  'accessories-shoe-accessories': 'Shoe accessories', 'accessories-care': 'Care',
-}
+import { useState, useEffect } from 'react'
+import { getProductFilters } from '../api/products'
 
 function ActiveFilters({ filters, onRemove }) {
+  const [styleLabels, setStyleLabels] = useState({})
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    getProductFilters().then(data => {
+      if (data?.styleLabels) setStyleLabels(data.styleLabels)
+      setLoaded(true)
+    }).catch(() => setLoaded(true))
+  }, [])
+
   const chips = []
 
   if (filters.gender) chips.push({ key: 'gender', label: filters.gender.charAt(0).toUpperCase() + filters.gender.slice(1) })
   if (filters.style) {
     filters.style.split(',').forEach(slug => {
-      chips.push({ key: 'style_' + slug, label: STYLE_LABELS[slug] || slug })
+      chips.push({ key: 'style_' + slug, label: styleLabels[slug] || slug })
     })
   } else if (filters.category) {
     chips.push({ key: 'category', label: filters.category.charAt(0).toUpperCase() + filters.category.slice(1) })

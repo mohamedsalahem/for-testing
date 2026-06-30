@@ -2,12 +2,16 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { visualizer } from 'rollup-plugin-visualizer'
 
+const isDev = process.env.NODE_ENV !== 'production'
+const imgDomains = process.env.CSP_IMG_DOMAINS || 'https://res.cloudinary.com'
+const connectDomains = process.env.CSP_CONNECT_DOMAINS || 'http://localhost:3001 https://accounts.google.com'
+
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://accounts.google.com",
+  isDev ? "script-src 'self' 'unsafe-inline' https://accounts.google.com" : "script-src 'self' https://accounts.google.com",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' https://res.cloudinary.com data:",
-  "connect-src 'self' http://localhost:3001 https://accounts.google.com",
+  `img-src 'self' ${imgDomains} data:`,
+  `connect-src 'self' ${connectDomains}`,
   "font-src 'self'",
   "frame-src https://accounts.google.com",
   "object-src 'none'",

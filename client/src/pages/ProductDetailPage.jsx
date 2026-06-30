@@ -5,17 +5,20 @@ import { useApp, useAppDispatch } from '../context/AppContext'
 import { addToCart as apiAddToCart } from '../api/cart'
 import { addToWishlist, removeWishlistItem } from '../api/wishlist'
 import { recordProductView } from '../api/products'
+import { submitReview, getProductReviews } from '../api/reviews'
 import LastViewedCarousel from '../components/LastViewedCarousel'
 import LazyImage from '../components/LazyImage'
-import { SEOHead } from '../components/SEOHead'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
+import { SEOHead, SITE_URL } from '../components/SEOHead'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
+import { Helmet } from 'react-helmet-async'
 import DOMPurify from 'dompurify'
-
-const PHOTO_LETTERS = ['A', 'B', 'C', 'D', 'E']
 
 function ProductDetailPage({ product: propProduct }) {
   const { slug } = useParams()
   const dispatch = useAppDispatch()
-  const { cart, wishlist, user } = useApp()
+  const { wishlist, user } = useApp()
 
   const [product, setProduct] = useState(propProduct || null)
   const [loading, setLoading] = useState(!propProduct)
@@ -27,10 +30,23 @@ function ProductDetailPage({ product: propProduct }) {
   const [actionError, setActionError] = useState(null)
   const [actionSuccess, setActionSuccess] = useState(null)
   const [sizeListOpen, setSizeListOpen] = useState(false)
+  const [rating, setRating] = useState(0)
+  const [comment, setComment] = useState('')
+  const [reviewSubmitting, setReviewSubmitting] = useState(false)
+  const [reviewError, setReviewError] = useState(null)
+  const [reviewSuccess, setReviewSuccess] = useState(false)
+  const [reviews, setReviews] = useState([])
+  const [reviewsLoading, setReviewsLoading] = useState(false)
 
-  const totalSlides = product
-    ? PHOTO_LETTERS.filter(l => product['image_' + l]).length
-    : 0
+  function getPhotoLabels(count) {
+    const labels = []
+    for (let i = 0; i < count; i++) {
+      labels.push(String.fromCharCode(65 + i))
+    }
+    return labels
+  }
+
+  const photoLabels = product && product.images ? getPhotoLabels(product.images.length) : []
 
   useEffect(() => {
     if (propProduct) {
@@ -53,10 +69,28 @@ function ProductDetailPage({ product: propProduct }) {
   }, [slug, propProduct])
 
   useEffect(() => {
-    if (product && user) {
+    if (!product) return
+    if (user) {
       recordProductView(product.id).catch(() => {})
     }
+    try {
+      const key = 'recentlyViewed'
+      const raw = JSON.parse(localStorage.getItem(key) || '[]')
+      const next = [{ id: product.id, name: product.name, slug: product.slug, price: product.price, originalPrice: product.originalPrice, brandName: product.brandName, image: product.image, isNew: product.isNew, isEco: product.isEco }]
+        .concat(raw.filter(p => p.id !== product.id))
+        .slice(0, 10)
+      localStorage.setItem(key, JSON.stringify(next))
+    } catch {}
   }, [product, user])
+
+  useEffect(() => {
+    if (!product) return
+    setReviewsLoading(true)
+    getProductReviews(product.id)
+      .then(data => setReviews(Array.isArray(data) ? data : []))
+      .catch(() => {})
+      .finally(() => setReviewsLoading(false))
+  }, [product])
 
   useEffect(() => {
     setSizeListOpen(false)
@@ -154,41 +188,36 @@ function ProductDetailPage({ product: propProduct }) {
     setDetailsOpen((prev) => ({ ...prev, [section]: !prev[section] }))
   }
 
-  if (loading) {
-    return (
-      <div id="contenu">
-        <div id="content_prodcard">
-          <div className="prodcardBase" style={{ textAlign: 'center', padding: '2rem' }}>
-            <div className="titreProd">Loading product...</div>
-          </div>
-        </div>
-      </div>
-    )
+  async function handleSubmitReview(e) {
+    e.preventDefault()
+    if (!user) {
+      setReviewError('Please sign in to submit a review.')
+      return
+    }
+    if (rating < 1 || rating > 5) {
+      setReviewError('Please select a rating between 1 and 5.')
+      return
+    }
+    setReviewError(null)
+    setReviewSuccess(false)
+    setReviewSubmitting(true)
+    try {
+      await submitReview(product.id, { rating, comment: comment.trim() || undefined })
+      setReviewSuccess(true)
+      setRating(0)
+      setComment('')
+      const data = await getProductReviews(product.id)
+      setReviews(Array.isArray(data) ? data : [])
+    } catch (err) {
+      setReviewError(err.message || 'Failed to submit review.')
+    } finally {
+      setReviewSubmitting(false)
+    }
   }
 
-  if (error) {
-    return (
-      <div id="contenu">
-        <div id="content_prodcard">
-          <div className="prodcardBase" style={{ textAlign: 'center', padding: '2rem', color: 'red' }}>
-            <div className="titreProd">Error: {error}</div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (!product) {
-    return (
-      <div id="contenu">
-        <div id="content_prodcard">
-          <div className="prodcardBase" style={{ textAlign: 'center', padding: '2rem' }}>
-            <div className="titreProd">Product not found</div>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  if (loading) return <LoadingState>Loading product...</LoadingState>
+  if (error) return <ErrorState message={error} />
+  if (!product) return <ErrorState message="Product not found" />
 
   const hasDiscount = product.originalPrice && product.price < product.originalPrice
   const discountPercent = hasDiscount
@@ -197,15 +226,49 @@ function ProductDetailPage({ product: propProduct }) {
 
   const isInWishlist = wishlist.some((item) => item.id === product.id)
 
-  const photos = PHOTO_LETTERS.filter((l) => product['image_' + l])
+  const photos = photoLabels.filter((l) => product['image_' + l])
   const activeSrc = product['image_' + activePhoto] || product.image
 
   const descClean = product?.description?.replace(/<[^>]*>/g, '').slice(0, 200) || 'View product details'
+
+  const breadcrumbItems = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+    ...(product.gender ? [{ '@type': 'ListItem', position: 2, name: product.gender, item: `${SITE_URL}/${product.gender.toLowerCase()}` }] : []),
+    { '@type': 'ListItem', position: 3, name: product.name, item: `${SITE_URL}/products/${product.slug || product.id}` },
+  ]
+
+  const productSchema = product ? {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: descClean,
+    image: activeSrc || product.image,
+    sku: product.id,
+    brand: product.brandName ? { '@type': 'Brand', name: product.brandName } : undefined,
+    offers: {
+      '@type': 'Offer',
+      url: `${SITE_URL}/products/${product.slug || product.id}`,
+      priceCurrency: 'USD',
+      price: product.price,
+      availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      ...(hasDiscount && product.originalPrice ? { priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] } : {}),
+    },
+    ...(reviews.length > 0 ? {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1),
+        reviewCount: reviews.length,
+      },
+    } : {}),
+  } : null
 
   return (
     <div id="contenu">
       <div id="content_prodcard">
         <SEOHead title={product?.name || ''} description={descClean} image={product?.image_main || ''} />
+        {productSchema && <Helmet>
+          <script type="application/ld+json">{JSON.stringify(productSchema)}</script>
+        </Helmet>}
          <div id="prodcard2">
           <div>
             <div id="filArianeProdcard" className="filArianeProdcard">
@@ -237,7 +300,7 @@ function ProductDetailPage({ product: propProduct }) {
                   </div>
                 </span>
                 <div>
-                  <img src={activeSrc} className="thumb120 photo product_zoom" id="productImage" alt={product.name} />
+                  <img src={optimizeCloudinaryUrl(activeSrc, 400)} className="thumb120 photo product_zoom" id="productImage" alt={product.name} />
                 </div>
                 <div className="ref_produit">
                   <div>
@@ -253,7 +316,7 @@ function ProductDetailPage({ product: propProduct }) {
                       <div>
                         <Link to={'/products/' + product.slug} className="">
                           <picture>
-                            <img src={product.image_A || product.image} alt={product.name} />
+                            <img src={optimizeCloudinaryUrl(product.image_A || product.image)} alt={product.name} />
                           </picture>
                         </Link>
                         <Link to={'/products/' + product.slug} className="moreProducts">{product.color || product.name}</Link>
@@ -341,7 +404,7 @@ function ProductDetailPage({ product: propProduct }) {
                       <div className="productSizeInfo info-size-clothes" id="info-size-clothes-none">
                         <span id="products_info_pointure2"><i className="icon-flecheDroite" style={{ verticalAlign: 'middle' }}></i></span>
                       </div>
-                      {actionSuccess && <div className="confirmation_message" style={{ color: '#4caf50', marginBottom: '8px', fontWeight: 'bold' }}>{actionSuccess}</div>}
+                      {actionSuccess && <div className="confirmation_message" style={{ color: '#4caf50', marginBottom: '8px', fontWeight: 'bold' }} role="status">{actionSuccess}</div>}
                       <button type="submit" className="btn btn-noir addToCart" id="add_to_cart_submit">
                         <i className="icon-panier"></i> Add to shopping bag
                       </button>
@@ -350,7 +413,7 @@ function ProductDetailPage({ product: propProduct }) {
                     </div>
                   </form>
 
-                  {actionError && <div className="registration_error">{actionError}</div>}
+                  {actionError && <div className="registration_error" role="alert">{actionError}</div>}
 
                   <span id="prodcard_freeshipping"><i className="icon-valider"></i>Fast delivery to your address</span>
 
@@ -437,6 +500,65 @@ function ProductDetailPage({ product: propProduct }) {
               }}></i>
             </div>
           </div>
+        )}
+
+        <div className="prodcardOtherInfosTitle" style={{ marginTop: '2rem' }}>
+          <h2 className="seo_hn_tag">Customer Reviews</h2>
+        </div>
+        {reviewsLoading ? (
+          <LoadingState>Loading reviews...</LoadingState>
+        ) : reviews.length > 0 ? (
+          <div style={{ marginBottom: '1.5rem' }}>
+            {reviews.map((r) => (
+              <div key={r.id} style={{ padding: '0.5rem 0', borderBottom: '1px solid #eee' }}>
+                <strong>{r.User?.firstName || 'Anonymous'}</strong>
+                <span style={{ marginLeft: '0.5rem' }}>
+                  {'\u2605'.repeat(r.rating)}{'\u2606'.repeat(5 - r.rating)}
+                </span>
+                {r.comment && <p style={{ margin: '0.25rem 0 0' }}>{r.comment}</p>}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p style={{ color: '#666', marginBottom: '1rem' }}>No reviews yet. Be the first to review this product!</p>
+        )}
+
+        {user ? (
+          <form onSubmit={handleSubmitReview} style={{ marginBottom: '2rem' }}>
+            <div className="prodcardOtherInfosTitle">
+              <h3 className="seo_hn_tag">Write a review</h3>
+            </div>
+            {reviewError && <div className="registration_error" style={{ marginBottom: '0.5rem' }} role="alert">{reviewError}</div>}
+            {reviewSuccess && <div className="confirmation_message" style={{ color: '#4caf50', marginBottom: '0.5rem', fontWeight: 'bold' }} role="status">Review submitted successfully! Thank you.</div>}
+            <div style={{ marginBottom: '0.5rem' }}>
+              <span style={{ fontWeight: 'bold', marginRight: '0.5rem' }}>Rating:</span>
+              {[1,2,3,4,5].map((n) => (
+                <span
+                  key={n}
+                  onClick={() => setRating(n)}
+                  style={{ cursor: 'pointer', fontSize: '1.5rem', color: n <= rating ? '#f5a623' : '#ccc' }}
+                >
+                  {'\u2605'}
+                </span>
+              ))}
+            </div>
+            <div style={{ marginBottom: '0.5rem' }}>
+              <textarea
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+                placeholder="Share your experience with this product (optional)"
+                rows={3}
+                style={{ width: '100%', maxWidth: '400px', padding: '8px', border: '1px solid #ccc', borderRadius: '4px', fontSize: '14px', boxSizing: 'border-box' }}
+              />
+            </div>
+            <button type="submit" className="btn btn-noir" disabled={reviewSubmitting}>
+              {reviewSubmitting ? 'Submitting...' : 'Submit Review'}
+            </button>
+          </form>
+        ) : (
+          <p style={{ marginBottom: '2rem' }}>
+            <Link to="/login">Sign in</Link> to write a review.
+          </p>
         )}
 
         <LastViewedCarousel />

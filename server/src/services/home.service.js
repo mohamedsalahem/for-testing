@@ -13,7 +13,8 @@ function mapProduct(p) {
 
 async function getCarousels() {
   const clothesCategory = await prisma.category.findFirst({
-    where: { slug: { contains: 'cloth' } }
+    where: { slug: { contains: 'cloth' } },
+    select: { id: true },
   })
 
   const [influencers, trends, featuredProducts, clothesProducts] = await Promise.all([
@@ -23,14 +24,14 @@ async function getCarousels() {
       where: { isVisible: true },
       orderBy: { createdAt: 'desc' },
       take: 10,
-      include: { Brand: true, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } } },
+      select: { id: true, name: true, slug: true, price: true, Brand: { select: { name: true } }, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' }, select: { url: true } } },
     }),
     clothesCategory
       ? prisma.product.findMany({
           where: { isVisible: true, categoryId: clothesCategory.id },
           orderBy: { createdAt: 'desc' },
           take: 10,
-          include: { Brand: true, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } } },
+          select: { id: true, name: true, slug: true, price: true, Brand: { select: { name: true } }, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' }, select: { url: true } } },
         })
       : Promise.resolve([]),
   ])
@@ -85,4 +86,10 @@ async function getTrends({ page = 1, limit = 10 } = {}) {
   })
 }
 
-module.exports = { getCarousels, getBrands, getBanners, getTrends }
+async function getInfluencers() {
+  return prisma.influencer.findMany({
+    orderBy: { sortOrder: 'asc' },
+  })
+}
+
+module.exports = { getCarousels, getBrands, getBanners, getTrends, getInfluencers }

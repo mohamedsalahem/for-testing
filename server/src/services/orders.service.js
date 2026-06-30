@@ -5,6 +5,8 @@ const { createModuleLogger } = require('../utils/logger')
 
 const log = createModuleLogger('orders')
 
+const ORDER_ITEM_SELECT = { id: true, productId: true, productName: true, productImage: true, brandName: true, quantity: true, unitPrice: true, totalPrice: true }
+
 async function getOrders(userId, { page = 1, limit = 10, status, from, to } = {}) {
   page = Math.max(1, parseInt(page) || 1)
   limit = Math.min(100, Math.max(1, parseInt(limit) || 10))
@@ -26,7 +28,7 @@ async function getOrders(userId, { page = 1, limit = 10, status, from, to } = {}
       orderBy: { createdAt: 'desc' },
       skip,
       take: limit,
-      include: { OrderItem: true },
+      include: { OrderItem: { select: ORDER_ITEM_SELECT } },
     }),
     prisma.order.count({ where }),
   ])
@@ -40,7 +42,7 @@ async function getOrders(userId, { page = 1, limit = 10, status, from, to } = {}
 async function getOrderById(userId, orderId) {
   const order = await prisma.order.findFirst({
     where: { id: orderId, userId },
-    include: { OrderItem: true },
+    include: { OrderItem: { select: ORDER_ITEM_SELECT } },
   })
   if (!order) {
     throw new AppError('Order not found', 404)
@@ -59,7 +61,7 @@ async function getAllOrders({ page = 1, limit = 50 } = {}) {
       orderBy: { createdAt: 'desc' },
       skip,
       take: limit,
-      include: { OrderItem: true, User: { select: { id: true, email: true, firstName: true, lastName: true } } },
+      include: { OrderItem: { select: ORDER_ITEM_SELECT }, User: { select: { id: true, email: true, firstName: true, lastName: true } } },
     }),
     prisma.order.count({ where: { deletedAt: null } }),
   ])
@@ -69,7 +71,7 @@ async function getAllOrders({ page = 1, limit = 50 } = {}) {
 async function getOrderByIdAdmin(orderId) {
   const order = await prisma.order.findUnique({
     where: { id: orderId },
-    include: { OrderItem: true, User: { select: { id: true, email: true, firstName: true, lastName: true } } },
+    include: { OrderItem: { select: ORDER_ITEM_SELECT }, User: { select: { id: true, email: true, firstName: true, lastName: true } } },
   })
   if (!order) {
     throw new AppError('Order not found', 404)
@@ -88,7 +90,7 @@ const ALLOWED_TRANSITIONS = {
 }
 
 async function updateOrderStatus(orderId, status) {
-  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { User: true, OrderItem: true } })
+  const order = await prisma.order.findUnique({ where: { id: orderId }, include: { User: { select: { id: true } }, OrderItem: { select: ORDER_ITEM_SELECT } } })
   if (!order) {
     throw new AppError('Order not found', 404)
   }
@@ -102,20 +104,20 @@ async function updateOrderStatus(orderId, status) {
 
   const updated = await prisma.$transaction(async (tx) => {
     if (status === 'cancelled') {
-      for (const item of order.OrderItem) {
+      await Promise.all(order.OrderItem.map(async (item) => {
         if (item.productId) {
           await tx.product.update({
             where: { id: item.productId },
             data: { stock: { increment: item.quantity } },
           })
         }
-      }
+      }))
     }
 
     return tx.order.update({
       where: { id: orderId },
       data: { status },
-      include: { OrderItem: true },
+      include: { OrderItem: { select: ORDER_ITEM_SELECT } },
     })
   })
 

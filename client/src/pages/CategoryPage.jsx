@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import useProductFilters from '../hooks/useProductFilters'
 import ProductCard from '../components/ProductCard'
 import CategoryTree from '../components/CategoryTree'
@@ -101,7 +101,7 @@ function CategoryPage() {
           onFilterChange={handleFilterChange}
         />
         </div>
-        <a id="anchor_rst" name="rst"></a><a name="chaussure"></a>
+        <a name="rst"></a><a name="chaussure"></a>
         <div className="dis_saut">&nbsp;</div>
 
         <div className="productsList">
@@ -162,9 +162,9 @@ function CategoryPage() {
         <i className="icon-flecheDroite suiv"></i>
         <i className="icon-flecheGauche preced"></i>
       </div>
-      <a href="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</a>
+      <Link to="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</Link>
     </div>
-    <div className="cust_bottom_link"><a href="/new-arrivals"> <img src="/images/opeBottom_news.jpg" alt="New arrivals" /> </a></div>
+    <div className="cust_bottom_link"><Link to="/new-arrivals"> <img src="/images/opeBottom_news.jpg" alt="New arrivals" /> </Link></div>
     <div id="footerInfos">
       <div className="show" id="new_custom"></div>
     </div>

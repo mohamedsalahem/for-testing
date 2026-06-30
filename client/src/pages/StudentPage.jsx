@@ -1,32 +1,29 @@
+import { usePage } from '../hooks/usePage'
+import { safeParseCMS, buildMeta } from '../utils/cms'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
 import { SEOHead } from '../components/SEOHead'
+import { CMSStudentContent } from '../components/CMSRenderer'
 
 function StudentPage() {
+  const { page, loading, error } = usePage('student')
+  const data = page ? safeParseCMS(page.content) : null
+  const meta = buildMeta(page, { title: 'Student Discount', description: 'Get 20% off as a student. Register for your student discount at Family Spirit.' })
+
+  if (loading) return <div id="parent"><LoadingState>Loading...</LoadingState></div>
+  if (error) return <div id="parent"><ErrorState message={error} /></div>
+
   return (
     <>
-    <SEOHead title="Student Discount" description="Get 20% off as a student. Register for your student discount at Family Spirit." />
+    <SEOHead title={meta.title} description={meta.description} />
     <div id="parent">
       <div className="panier_title">
-        <div><h1>20% off for students</h1></div>
+        <div><h1>{page.title}</h1></div>
       </div>
       <div id="contenu">
         <div className="info_livraison">
           <div className="panier_contenu">
-            <p>
-              Are you a student? Enjoy a 20% discount on all full-price items! Register with your student email address to verify your status and start saving on your favorite fashion.
-            </p>
-            <div style={{ marginTop: '20px' }}>
-              <h3>How it works:</h3>
-              <ol>
-                <li>Create an account with your student email address (.edu or similar)</li>
-                <li>Upload a copy of your student ID or enrollment certificate</li>
-                <li>Receive your unique discount code within 48 hours</li>
-                <li>Enjoy 20% off on all full-price items</li>
-              </ol>
-            </div>
-            <div className="showHelpForm" style={{ marginTop: '30px' }}>
-              <i className="icon-flecheDroite"></i>
-              <a href="/register">Create your student account now</a>
-            </div>
+            <CMSStudentContent data={data} />
           </div>
         </div>
       </div>

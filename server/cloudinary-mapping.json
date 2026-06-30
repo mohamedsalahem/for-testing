@@ -1,444 +1,906 @@
 [
   {
-    "table": "brand",
-    "id": "brand-adidas",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/adidas.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967540/spartoo-migration/images-brands-adidas-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-birkenstock",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/birkenstock.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967542/spartoo-migration/images-brands-birkenstock-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-converse",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/converse.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967545/spartoo-migration/images-brands-converse-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-crocs",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/crocs.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967548/spartoo-migration/images-brands-crocs-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-desigual",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/desigual.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967551/spartoo-migration/images-brands-desigual-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-dr-martens",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/drmartens.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967553/spartoo-migration/images-brands-drmartens-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-geox",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/geox.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967556/spartoo-migration/images-brands-geox-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-levis",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/levis.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967559/spartoo-migration/images-brands-levis-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-llbean",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/llbean.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967561/spartoo-migration/images-brands-llbean-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-nb",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/new-balance.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967564/spartoo-migration/images-brands-new-balance-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-nike",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/nike.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967567/spartoo-migration/images-brands-nike-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-only",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/only.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967569/spartoo-migration/images-brands-only-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-puma",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/puma.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967574/spartoo-migration/images-brands-puma-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-reebok",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/reebok.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967579/spartoo-migration/images-brands-reebok-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-superga",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/superga.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967581/spartoo-migration/images-brands-superga-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-tamaris",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/tamaris.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967583/spartoo-migration/images-brands-tamaris-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-tommy",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/tommy.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967585/spartoo-migration/images-brands-tommy-png.svg"
-  },
-  {
-    "table": "brand",
-    "id": "brand-vans",
-    "field": "logoUrl",
-    "oldUrl": "/images/brands/vans.png",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967588/spartoo-migration/images-brands-vans-png.svg"
-  },
-  {
-    "table": "category",
-    "id": "cat-accessories",
-    "field": "imageUrl",
-    "oldUrl": "/images/categories/accessories.webp",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967591/spartoo-migration/images-categories-accessories-webp.svg"
-  },
-  {
-    "table": "category",
-    "id": "cat-bags",
-    "field": "imageUrl",
-    "oldUrl": "/images/categories/bags.webp",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967593/spartoo-migration/images-categories-bags-webp.svg"
-  },
-  {
-    "table": "category",
-    "id": "cat-boots",
-    "field": "imageUrl",
-    "oldUrl": "/images/categories/boots.webp",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967596/spartoo-migration/images-categories-boots-webp.svg"
-  },
-  {
-    "table": "category",
-    "id": "cat-clothes",
-    "field": "imageUrl",
-    "oldUrl": "/images/categories/clothes.webp",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967599/spartoo-migration/images-categories-clothes-webp.svg"
-  },
-  {
-    "table": "category",
-    "id": "cat-sandals",
-    "field": "imageUrl",
-    "oldUrl": "/images/categories/sandals.webp",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967601/spartoo-migration/images-categories-sandals-webp.svg"
-  },
-  {
-    "table": "category",
-    "id": "cat-shoes",
-    "field": "imageUrl",
-    "oldUrl": "/images/categories/shoes.webp",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967605/spartoo-migration/images-categories-shoes-webp.svg"
-  },
-  {
-    "table": "category",
-    "id": "cat-sneakers",
-    "field": "imageUrl",
-    "oldUrl": "/images/categories/sneakers.webp",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967607/spartoo-migration/images-categories-sneakers-webp.svg"
-  },
-  {
     "table": "productImage",
-    "id": "img-m-1-0",
+    "id": "img-m-19-0",
     "field": "url",
-    "oldUrl": "/images/products/product-m-1.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967609/spartoo-migration/images-products-product-m-1-jpg.svg"
-  },
-  {
-    "table": "productImage",
-    "id": "img-m-10-0",
-    "field": "url",
-    "oldUrl": "/images/products/product-m-10.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967612/spartoo-migration/images-products-product-m-10-jpg.svg"
-  },
-  {
-    "table": "productImage",
-    "id": "img-m-11-0",
-    "field": "url",
-    "oldUrl": "/images/products/product-m-11.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967615/spartoo-migration/images-products-product-m-11-jpg.svg"
-  },
-  {
-    "table": "productImage",
-    "id": "img-m-12-0",
-    "field": "url",
-    "oldUrl": "/images/products/product-m-12.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967619/spartoo-migration/images-products-product-m-12-jpg.svg"
-  },
-  {
-    "table": "productImage",
-    "id": "img-m-13-0",
-    "field": "url",
-    "oldUrl": "/images/products/product-m-13.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967621/spartoo-migration/images-products-product-m-13-jpg.svg"
-  },
-  {
-    "table": "productImage",
-    "id": "img-m-14-0",
-    "field": "url",
-    "oldUrl": "/images/products/product-m-14.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967624/spartoo-migration/images-products-product-m-14-jpg.svg"
-  },
-  {
-    "table": "productImage",
-    "id": "img-m-15-0",
-    "field": "url",
-    "oldUrl": "/images/products/product-m-15.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967627/spartoo-migration/images-products-product-m-15-jpg.svg"
-  },
-  {
-    "table": "productImage",
-    "id": "img-m-16-0",
-    "field": "url",
-    "oldUrl": "/images/products/product-m-16.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967629/spartoo-migration/images-products-product-m-16-jpg.svg"
+    "oldUrl": "/images/products/product-m-19.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736810/spartoo-migration/images-products-product-m-19-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-m-2-0",
     "field": "url",
     "oldUrl": "/images/products/product-m-2.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967632/spartoo-migration/images-products-product-m-2-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736812/spartoo-migration/images-products-product-m-2-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-20-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-20.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736814/spartoo-migration/images-products-product-m-20-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-20-1",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-20alt.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736815/spartoo-migration/images-products-product-m-20alt-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-21-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-21.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736817/spartoo-migration/images-products-product-m-21-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-22-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-22.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736819/spartoo-migration/images-products-product-m-22-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-23-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-23.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736820/spartoo-migration/images-products-product-m-23-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-24-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-24.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736822/spartoo-migration/images-products-product-m-24-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-25-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-25.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736824/spartoo-migration/images-products-product-m-25-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-26-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-26.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736826/spartoo-migration/images-products-product-m-26-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-26-1",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-26alt.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736827/spartoo-migration/images-products-product-m-26alt-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-27-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-27.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736829/spartoo-migration/images-products-product-m-27-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-28-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-28.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736831/spartoo-migration/images-products-product-m-28-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-29-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-29.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736833/spartoo-migration/images-products-product-m-29-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-m-3-0",
     "field": "url",
     "oldUrl": "/images/products/product-m-3.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967634/spartoo-migration/images-products-product-m-3-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736834/spartoo-migration/images-products-product-m-3-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-30-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-30.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736837/spartoo-migration/images-products-product-m-30-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-31-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-31.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736838/spartoo-migration/images-products-product-m-31-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-32-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-32.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736840/spartoo-migration/images-products-product-m-32-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-33-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-33.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736842/spartoo-migration/images-products-product-m-33-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-34-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-34.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736843/spartoo-migration/images-products-product-m-34-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-m-35-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-m-35.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736845/spartoo-migration/images-products-product-m-35-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-m-4-0",
     "field": "url",
     "oldUrl": "/images/products/product-m-4.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967637/spartoo-migration/images-products-product-m-4-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736847/spartoo-migration/images-products-product-m-4-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-m-5-0",
     "field": "url",
     "oldUrl": "/images/products/product-m-5.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967640/spartoo-migration/images-products-product-m-5-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736849/spartoo-migration/images-products-product-m-5-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-m-6-0",
     "field": "url",
     "oldUrl": "/images/products/product-m-6.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967643/spartoo-migration/images-products-product-m-6-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736851/spartoo-migration/images-products-product-m-6-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-m-7-0",
     "field": "url",
     "oldUrl": "/images/products/product-m-7.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967645/spartoo-migration/images-products-product-m-7-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736853/spartoo-migration/images-products-product-m-7-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-m-8-0",
     "field": "url",
     "oldUrl": "/images/products/product-m-8.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967647/spartoo-migration/images-products-product-m-8-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736855/spartoo-migration/images-products-product-m-8-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-m-9-0",
     "field": "url",
     "oldUrl": "/images/products/product-m-9.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967650/spartoo-migration/images-products-product-m-9-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736857/spartoo-migration/images-products-product-m-9-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-u-1-0",
     "field": "url",
     "oldUrl": "/images/products/product-u-1.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967652/spartoo-migration/images-products-product-u-1-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736859/spartoo-migration/images-products-product-u-1-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-10-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-10.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736860/spartoo-migration/images-products-product-u-10-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-u-2-0",
     "field": "url",
     "oldUrl": "/images/products/product-u-2.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967656/spartoo-migration/images-products-product-u-2-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736862/spartoo-migration/images-products-product-u-2-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-3-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-3.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736864/spartoo-migration/images-products-product-u-3-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-4-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-4.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736866/spartoo-migration/images-products-product-u-4-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-5-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-5.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736868/spartoo-migration/images-products-product-u-5-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-6-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-6.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736869/spartoo-migration/images-products-product-u-6-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-7-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-7.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736871/spartoo-migration/images-products-product-u-7-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-7-1",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-7alt.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736873/spartoo-migration/images-products-product-u-7alt-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-8-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-8.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736875/spartoo-migration/images-products-product-u-8-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-u-9-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-u-9.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736876/spartoo-migration/images-products-product-u-9-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-1-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-1.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967658/spartoo-migration/images-products-product-w-1-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736878/spartoo-migration/images-products-product-w-1-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-1-1",
     "field": "url",
     "oldUrl": "/images/products/product-w-1alt.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967661/spartoo-migration/images-products-product-w-1alt-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736880/spartoo-migration/images-products-product-w-1alt-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-10-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-10.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967663/spartoo-migration/images-products-product-w-10-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736882/spartoo-migration/images-products-product-w-10-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-11-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-11.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967666/spartoo-migration/images-products-product-w-11-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736884/spartoo-migration/images-products-product-w-11-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-12-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-12.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967669/spartoo-migration/images-products-product-w-12-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736885/spartoo-migration/images-products-product-w-12-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-13-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-13.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967671/spartoo-migration/images-products-product-w-13-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736887/spartoo-migration/images-products-product-w-13-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-14-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-14.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967674/spartoo-migration/images-products-product-w-14-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736889/spartoo-migration/images-products-product-w-14-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-15-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-15.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967676/spartoo-migration/images-products-product-w-15-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736891/spartoo-migration/images-products-product-w-15-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-16-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-16.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967679/spartoo-migration/images-products-product-w-16-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736893/spartoo-migration/images-products-product-w-16-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-17-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-17.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967681/spartoo-migration/images-products-product-w-17-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736895/spartoo-migration/images-products-product-w-17-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-18-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-18.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967684/spartoo-migration/images-products-product-w-18-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736897/spartoo-migration/images-products-product-w-18-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-19-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-19.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736899/spartoo-migration/images-products-product-w-19-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-19-1",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-19alt.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736900/spartoo-migration/images-products-product-w-19alt-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-2-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-2.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967687/spartoo-migration/images-products-product-w-2-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736903/spartoo-migration/images-products-product-w-2-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-2-1",
     "field": "url",
     "oldUrl": "/images/products/product-w-2alt.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967689/spartoo-migration/images-products-product-w-2alt-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736905/spartoo-migration/images-products-product-w-2alt-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-20-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-20.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736907/spartoo-migration/images-products-product-w-20-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-21-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-21.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736908/spartoo-migration/images-products-product-w-21-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-22-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-22.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736910/spartoo-migration/images-products-product-w-22-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-22-1",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-22alt.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736912/spartoo-migration/images-products-product-w-22alt-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-23-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-23.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736914/spartoo-migration/images-products-product-w-23-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-24-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-24.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736915/spartoo-migration/images-products-product-w-24-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-25-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-25.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736917/spartoo-migration/images-products-product-w-25-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-26-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-26.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736919/spartoo-migration/images-products-product-w-26-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-27-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-27.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736920/spartoo-migration/images-products-product-w-27-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-28-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-28.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736924/spartoo-migration/images-products-product-w-28-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-28-1",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-28alt.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736925/spartoo-migration/images-products-product-w-28alt-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-29-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-29.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736928/spartoo-migration/images-products-product-w-29-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-3-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-3.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967692/spartoo-migration/images-products-product-w-3-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736930/spartoo-migration/images-products-product-w-3-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-30-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-30.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736932/spartoo-migration/images-products-product-w-30-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-31-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-31.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736934/spartoo-migration/images-products-product-w-31-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-32-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-32.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736936/spartoo-migration/images-products-product-w-32-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-33-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-33.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736937/spartoo-migration/images-products-product-w-33-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-34-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-34.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736939/spartoo-migration/images-products-product-w-34-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-35-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-35.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736941/spartoo-migration/images-products-product-w-35-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-36-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-36.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736943/spartoo-migration/images-products-product-w-36-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-37-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-37.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736944/spartoo-migration/images-products-product-w-37-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-38-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-38.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736946/spartoo-migration/images-products-product-w-38-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-39-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-39.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736947/spartoo-migration/images-products-product-w-39-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-4-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-4.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967695/spartoo-migration/images-products-product-w-4-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736949/spartoo-migration/images-products-product-w-4-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-40-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-40.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736951/spartoo-migration/images-products-product-w-40-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-41-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-41.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736952/spartoo-migration/images-products-product-w-41-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-42-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-42.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736954/spartoo-migration/images-products-product-w-42-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-43-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-43.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736956/spartoo-migration/images-products-product-w-43-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-44-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-44.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736957/spartoo-migration/images-products-product-w-44-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-45-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-45.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736959/spartoo-migration/images-products-product-w-45-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-46-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-46.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736961/spartoo-migration/images-products-product-w-46-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-47-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-47.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736962/spartoo-migration/images-products-product-w-47-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-48-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-48.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736964/spartoo-migration/images-products-product-w-48-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-49-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-49.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736966/spartoo-migration/images-products-product-w-49-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-5-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-5.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967697/spartoo-migration/images-products-product-w-5-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736967/spartoo-migration/images-products-product-w-5-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-50-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-50.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736969/spartoo-migration/images-products-product-w-50-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-51-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-51.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736971/spartoo-migration/images-products-product-w-51-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-52-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-52.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736972/spartoo-migration/images-products-product-w-52-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-53-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-53.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736974/spartoo-migration/images-products-product-w-53-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-54-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-54.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736976/spartoo-migration/images-products-product-w-54-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-55-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-55.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736978/spartoo-migration/images-products-product-w-55-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-56-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-56.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736979/spartoo-migration/images-products-product-w-56-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-57-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-57.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736981/spartoo-migration/images-products-product-w-57-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-58-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-58.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736983/spartoo-migration/images-products-product-w-58-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-59-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-59.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736985/spartoo-migration/images-products-product-w-59-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-6-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-6.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967700/spartoo-migration/images-products-product-w-6-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736986/spartoo-migration/images-products-product-w-6-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-60-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-60.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736988/spartoo-migration/images-products-product-w-60-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-61-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-61.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736990/spartoo-migration/images-products-product-w-61-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-62-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-62.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736992/spartoo-migration/images-products-product-w-62-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-63-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-63.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736993/spartoo-migration/images-products-product-w-63-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-64-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-64.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736995/spartoo-migration/images-products-product-w-64-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-65-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-65.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736996/spartoo-migration/images-products-product-w-65-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-66-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-66.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782736998/spartoo-migration/images-products-product-w-66-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-67-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-67.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737000/spartoo-migration/images-products-product-w-67-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-68-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-68.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737002/spartoo-migration/images-products-product-w-68-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-69-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-69.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737006/spartoo-migration/images-products-product-w-69-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-7-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-7.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967703/spartoo-migration/images-products-product-w-7-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737007/spartoo-migration/images-products-product-w-7-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-70-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-70.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737009/spartoo-migration/images-products-product-w-70-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-71-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-71.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737011/spartoo-migration/images-products-product-w-71-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-72-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-72.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737013/spartoo-migration/images-products-product-w-72-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-73-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-73.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737015/spartoo-migration/images-products-product-w-73-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-74-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-74.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737016/spartoo-migration/images-products-product-w-74-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-75-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-75.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737018/spartoo-migration/images-products-product-w-75-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-76-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-76.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737020/spartoo-migration/images-products-product-w-76-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-77-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-77.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737021/spartoo-migration/images-products-product-w-77-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-78-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-78.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737023/spartoo-migration/images-products-product-w-78-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-79-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-79.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737025/spartoo-migration/images-products-product-w-79-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-8-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-8.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967706/spartoo-migration/images-products-product-w-8-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737027/spartoo-migration/images-products-product-w-8-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-80-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-80.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737029/spartoo-migration/images-products-product-w-80-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-81-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-81.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737031/spartoo-migration/images-products-product-w-81-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-82-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-82.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737033/spartoo-migration/images-products-product-w-82-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-83-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-83.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737034/spartoo-migration/images-products-product-w-83-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-84-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-84.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737036/spartoo-migration/images-products-product-w-84-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-85-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-85.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737038/spartoo-migration/images-products-product-w-85-jpg.jpg"
+  },
+  {
+    "table": "productImage",
+    "id": "img-w-86-0",
+    "field": "url",
+    "oldUrl": "/images/products/product-w-86.jpg",
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737039/spartoo-migration/images-products-product-w-86-jpg.jpg"
   },
   {
     "table": "productImage",
     "id": "img-w-9-0",
     "field": "url",
     "oldUrl": "/images/products/product-w-9.jpg",
-    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1781967708/spartoo-migration/images-products-product-w-9-jpg.svg"
+    "newUrl": "https://res.cloudinary.com/dal4dijej/image/upload/v1782737041/spartoo-migration/images-products-product-w-9-jpg.jpg"
   },
   {
     "table": "banner",

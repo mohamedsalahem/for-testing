@@ -6,6 +6,7 @@ import LazyImage from '../components/LazyImage'
 import ProductCard from '../components/ProductCard'
 import LastViewedCarousel from '../components/LastViewedCarousel'
 import { SEOHead } from '../components/SEOHead'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 
 function HomeSection({ title, children, id, className }) {
   const { carouselRef, scroll } = useCarousel()
@@ -42,7 +43,7 @@ function InfluencerCard({ inf }) {
   return (
     <div>
       <a href={inf.link || '#'}>
-        <LazyImage src={inf.image} alt="" width="450" height="600" style={{ height: 'auto' }} />
+        <LazyImage src={inf.image} alt={inf.brand ? `${inf.brand} fashion look` : inf.username ? `${inf.username} fashion look` : 'Fashion influencer look'} width="450" height="600" style={{ height: 'auto' }} />
         <div style={{ fontSize: '1rem' }}>
           {inf.username && `@${inf.username} | `}
           {inf.brand && <b>{inf.brand}</b>}
@@ -94,7 +95,7 @@ function HeroBanner({ banner }) {
           {banner.imageMobile && (
             <source media="(max-width:699px)" srcSet={banner.imageMobile} type="image/webp" />
           )}
-          {banner.image && <img src={banner.image} width="1920" height="600" alt={banner.title} fetchPriority="high" onError={(e) => { e.target.style.display = 'none' }} />}
+          {banner.image && <img src={optimizeCloudinaryUrl(banner.image)} width="1920" height="600" alt={banner.title} fetchPriority="high" onError={(e) => { e.target.style.display = 'none' }} />}
         </picture>
       </Link>
       <div className="home_bloc_large_text" onClick={() => { navigate(banner.link) }}>
@@ -141,6 +142,7 @@ function HomePage() {
     <>
     <SEOHead title="Home" description="Discover the latest in shoes, bags, and clothing for women, men, and children. Free delivery on orders over $50." />
     <div id="homeContent">
+      <h1 className="seo_hn_tag" style={{ position: 'absolute', left: '-9999px' }}>Family Spirit - Shoes, Bags & Clothing</h1>
       {influencers.length > 0 && <div className="home_focus tendance_home">
         <div className="home_title">Fashion as seen by</div>
         <CarouselWrapper>

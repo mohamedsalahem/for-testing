@@ -35,6 +35,11 @@ async function getBrandsBySegment(segment) {
       ...where,
       Product: { some: { gender: 'men', isVisible: true } },
     }
+  } else if (segment && /^\d+$/.test(segment)) {
+    where = {
+      ...where,
+      Product: { some: { categoryId: segment, isVisible: true } },
+    }
   }
   return prisma.brand.findMany({
     where,

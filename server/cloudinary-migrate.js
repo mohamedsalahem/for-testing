@@ -27,12 +27,20 @@ cloudinary.config({
 const connectionString = process.env.DATABASE_URL
 if (!connectionString) throw new Error('DATABASE_URL required')
 const url = new URL(connectionString)
-const sslMode = url.searchParams.get('ssl-mode') || url.searchParams.get('sslmode')
-const sslConfig = sslMode === 'require' || !sslMode
-  ? {}
-  : sslMode === 'disabled'
-    ? false
-    : {}
+const sslMode = (url.searchParams.get('ssl-mode') || url.searchParams.get('sslmode') || '').toLowerCase()
+let sslConfig
+if (sslMode === 'disabled') {
+  sslConfig = false
+} else {
+  const caCertPath = process.env.DATABASE_CA_CERT
+  if (caCertPath && fs.existsSync(caCertPath)) {
+    sslConfig = {
+      ca: [fs.readFileSync(caCertPath)],
+    }
+  } else {
+    sslConfig = false
+  }
+}
 const config = {
   host: url.hostname,
   port: Number(url.port) || 3306,

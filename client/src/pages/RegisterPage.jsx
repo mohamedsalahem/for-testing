@@ -5,44 +5,9 @@ import { registerUser, googleLogin } from '../api/auth'
 import { getCart } from '../api/cart'
 import { addToWishlist } from '../api/wishlist'
 import { SEOHead } from '../components/SEOHead'
+import { getRegisterData } from '../api/settings'
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
-
-const SECURITY_QUESTIONS = [
-  'What was the name of your first pet?',
-  'What city were you born in?',
-  'What was your childhood nickname?',
-  'What was the name of your elementary school?',
-  'What is your favorite movie?',
-  'What was the make and model of your first car?',
-  'What is the name of your favorite book?',
-  "What was your mother's maiden name?",
-]
-
-const COUNTRIES = [
-  { value: '', label: 'Select your country' },
-  { value: '223', label: 'United States' },
-  { value: '38', label: 'Canada' },
-  { value: '73', label: 'France' },
-  { value: '101', label: 'United Kingdom' },
-  { value: '82', label: 'Germany' },
-  { value: '83', label: 'Italy' },
-  { value: '68', label: 'Spain' },
-  { value: '13', label: 'Australia' },
-]
-
-const US_STATES = [
-  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California',
-  'Colorado', 'Connecticut', 'Delaware', 'District of Columbia',
-  'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana',
-  'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland',
-  'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri',
-  'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey',
-  'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio',
-  'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina',
-  'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia',
-  'Washington', 'West Virginia', 'Wisconsin', 'Wyoming',
-]
 
 const DAYS = Array.from({ length: 31 }, (_, i) => i + 1)
 const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1)
@@ -115,6 +80,15 @@ function RegisterPage() {
   const [securityAnswer, setSecurityAnswer] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [registerData, setRegisterData] = useState(null)
+
+  useEffect(() => {
+    getRegisterData().then(setRegisterData).catch(() => {})
+  }, [])
+
+  const SECURITY_QUESTIONS = (registerData && registerData.securityQuestions) || []
+  const COUNTRIES = (registerData && registerData.countries) || [{ value: '', label: 'Select your country' }]
+  const US_STATES = (registerData && registerData.states) || []
 
   function validateEmail() {
     if (!email || email.length < 6) {

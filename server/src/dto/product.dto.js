@@ -7,19 +7,25 @@ function parseSizes(sizeStr) {
   }).filter(Boolean)
 }
 
-const PHOTO_LETTERS = ['A', 'B', 'C', 'D', 'E']
+function generatePhotoLabels(count) {
+  const labels = []
+  for (let i = 0; i < count; i++) {
+    labels.push(String.fromCharCode(65 + i))
+  }
+  return labels
+}
 
 function productToDTO(product) {
-  const firstImage = product.ProductImage && product.ProductImage.length > 0
-    ? product.ProductImage[0].url
-    : null
-
   const images = product.ProductImage || []
+
+  const firstImage = images.length > 0 ? images[0].url : null
+
+  const photoLabels = generatePhotoLabels(images.length)
 
   const photos = {}
   images.forEach((img, idx) => {
-    if (idx < PHOTO_LETTERS.length) {
-      photos['image_' + PHOTO_LETTERS[idx]] = img.url
+    if (idx < 26) {
+      photos['image_' + photoLabels[idx]] = img.url
     }
   })
 

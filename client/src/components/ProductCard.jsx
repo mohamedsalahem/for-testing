@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useApp, useAppDispatch } from '../context/AppContext'
 import { addToWishlist, removeWishlistItem } from '../api/wishlist'
 import LazyImage from './LazyImage'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 
 function ProductCard({ product }) {
   const { user, wishlist } = useApp()
@@ -68,13 +69,18 @@ function ProductCard({ product }) {
           id={`icon-coeur${product.id}`}
           className={isInWishlist ? 'active' : ''}
           onClick={handleWishlistToggle}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleWishlistToggle(e) } }}
+          role="button"
+          tabIndex={0}
+          aria-label={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+          aria-pressed={isInWishlist}
         >
           <i className={'icon-coeur' + (isInWishlist ? '-plein' : '')}></i><br />
           <span id={`save_${product.id}`}>Save</span>
         </div>
         <div id={`zoom_color_list${product.id}`} className="zoom_color_list">
           {colors.map((c, i) => (
-            <div key={i}><img className="" src={product.image} alt={c} width="30" height="30" loading="lazy" /></div>
+            <div key={i}><img className="" src={optimizeCloudinaryUrl(product.image, 30)} alt={c} width="30" height="30" loading="lazy" /></div>
           ))}
         </div>
         <div>
@@ -96,7 +102,7 @@ function ProductCard({ product }) {
             <>
               <span>Available sizes</span>
               {sizes.map((s, i) => (
-                <a key={i} href={`/products/${product.slug || product.id}?size=${s}`}>EUR: {s}</a>
+                <Link key={i} to={`/products/${product.slug || product.id}?size=${s}`}>EUR: {s}</Link>
               ))}
             </>
           ) : (
@@ -144,6 +150,11 @@ function ProductCard({ product }) {
           className={`vignette-bas-wishlist${isInWishlist ? ' active' : ''}`}
           id={`icon-coeur${product.id}`}
           onClick={handleWishlistToggle}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleWishlistToggle(e) } }}
+          role="button"
+          tabIndex={0}
+          aria-label={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+          aria-pressed={isInWishlist}
         >
           <i className={'icon-coeur' + (isInWishlist ? '-plein' : '')}></i>
         </div>

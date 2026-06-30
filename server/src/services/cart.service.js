@@ -14,17 +14,19 @@ function cartCreateData(ident) {
   return { id, guestId: ident.guestId }
 }
 
+const cartSelect = { id: true, userId: true, guestId: true, subtotal: true, shipping: true, total: true, couponCode: true, discount: true, CartItem: { select: { id: true, cartId: true, productId: true, productName: true, productImage: true, brandName: true, quantity: true, unitPrice: true, size: true, color: true } } }
+
 async function getCart(ident) {
   const where = cartWhere(ident)
   let cart = await prisma.cart.findFirst({
     where,
-    include: { CartItem: true },
+    select: cartSelect,
   })
 
   if (!cart) {
     cart = await prisma.cart.create({
       data: cartCreateData(ident),
-      include: { CartItem: true },
+      select: cartSelect,
     })
   }
 
@@ -49,7 +51,7 @@ async function addItem(ident, { productId, size, color, quantity }) {
   const cart = await getCart(ident)
   const product = await prisma.product.findUnique({
     where: { id: productId },
-    include: { Brand: true, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' } } },
+    select: { id: true, name: true, slug: true, price: true, stock: true, Brand: { select: { name: true } }, ProductImage: { take: 1, orderBy: { sortOrder: 'asc' }, select: { url: true } } },
   })
 
   if (!product) {
@@ -151,6 +153,8 @@ async function mergeGuestCart(userId, guestId) {
   const userCart = await getCart({ userId })
 
   await prisma.$transaction(async (tx) => {
+    const updates = []
+    const creates = []
     for (const guestItem of guestCart.CartItem) {
       const existing = userCart.CartItem.find(
         item => item.productId === guestItem.productId &&
@@ -159,27 +163,32 @@ async function mergeGuestCart(userId, guestId) {
       )
 
       if (existing) {
-        await tx.cartItem.update({
-          where: { id: existing.id },
-          data: { quantity: existing.quantity + guestItem.quantity },
-        })
+        updates.push(
+          tx.cartItem.update({
+            where: { id: existing.id },
+            data: { quantity: existing.quantity + guestItem.quantity },
+          })
+        )
       } else {
-        await tx.cartItem.create({
-          data: {
-            id: `ci-${userCart.id}-${guestItem.productId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-            cartId: userCart.id,
-            productId: guestItem.productId,
-            productName: guestItem.productName,
-            productImage: guestItem.productImage,
-            brandName: guestItem.brandName,
-            size: guestItem.size,
-            color: guestItem.color,
-            quantity: guestItem.quantity,
-            unitPrice: guestItem.unitPrice,
-          },
-        })
+        creates.push(
+          tx.cartItem.create({
+            data: {
+              id: `ci-${userCart.id}-${guestItem.productId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              cartId: userCart.id,
+              productId: guestItem.productId,
+              productName: guestItem.productName,
+              productImage: guestItem.productImage,
+              brandName: guestItem.brandName,
+              size: guestItem.size,
+              color: guestItem.color,
+              quantity: guestItem.quantity,
+              unitPrice: guestItem.unitPrice,
+            },
+          })
+        )
       }
     }
+    await Promise.all([...updates, ...creates])
 
     await tx.cartItem.deleteMany({ where: { cartId: guestCart.id } })
     await tx.cart.delete({ where: { id: guestCart.id } })
@@ -197,7 +206,7 @@ async function mergeGuestCart(userId, guestId) {
 }
 
 async function recalcCart(cartId) {
-  const items = await prisma.cartItem.findMany({ where: { cartId } })
+  const items = await prisma.cartItem.findMany({ where: { cartId }, select: { unitPrice: true, quantity: true } })
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0)
   const shipping = subtotal >= 50 ? 0 : 5.99
   const total = subtotal + shipping

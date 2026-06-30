@@ -1,12 +1,28 @@
 import { useState } from 'react'
 import { SEOHead } from '../components/SEOHead'
+import { submitSponsor } from '../api/sponsor'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
 
 function SponsorPage() {
+  const [friendEmail, setFriendEmail] = useState('')
+  const [senderName, setSenderName] = useState('')
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState(null)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    setSent(true)
+    setError(null)
+    setSubmitting(true)
+    try {
+      await submitSponsor({ senderName, friendEmail })
+      setSent(true)
+    } catch (err) {
+      setError(err.message || 'Failed to send invitation')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -39,6 +55,8 @@ function SponsorPage() {
           <div id="loginFormDiv" className="contentGLogin">
             <div className="h2overlay">Invite your friends</div>
             <div className="loginContent">
+              {submitting && !error && <LoadingState />}
+              {error && <ErrorState message={error} onRetry={() => setError(null)} />}
               {sent ? (
                 <div>
                   <p>Your invitation has been sent! Thank you for spreading the word.</p>
@@ -47,16 +65,16 @@ function SponsorPage() {
                 <form onSubmit={handleSubmit}>
                   <div className="line">
                     <div className="label">Your friend's email</div>
-                    <input type="email" className="inputGrey" placeholder="Friend's email address" required />
+                    <input type="email" className="inputGrey" placeholder="Friend's email address" required value={friendEmail} onChange={(e) => setFriendEmail(e.target.value)} />
                   </div>
                   <div className="fin-div"></div>
                   <div className="line">
                     <div className="label">Your name</div>
-                    <input type="text" className="inputGrey" placeholder="Your name" required />
+                    <input type="text" className="inputGrey" placeholder="Your name" required value={senderName} onChange={(e) => setSenderName(e.target.value)} />
                   </div>
                   <div className="fin-div"></div>
                   <div className="line">
-                    <button type="submit" className="btn btn-rouge">Send invitation</button>
+                    <button type="submit" className="btn btn-rouge" disabled={submitting}>Send invitation</button>
                   </div>
                 </form>
               )}

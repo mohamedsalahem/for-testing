@@ -13,4 +13,14 @@ async function validate(req, res) {
   }
 }
 
-module.exports = { validate }
+async function getDenominations(req, res) {
+  try {
+    const denominations = giftCardService.getDenominations()
+    res.json(denominations)
+  } catch (err) {
+    req.log.error('Error fetching denominations: ' + err.message)
+    res.status(500).json({ error: 'Failed to load denominations' })
+  }
+}
+
+module.exports = { validate, getDenominations }

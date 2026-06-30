@@ -1,6 +1,8 @@
 import { useRef, useState, useEffect } from 'react'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 
 function LazyImage({ src, alt, className, width, height, fetchPriority, ...props }) {
+  const optimizedSrc = optimizeCloudinaryUrl(src, width)
   const imgRef = useRef(null)
   const [loaded, setLoaded] = useState(false)
   const [inView, setInView] = useState(false)
@@ -37,8 +39,8 @@ function LazyImage({ src, alt, className, width, height, fetchPriority, ...props
     >
       <img
         ref={imgRef}
-        src={inView ? src : '/images/trans.gif'}
-        data-src={src}
+        src={inView ? optimizedSrc : '/images/trans.gif'}
+        data-src={optimizedSrc}
         alt={alt}
         className={`${className || ''}${loaded ? '' : ' lazy'}`}
         width={width}

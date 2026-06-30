@@ -7,6 +7,7 @@ jest.mock('../../../src/db/prisma', () => mockCreatePrisma())
 jest.mock('bcrypt')
 jest.mock('jsonwebtoken')
 jest.mock('crypto')
+jest.mock('google-auth-library')
 
 const prisma = require('../../../src/db/prisma')
 const bcrypt = require('bcrypt')
@@ -128,16 +129,42 @@ describe('auth.service — login', () => {
 })
 
 describe('auth.service — googleLogin', () => {
-  const authService = require('../../../src/services/auth.service')
-  const originalFetch = global.fetch
+  const { OAuth2Client } = require('google-auth-library')
 
-  afterEach(() => { global.fetch = originalFetch })
+  beforeAll(() => {
+    process.env.GOOGLE_CLIENT_ID = 'test-google-client-id'
+  })
+
+  afterAll(() => {
+    delete process.env.GOOGLE_CLIENT_ID
+  })
+
+  const authService = require('../../../src/services/auth.service')
+
+  function mockGoogleVerifyIdToken(payload) {
+    const mockInstance = OAuth2Client.mock.instances[0]
+    if (mockInstance) {
+      mockInstance.verifyIdToken.mockResolvedValue({
+        getPayload: () => payload,
+      })
+    } else {
+      OAuth2Client.mockImplementation(() => ({
+        verifyIdToken: jest.fn().mockResolvedValue({
+          getPayload: () => payload,
+        }),
+      }))
+    }
+  }
+
+  beforeEach(() => {
+    jest.clearAllMocks()
+    OAuth2Client.mockImplementation(() => ({
+      verifyIdToken: jest.fn(),
+    }))
+  })
 
   test('logs in with valid Google token (new user)', async () => {
-    global.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ sub: 'google-1', email: 'google@test.com', given_name: 'Google', family_name: 'User' }),
-    })
+    mockGoogleVerifyIdToken({ sub: 'google-1', email: 'google@test.com', given_name: 'Google', family_name: 'User' })
     prisma.user.findFirst.mockResolvedValue(null)
     prisma.user.create.mockResolvedValue(mockUser({ email: 'google@test.com', googleId: 'google-1' }))
     prisma.refreshToken.create.mockResolvedValue({ token: 'ref-token' })
@@ -150,10 +177,7 @@ describe('auth.service — googleLogin', () => {
 
   test('links existing email account to Google', async () => {
     const user = mockUser({ googleId: null })
-    global.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ sub: 'google-2', email: user.email, given_name: 'John' }),
-    })
+    mockGoogleVerifyIdToken({ sub: 'google-2', email: user.email, given_name: 'John' })
     prisma.user.findFirst.mockResolvedValue(user)
     prisma.user.update.mockResolvedValue({ ...user, googleId: 'google-2' })
     prisma.refreshToken.create.mockResolvedValue({ token: 'ref-token' })
@@ -165,7 +189,9 @@ describe('auth.service — googleLogin', () => {
   })
 
   test('rejects invalid Google token', async () => {
-    global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 400 })
+    OAuth2Client.mockImplementation(() => ({
+      verifyIdToken: jest.fn().mockRejectedValue(new Error('Invalid token')),
+    }))
 
     await expect(authService.googleLogin('bad-token')).rejects.toThrow('Invalid Google token')
   })

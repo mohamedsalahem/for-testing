@@ -1,8 +1,15 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { submitContact } from '../api/contact'
+import { getPageBySlug } from '../api/pages'
+import { safeParseCMS, buildMeta } from '../utils/cms'
 import { SEOHead } from '../components/SEOHead'
+import LoadingState from '../components/LoadingState'
+import ErrorState from '../components/ErrorState'
 
 function ContactPage() {
+  const [page, setPage] = useState(null)
+  const [pageLoading, setPageLoading] = useState(true)
+  const [pageError, setPageError] = useState(null)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [subject, setSubject] = useState('')
@@ -10,6 +17,12 @@ function ContactPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
+
+  useEffect(() => {
+    getPageBySlug('contact')
+      .then(data => { setPage(data); setPageLoading(false) })
+      .catch(err => { setPageError(err.message); setPageLoading(false) })
+  }, [])
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -26,17 +39,29 @@ function ContactPage() {
     }
   }
 
+  const data = page ? safeParseCMS(page.content) : null
+  const meta = buildMeta(page, { title: 'Contact Us', description: 'Get in touch with the Family Spirit team.' })
+
+  if (pageLoading) return <div id="parent"><LoadingState>Loading...</LoadingState></div>
+  if (pageError) return <div id="parent"><ErrorState message={pageError} /></div>
+
   return (
     <>
-    <SEOHead title="Contact Us" description="Get in touch with the Family Spirit team." />
+    <SEOHead title={meta.title} description={meta.description} />
     <div id="parent">
       <div className="panier_title">
-        <div><h1>Contact Us</h1></div>
+        <div><h1>{page.title}</h1></div>
       </div>
       <div id="contenu">
         <div className="content_login">
           <div id="loginFormDiv" className="contentGLogin">
             <div className="h2overlay">Send us a message</div>
+            {data.intro && <div className="panier_contenu" style={{ marginBottom: '1rem', padding: '0 1rem' }}><p>{data.intro}</p></div>}
+            {data.address && <div className="panier_contenu" style={{ marginBottom: '0.5rem', padding: '0 1rem' }}><p><b>Address:</b> {data.address}</p></div>}
+            {data.phone && <div className="panier_contenu" style={{ marginBottom: '0.5rem', padding: '0 1rem' }}><p><b>Phone:</b> {data.phone}</p></div>}
+            {data.email && <div className="panier_contenu" style={{ marginBottom: '0.5rem', padding: '0 1rem' }}><p><b>Email:</b> {data.email}</p></div>}
+            {data.hours && <div className="panier_contenu" style={{ marginBottom: '0.5rem', padding: '0 1rem' }}><p><b>Hours:</b> {data.hours}</p></div>}
+            {data.officeDescription && <div className="panier_contenu" style={{ marginBottom: '1rem', padding: '0 1rem' }}><p>{data.officeDescription}</p></div>}
             <div className="loginContent">
               {sent ? (
                 <div>

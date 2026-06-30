@@ -8,6 +8,8 @@ router.get('/brands', homeController.getBrands)
 
 router.get('/banners', homeController.getBanners)
 
+router.get('/influencers', homeController.getInfluencers)
+
 router.get('/trends', homeController.getTrends)
 
 module.exports = router

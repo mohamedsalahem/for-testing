@@ -4,8 +4,20 @@ const log = createModuleLogger('csrf')
 
 const MUTATION_METHODS = ['POST', 'PUT', 'PATCH', 'DELETE']
 
+const EXEMPT_PATHS = ['/admin/upload']
+
 function csrfProtection(req, res, next) {
   if (!MUTATION_METHODS.includes(req.method)) {
+    return next()
+  }
+
+  // JWT Bearer tokens are not automatically sent by browsers (no CSRF risk)
+  // Skip Content-Type check when Bearer token is present
+  if (req.headers.authorization?.startsWith('Bearer ')) {
+    return next()
+  }
+
+  if (EXEMPT_PATHS.some(p => req.path.startsWith(p))) {
     return next()
   }
 

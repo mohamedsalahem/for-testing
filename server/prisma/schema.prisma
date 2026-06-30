@@ -43,6 +43,7 @@ model Product {
 model ProductImage {
   id        String  @id
   url       String
+  publicId  String  @default("")
   alt       String?
   sortOrder Int     @default(0)
   productId String
@@ -378,6 +379,14 @@ model WishlistItem {
 
   @@unique([userId, productId])
   @@index([userId])
+}
+
+model Sponsor {
+  id          String   @id
+  senderName  String
+  senderEmail String?
+  friendEmail String
+  createdAt   DateTime @default(now())
 }
 
 model AuditLog {

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import useProductFilters from '../hooks/useProductFilters'
 import ProductCard from '../components/ProductCard'
 import CategoryTree from '../components/CategoryTree'
@@ -7,7 +8,6 @@ import Pagination from '../components/Pagination'
 import ActiveFilters from '../components/ActiveFilters'
 import LoadingState from '../components/LoadingState'
 import ErrorState from '../components/ErrorState'
-import EmptyState from '../components/EmptyState'
 import { SEOHead } from '../components/SEOHead'
 
 function WomenPage() {
@@ -35,7 +35,9 @@ function WomenPage() {
 
   return (
     <>
-      <SEOHead title="Women's Shoes, Bags & Clothing" description="Shop women's shoes, bags, and clothing. Free delivery on orders over $50." />
+      <SEOHead title="Women's Shoes, Bags & Clothing" description="Shop women's shoes, bags, and clothing. Free delivery on orders over $50."
+        prevPage={pagination.page > 1 ? `/women?page=${pagination.page - 1}` : undefined}
+        nextPage={pagination.page < pagination.totalPages ? `/women?page=${pagination.page + 1}` : undefined} />
       <div id="parent">
       <div id="sban"><img src="/images/sban-201---20260507.jpg" alt="" /></div>
 
@@ -86,7 +88,7 @@ function WomenPage() {
           onFilterChange={handleFilterChange}
         />
         </div>
-        <a id="anchor_rst" name="rst"></a><a name="chaussure"></a>
+        <a name="rst"></a><a name="chaussure"></a>
         <div className="dis_saut">&nbsp;</div>
 
         <div className="productsList">
@@ -147,9 +149,9 @@ function WomenPage() {
         <i className="icon-flecheDroite suiv"></i>
         <i className="icon-flecheGauche preced"></i>
       </div>
-      <a href="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</a>
+      <Link to="/wishlist" className="createdWishlist"><i className="icon-flecheDroite"></i> View the page you created</Link>
     </div>
-    <div className="cust_bottom_link"><a href="/new-arrivals"> <img src="/images/opeBottom_news.jpg" alt="New arrivals" /> </a></div>
+    <div className="cust_bottom_link"><Link to="/new-arrivals"> <img src="/images/opeBottom_news.jpg" alt="New arrivals" /> </Link></div>
     <div id="footerInfos">
       <div className="show" id="new_custom"></div>
     </div>

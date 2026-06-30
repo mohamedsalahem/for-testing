@@ -5,11 +5,11 @@ const crypto = require('crypto')
 const sharp = require('sharp')
 const { AppError } = require('../utils/AppError')
 
-const UPLOAD_DIR = path.resolve(__dirname, '..', '..', 'uploads')
-const MAX_FILE_SIZE = 5 * 1024 * 1024
-const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
-const WEBP_QUALITY = 80
-const RESPONSIVE_WIDTHS = [400, 800, 1200]
+const UPLOAD_DIR = path.resolve(__dirname, '..', '..', process.env.UPLOAD_DIR || 'uploads')
+const MAX_FILE_SIZE = parseInt(process.env.UPLOAD_MAX_FILE_SIZE || String(5 * 1024 * 1024), 10)
+const ALLOWED_TYPES = (process.env.UPLOAD_ALLOWED_TYPES || 'image/jpeg,image/png,image/webp,image/gif').split(',')
+const WEBP_QUALITY = parseInt(process.env.UPLOAD_WEBP_QUALITY || '80', 10)
+const RESPONSIVE_WIDTHS = (process.env.UPLOAD_RESPONSIVE_WIDTHS || '400,800,1200').split(',').map(Number).filter(Boolean)
 
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true })

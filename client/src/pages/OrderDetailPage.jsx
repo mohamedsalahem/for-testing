@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { getOrderById, requestReturn, getReturnStatus } from '../api/orders'
 import LoadingState from '../components/LoadingState'
 import ErrorState from '../components/ErrorState'
+import { optimizeCloudinaryUrl } from '../utils/cloudinary'
 import { SEOHead } from '../components/SEOHead'
 
 const STATUS_COLORS = {
@@ -120,7 +121,7 @@ function OrderDetailPage() {
             <div key={item.id} className="panier_product_line">
               {item.productImage && (
                 <div className="panier_product_img">
-                  <img src={item.productImage} alt={item.productName} />
+                  <img src={optimizeCloudinaryUrl(item.productImage, 150)} alt={item.productName} />
                 </div>
               )}
               <div className="panier_product_info">

@@ -131,6 +131,14 @@ async function resetPassword(req, res) {
   }
 }
 
+async function getSecurityQuestions(req, res) {
+  res.json(authService.SECURITY_QUESTIONS)
+}
+
+async function getRegisterData(req, res) {
+  res.json(authService.getRegisterData())
+}
+
 async function verifySecurityAnswer(req, res) {
   const log = createLogger(req)
   try {
@@ -145,4 +153,4 @@ async function verifySecurityAnswer(req, res) {
   }
 }
 
-module.exports = { register, login, googleLogin, refresh, logout, getMe, updateMe, requestPasswordReset, resetPassword, verifySecurityAnswer }
+module.exports = { register, login, googleLogin, refresh, logout, getMe, updateMe, requestPasswordReset, resetPassword, verifySecurityAnswer, getSecurityQuestions, getRegisterData }

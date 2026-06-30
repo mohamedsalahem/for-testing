@@ -42,19 +42,14 @@ async function tryTransparentRefresh(req, res, next) {
   }
 
   try {
-    const user = await authService.lookupRefreshToken(refreshToken)
-    if (user.id !== decoded.id) {
+    const result = await authService.refreshTokens(refreshToken)
+    if (!result.user || result.user.id !== decoded.id) {
       return res.status(401).json({ error: 'Token mismatch' })
     }
 
-    const newAccessToken = jwt.sign(
-      { id: user.id, email: user.email, role: user.role },
-      JWT_SECRET,
-      { expiresIn: '15m' }
-    )
-
-    res.setHeader('X-New-Access-Token', newAccessToken)
-    req.user = { id: user.id, email: user.email, role: user.role }
+    res.setHeader('X-New-Access-Token', result.token)
+    res.setHeader('X-New-Refresh-Token', result.refreshToken)
+    req.user = { id: result.user.id, email: result.user.email, role: result.user.role }
     next()
   } catch (err) {
     return res.status(401).json({ error: 'Session expired' })
