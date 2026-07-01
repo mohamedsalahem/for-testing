@@ -27,6 +27,14 @@ const PROD_DETAIL_SELECT = {
   Brand: { select: { id: true, name: true, slug: true } },
   Category: { select: { id: true, name: true, slug: true } },
   ProductImage: { orderBy: { sortOrder: 'asc' }, take: 10, select: { id: true, url: true, sortOrder: true } },
+  ProductVariant: {
+    orderBy: [{ color: 'asc' }, { size: 'asc' }],
+    select: {
+      id: true, color: true, size: true, price: true, compareAtPrice: true,
+      stock: true, sku: true,
+      ProductVariantImage: { orderBy: { sortOrder: 'asc' }, select: { id: true, url: true, alt: true, sortOrder: true } },
+    },
+  },
 }
 
 function buildWhereClause(filters) {
@@ -208,6 +216,8 @@ async function getProducts(filters) {
     }
     if (filters.isEco === 'true') whereNoSearch.isEco = true
     if (filters.onSale === 'true') whereNoSearch.compareAtPrice = { not: null }
+    if (filters.size) whereNoSearch.size = { contains: filters.size }
+    if (filters.color) whereNoSearch.color = { contains: filters.color }
     if (filters.collection) {
       const orClause = []
       const term = filters.collection.replace(/[^a-zA-Z0-9 ]/g, '').trim()
@@ -347,7 +357,7 @@ async function getFeaturedProducts() {
 
 async function getFilters() {
   const [
-    categories, brands, genders, colors, sizes, trendsDb, totalBrands,
+    categories, brands, genders, colors, sizes, trendsDb, totalBrands, priceAgg,
   ] = await Promise.all([
     prisma.product.groupBy({
       by: ['categoryId'],
@@ -378,6 +388,11 @@ async function getFilters() {
       orderBy: { title: 'asc' },
     }),
     prisma.brand.count({ where: { isVisible: true } }),
+    prisma.product.aggregate({
+      _min: { price: true },
+      _max: { price: true },
+      where: { isVisible: true },
+    }),
   ])
 
   const [categoryNames, brandNames] = await Promise.all([
@@ -433,7 +448,7 @@ async function getFilters() {
       return { value: brand ? brand.name : b.brandId, count: b._count }
     }).filter(b => b.value),
     genders: genders.map(g => ({ value: g.gender, count: g._count })),
-    priceRange: { min: 0, max: 500 },
+    priceRange: { min: priceAgg._min?.price ?? 0, max: priceAgg._max?.price ?? 500 },
     totalBrands,
     colors: availableColors,
     sizes: {

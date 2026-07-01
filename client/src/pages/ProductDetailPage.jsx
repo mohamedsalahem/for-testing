@@ -5,7 +5,8 @@ import { useApp, useAppDispatch } from '../context/AppContext'
 import { addToCart as apiAddToCart } from '../api/cart'
 import { addToWishlist, removeWishlistItem } from '../api/wishlist'
 import { recordProductView } from '../api/products'
-import { submitReview, getProductReviews } from '../api/reviews'
+import { submitReview, getProductReviews, updateReview, deleteReview } from '../api/reviews'
+import StarRating from '../components/StarRating'
 import LastViewedCarousel from '../components/LastViewedCarousel'
 import LazyImage from '../components/LazyImage'
 import LoadingState from '../components/LoadingState'
@@ -37,6 +38,11 @@ function ProductDetailPage({ product: propProduct }) {
   const [reviewSuccess, setReviewSuccess] = useState(false)
   const [reviews, setReviews] = useState([])
   const [reviewsLoading, setReviewsLoading] = useState(false)
+  const [editingReview, setEditingReview] = useState(null)
+  const [editRating, setEditRating] = useState(0)
+  const [editComment, setEditComment] = useState('')
+  const [reviewDeleting, setReviewDeleting] = useState(null)
+  const [reviewUpdating, setReviewUpdating] = useState(false)
 
   function getPhotoLabels(count) {
     const labels = []
@@ -503,21 +509,103 @@ function ProductDetailPage({ product: propProduct }) {
         )}
 
         <div className="prodcardOtherInfosTitle" style={{ marginTop: '2rem' }}>
-          <h2 className="seo_hn_tag">Customer Reviews</h2>
+          <h2 className="seo_hn_tag">Customer Reviews <span className="light" style={{ fontWeight: 'normal', fontSize: '14px', color: '#666' }}>({reviews.length} review{reviews.length !== 1 ? 's' : ''})</span></h2>
         </div>
+        {reviews.length > 0 && (
+          <div style={{ marginBottom: '0.5rem' }}>
+            <StarRating rating={Math.round(reviews.reduce((s, r) => s + r.rating, 0) / reviews.length)} />
+            <span style={{ fontSize: '13px', color: '#666', marginLeft: '0.5rem' }}>
+              Average: {(reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1)} / 5
+            </span>
+          </div>
+        )}
         {reviewsLoading ? (
           <LoadingState>Loading reviews...</LoadingState>
         ) : reviews.length > 0 ? (
           <div style={{ marginBottom: '1.5rem' }}>
-            {reviews.map((r) => (
-              <div key={r.id} style={{ padding: '0.5rem 0', borderBottom: '1px solid #eee' }}>
-                <strong>{r.User?.firstName || 'Anonymous'}</strong>
-                <span style={{ marginLeft: '0.5rem' }}>
-                  {'\u2605'.repeat(r.rating)}{'\u2606'.repeat(5 - r.rating)}
-                </span>
-                {r.comment && <p style={{ margin: '0.25rem 0 0' }}>{r.comment}</p>}
-              </div>
-            ))}
+            {reviews.map((r) => {
+              const isOwnReview = user && r.User?.id === user.id
+              const isEditing = editingReview === r.id
+              return (
+                <div key={r.id} style={{ padding: '0.75rem 0', borderBottom: '1px solid #eee' }}>
+                  {isEditing ? (
+                    <div>
+                      <div style={{ marginBottom: '0.5rem' }}>
+                        <StarRating rating={editRating} max={5} interactive onChange={setEditRating} />
+                      </div>
+                      <textarea
+                        value={editComment}
+                        onChange={(e) => setEditComment(e.target.value)}
+                        placeholder="Share your experience (optional)"
+                        rows={3}
+                        style={{ width: '100%', maxWidth: '400px', padding: '8px', border: '1px solid #ccc', borderRadius: '4px', fontSize: '14px', boxSizing: 'border-box', marginBottom: '0.5rem' }}
+                      />
+                      <div style={{ display: 'flex', gap: '0.5rem' }}>
+                        <button
+                          className="btn btn-noir"
+                          style={{ padding: '6px 16px', fontSize: '13px' }}
+                          disabled={reviewUpdating || editRating < 1}
+                          onClick={async () => {
+                            if (editRating < 1) return
+                            setReviewUpdating(true)
+                            try {
+                              await updateReview(product.id, { rating: editRating, comment: editComment.trim() || undefined })
+                              const data = await getProductReviews(product.id)
+                              setReviews(Array.isArray(data) ? data : [])
+                              setEditingReview(null)
+                            } catch (err) {
+                              setReviewError(err.message || 'Failed to update review')
+                            } finally {
+                              setReviewUpdating(false)
+                            }
+                          }}
+                        >{reviewUpdating ? 'Saving...' : 'Save'}</button>
+                        <button
+                          style={{ padding: '6px 16px', fontSize: '13px', background: 'none', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer' }}
+                          onClick={() => setEditingReview(null)}
+                        >Cancel</button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <strong style={{ fontSize: '14px' }}>{r.User?.firstName || 'Anonymous'}</strong>
+                        <StarRating rating={r.rating} />
+                        <span style={{ fontSize: '12px', color: '#999' }}>{new Date(r.createdAt).toLocaleDateString()}</span>
+                        {isOwnReview && (
+                          <span style={{ marginLeft: 'auto', display: 'flex', gap: '0.25rem' }}>
+                            <button
+                              style={{ background: 'none', border: 'none', color: '#666', cursor: 'pointer', fontSize: '12px', textDecoration: 'underline', padding: '2px 6px' }}
+                              onClick={() => { setEditingReview(r.id); setEditRating(r.rating); setEditComment(r.comment || '') }}
+                              aria-label="Edit your review"
+                            >Edit</button>
+                            <button
+                              style={{ background: 'none', border: 'none', color: '#dc2626', cursor: 'pointer', fontSize: '12px', textDecoration: 'underline', padding: '2px 6px' }}
+                              disabled={reviewDeleting === r.id}
+                              onClick={async () => {
+                                if (!window.confirm('Delete your review?')) return
+                                setReviewDeleting(r.id)
+                                try {
+                                  await deleteReview(product.id)
+                                  const data = await getProductReviews(product.id)
+                                  setReviews(Array.isArray(data) ? data : [])
+                                } catch (err) {
+                                  setReviewError(err.message || 'Failed to delete review')
+                                } finally {
+                                  setReviewDeleting(null)
+                                }
+                              }}
+                              aria-label="Delete your review"
+                            >{reviewDeleting === r.id ? 'Deleting...' : 'Delete'}</button>
+                          </span>
+                        )}
+                      </div>
+                      {r.comment && <p style={{ margin: '0.25rem 0 0', fontSize: '14px', color: '#555' }}>{r.comment}</p>}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
           </div>
         ) : (
           <p style={{ color: '#666', marginBottom: '1rem' }}>No reviews yet. Be the first to review this product!</p>
@@ -531,16 +619,8 @@ function ProductDetailPage({ product: propProduct }) {
             {reviewError && <div className="registration_error" style={{ marginBottom: '0.5rem' }} role="alert">{reviewError}</div>}
             {reviewSuccess && <div className="confirmation_message" style={{ color: '#4caf50', marginBottom: '0.5rem', fontWeight: 'bold' }} role="status">Review submitted successfully! Thank you.</div>}
             <div style={{ marginBottom: '0.5rem' }}>
-              <span style={{ fontWeight: 'bold', marginRight: '0.5rem' }}>Rating:</span>
-              {[1,2,3,4,5].map((n) => (
-                <span
-                  key={n}
-                  onClick={() => setRating(n)}
-                  style={{ cursor: 'pointer', fontSize: '1.5rem', color: n <= rating ? '#f5a623' : '#ccc' }}
-                >
-                  {'\u2605'}
-                </span>
-              ))}
+              <span style={{ fontWeight: 'bold', marginRight: '0.5rem', display: 'block', marginBottom: '0.25rem' }}>Rating:</span>
+              <StarRating rating={rating} max={5} interactive onChange={setRating} />
             </div>
             <div style={{ marginBottom: '0.5rem' }}>
               <textarea

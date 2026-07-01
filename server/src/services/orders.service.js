@@ -1,5 +1,6 @@
 const prisma = require('../db/prisma')
 const notificationService = require('./notification.service')
+const invoiceService = require('./invoice.service')
 const { AppError } = require('../utils/AppError')
 const { createModuleLogger } = require('../utils/logger')
 
@@ -122,6 +123,12 @@ async function updateOrderStatus(orderId, status) {
   })
 
   notificationService.sendOrderStatusUpdate({ id: order.userId }, updated)
+
+  if (status === 'confirmed' || status === 'delivered') {
+    invoiceService.createInvoice(orderId).catch((err) => {
+      log.error('Failed to auto-create invoice for order ' + orderId + ': ' + err.message)
+    })
+  }
 
   return updated
 }

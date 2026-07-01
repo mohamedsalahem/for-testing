@@ -113,6 +113,7 @@ function ProductCard({ product }) {
       <Link
         to={`/products/${product.slug || product.id}`}
         className="displayLinkImg"
+        style={{ display: 'block' }}
       >
         <LazyImage
           src={product.image}

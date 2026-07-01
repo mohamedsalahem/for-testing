@@ -1,27 +1,54 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { subscribeNewsletter } from '../api/newsletter'
 import { getFooter } from '../api/menu'
 
+const _nlCss = `
+.nlMsgSuccess { color: #4caf50; font-size: 12px; margin-top: 4px; }
+.nlMsgError { color: #dc2626; font-size: 12px; margin-top: 4px; }
+.nlSubmitting { opacity: 0.6; pointer-events: none; }
+`
+
 function Footer() {
   const [nlEmail, setNlEmail] = useState('')
   const [nlMsg, setNlMsg] = useState('')
+  const [nlMsgType, setNlMsgType] = useState('')
+  const [nlSubmitting, setNlSubmitting] = useState(false)
   const [footerData, setFooterData] = useState(null)
+  const nlSubmittedRef = useRef(false)
 
   useEffect(() => {
     getFooter().then(setFooterData).catch(() => {})
   }, [])
 
+  useEffect(() => {
+    if (nlMsg) {
+      const timer = setTimeout(() => { setNlMsg(''); setNlMsgType('') }, 6000)
+      return () => clearTimeout(timer)
+    }
+  }, [nlMsg])
+
   async function handleNewsletter() {
-    if (!nlEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nlEmail)) {
+    if (nlSubmitting || nlSubmittedRef.current) return
+    const email = nlEmail.trim()
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       setNlMsg('Please enter a valid email address.')
+      setNlMsgType('error')
       return
     }
+    setNlSubmitting(true)
+    nlSubmittedRef.current = true
     try {
-      const result = await subscribeNewsletter(nlEmail)
+      const result = await subscribeNewsletter(email)
       setNlMsg(result.message || 'Subscribed successfully!')
+      setNlMsgType('success')
+      setNlEmail('')
     } catch (err) {
       setNlMsg(err.message || 'Failed to subscribe.')
+      setNlMsgType('error')
+    } finally {
+      setNlSubmitting(false)
+      setTimeout(() => { nlSubmittedRef.current = false }, 2000)
     }
   }
 
@@ -29,6 +56,7 @@ function Footer() {
 
   return (
     <footer id="footer">
+      <style>{_nlCss}</style>
       <div className="footer_services">
         <div><i className="icon-livraisonGratuite"></i><div>fast delivery*<br /></div></div>
         <div><i className="icon-retourGratuit"></i><div>free  returns*<br />for up to 30 days</div></div>
@@ -40,8 +68,8 @@ function Footer() {
             <div className="footer_title">{(d.newsletter && d.newsletter.title) || 'Newsletter'}</div>
             <div className="block_footer_txt">{(d.newsletter && d.newsletter.subtitle) || 'Receive a discount of'} <b>{(d.newsletter && d.newsletter.discount) || '$5'}</b> {(d.newsletter && d.newsletter.description) || 'and all our exclusive offers'}</div>
             <label htmlFor="mail" className="sr-only">Email address </label>
-            <input type="text" id="mail" name="email" placeholder="Email address " value={nlEmail} onChange={(e) => setNlEmail(e.target.value)} />
-            <div id="result">{nlMsg}</div>
+            <input type="email" id="mail" name="email" placeholder="Email address " value={nlEmail} onChange={(e) => { setNlEmail(e.target.value); if (nlMsgType) { setNlMsg(''); setNlMsgType('') } }} aria-describedby="nl-result" className={nlSubmitting ? 'nlSubmitting' : ''} disabled={nlSubmitting} />
+            <div id="nl-result" className={nlMsgType === 'error' ? 'nlMsgError' : nlMsgType === 'success' ? 'nlMsgSuccess' : ''} role={nlMsgType ? 'status' : undefined}>{nlMsg}</div>
             <div>
               <div className="footer_news_info">By signing up, you can benefit from all of our exclusive offers.</div>
               <div className="footer_news_checkboxes">
@@ -53,7 +81,7 @@ function Footer() {
                 ))}
               </div>
               <div id="result2"></div>
-              <button id="newsSubscribe" className="btn" onClick={handleNewsletter} type="button">Register</button>
+              <button id="newsSubscribe" className="btn" onClick={handleNewsletter} type="button" disabled={nlSubmitting}>{nlSubmitting ? 'Subscribing...' : 'Register'}</button>
             </div>
           </div>
         </div>

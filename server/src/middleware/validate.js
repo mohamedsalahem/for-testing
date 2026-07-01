@@ -51,6 +51,11 @@ const updateProfileSchema = z.object({
   securityAnswer: z.string().max(200).optional(),
 })
 
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, 'Current password is required').max(128),
+  newPassword: z.string().min(8, 'Password must be at least 8 characters').max(128),
+})
+
 const requestPasswordResetSchema = z.object({
   email: z.string().email('Valid email is required').max(255),
 })
@@ -74,6 +79,7 @@ const contactSchema = z.object({
 
 const addCartItemSchema = z.object({
   productId: z.string().min(1, 'productId is required').max(50),
+  variantId: z.string().max(50).nullable().optional(),
   size: z.string().max(20).nullable().optional(),
   color: z.string().max(50).nullable().optional(),
   quantity: z.number().int().positive('quantity must be a positive integer').max(999).optional(),
@@ -84,9 +90,14 @@ const updateCartItemSchema = z.object({
 })
 
 const createOrderSchema = z.object({
-  shippingAddress: z.string().min(5, 'Valid shipping address is required').max(500),
+  shippingAddress: z.string().min(5, 'Valid shipping address is required').max(500).optional(),
+  shippingAddressId: z.string().max(50).optional(),
   paymentMethod: z.string().min(1, 'Payment method is required').max(50),
   shippingOption: z.string().min(1, 'Shipping option is required').max(50),
+  couponCode: z.string().max(50).optional(),
+  giftCardCode: z.string().max(100).optional(),
+}).refine(data => data.shippingAddress || data.shippingAddressId, {
+  message: 'Either shippingAddress or shippingAddressId is required',
 })
 
 const createProductSchema = z.object({
@@ -167,6 +178,7 @@ const couponValidateSchema = z.object({
 const calculateCheckoutSchema = z.object({
   shippingOption: z.string().min(1, 'Shipping option is required').max(50),
   couponCode: z.string().max(50).optional(),
+  giftCardCode: z.string().max(100).optional(),
 })
 
 const giftCardValidateSchema = z.object({
@@ -177,6 +189,7 @@ const createAddressSchema = z.object({
   fullName: z.string().min(1, 'Full name is required').max(NAME_MAX),
   city: z.string().min(1, 'City is required').max(100),
   street: z.string().min(1, 'Street is required').max(200),
+  postcode: z.string().max(20).optional(),
   phone: z.string().min(1, 'Phone is required').max(50),
   isDefault: z.boolean().optional(),
 })
@@ -185,6 +198,7 @@ const updateAddressSchema = z.object({
   fullName: z.string().min(1).max(NAME_MAX).optional(),
   city: z.string().min(1).max(100).optional(),
   street: z.string().min(1).max(200).optional(),
+  postcode: z.string().max(20).optional(),
   phone: z.string().min(1).max(50).optional(),
   isDefault: z.boolean().optional(),
 })
@@ -332,6 +346,7 @@ module.exports = {
   loginSchema,
   googleLoginSchema,
   updateProfileSchema,
+  changePasswordSchema,
   requestPasswordResetSchema,
   resetPasswordSchema,
   verifySecurityAnswerSchema,

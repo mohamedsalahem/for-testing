@@ -1,47 +1,63 @@
-const prisma = require('../db/prisma')
-const crypto = require('crypto')
+const newService = require('../notification/services/notification.service')
 
 async function _createNotification(client, { userId, type, title, message, orderId }) {
   return client.notification.create({
     data: {
-      id: `notif-${crypto.randomUUID().slice(0, 8)}`,
-      userId,
-      type,
-      title,
-      message,
-      orderId,
+      id: `notif-${require('crypto').randomUUID().slice(0, 8)}`,
+      userId, type, title, message, orderId,
     },
   })
 }
 
 async function sendOrderConfirmation(user, order) {
-  return _createNotification(prisma, {
+  return newService.create({
     userId: user.id,
-    type: 'order_confirmation',
+    type: 'ORDER',
     title: 'Order Confirmed',
-    message: `Your order #${order.id} has been placed successfully. Total: $${order.total.toFixed(2)}`,
-    orderId: order.id,
+    message: `Your order #${order.id.slice(-8)} has been placed successfully. Total: $${order.total.toFixed(2)}`,
+    entityType: 'order',
+    entityId: order.id,
+    icon: 'shopping-cart',
+    link: '/account/orders/' + order.id,
   })
 }
 
 async function sendOrderConfirmationWithTx(tx, user, order) {
-  return _createNotification(tx, {
+  return newService.createWithTx(tx, {
     userId: user.id,
-    type: 'order_confirmation',
+    type: 'ORDER',
     title: 'Order Confirmed',
-    message: `Your order #${order.id} has been placed successfully. Total: $${order.total.toFixed(2)}`,
-    orderId: order.id,
+    message: `Your order #${order.id.slice(-8)} has been placed successfully. Total: $${order.total.toFixed(2)}`,
+    entityType: 'order',
+    entityId: order.id,
+    icon: 'shopping-cart',
+    link: '/account/orders/' + order.id,
   })
 }
 
 async function sendOrderStatusUpdate(user, order) {
-  return _createNotification(prisma, {
+  return newService.create({
     userId: user.id,
-    type: 'order_status_update',
+    type: 'ORDER',
     title: 'Order Status Updated',
-    message: `Your order #${order.id} status has been updated to "${order.status}".`,
-    orderId: order.id,
+    message: `Your order #${order.id.slice(-8)} status has been updated to "${order.status}".`,
+    entityType: 'order',
+    entityId: order.id,
+    icon: 'package',
+    link: '/account/orders/' + order.id,
   })
 }
 
-module.exports = { sendOrderConfirmation, sendOrderConfirmationWithTx, sendOrderStatusUpdate }
+module.exports = {
+  _createNotification,
+  sendOrderConfirmation,
+  sendOrderConfirmationWithTx,
+  sendOrderStatusUpdate,
+  create: newService.create,
+  createWithTx: newService.createWithTx,
+  getNotifications: newService.getNotifications,
+  getUnreadCount: newService.getUnreadCount,
+  markAsRead: newService.markAsRead,
+  markAllAsRead: newService.markAllAsRead,
+  remove: newService.remove,
+}

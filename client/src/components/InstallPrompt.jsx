@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 
 function InstallPrompt() {
   const [deferredPrompt, setDeferredPrompt] = useState(null)
   const [showPrompt, setShowPrompt] = useState(false)
+  const promptRef = useRef(null)
+  const prevFocusRef = useRef(null)
 
   useEffect(() => {
     const handler = (e) => {
@@ -14,46 +16,77 @@ function InstallPrompt() {
     return () => window.removeEventListener('beforeinstallprompt', handler)
   }, [])
 
+  useEffect(() => {
+    if (showPrompt) {
+      prevFocusRef.current = document.activeElement
+      const installBtn = promptRef.current?.querySelector('button:not([aria-label])')
+      if (installBtn) setTimeout(() => installBtn.focus(), 50)
+    } else if (prevFocusRef.current && prevFocusRef.current.focus) {
+      prevFocusRef.current.focus()
+    }
+  }, [showPrompt])
+
   const handleInstall = async () => {
     if (!deferredPrompt) return
     deferredPrompt.prompt()
-    const result = await deferredPrompt.userChoice
-    if (result.outcome === 'accepted') {
-      console.log('PWA installed')
-    }
+    await deferredPrompt.userChoice
     setDeferredPrompt(null)
     setShowPrompt(false)
   }
 
-  const handleDismiss = () => {
+  const handleDismiss = useCallback(() => {
     setShowPrompt(false)
     setDeferredPrompt(null)
-  }
+  }, [])
+
+  const handleKeyDown = useCallback((e) => {
+    if (e.key === 'Escape') handleDismiss()
+    if (e.key === 'Tab' && promptRef.current) {
+      const buttons = promptRef.current.querySelectorAll('button')
+      if (buttons.length < 2) return
+      const first = buttons[0]
+      const last = buttons[buttons.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+  }, [handleDismiss])
 
   if (!showPrompt) return null
 
   return (
-    <div style={{
-      position: 'fixed',
-      bottom: 16,
-      left: 16,
-      right: 16,
-      maxWidth: 400,
-      margin: '0 auto',
-      background: '#fff',
-      border: '1px solid #ddd',
-      borderRadius: 8,
-      padding: '12px 16px',
-      boxShadow: '0 2px 12px rgba(0,0,0,0.15)',
-      zIndex: 9999,
-      display: 'flex',
-      alignItems: 'center',
-      gap: 12,
-    }}>
+    <div
+      ref={promptRef}
+      onKeyDown={handleKeyDown}
+      role="dialog"
+      aria-label="Install application"
+      aria-describedby="install-desc"
+      style={{
+        position: 'fixed',
+        bottom: 16,
+        left: 16,
+        right: 16,
+        maxWidth: 400,
+        margin: '0 auto',
+        background: '#fff',
+        border: '1px solid #ddd',
+        borderRadius: 8,
+        padding: '12px 16px',
+        paddingBottom: 'calc(12px + env(safe-area-inset-bottom, 0px))',
+        boxShadow: '0 2px 12px rgba(0,0,0,0.15)',
+        zIndex: 9999,
+        display: 'flex',
+        alignItems: 'center',
+        gap: 12,
+      }}>
       <img src="/pwa-icons/icon-192x192.png" alt="" width="48" height="48" style={{ borderRadius: 8 }} />
       <div style={{ flex: 1 }}>
-        <div style={{ fontWeight: 600, fontSize: '0.95em' }}>Install Family Spirit</div>
-        <div style={{ fontSize: '0.85em', color: '#666' }}>Add to your home screen for faster shopping</div>
+        <div id="install-title" style={{ fontWeight: 600, fontSize: '0.95em' }}>Install Family Spirit</div>
+        <div id="install-desc" style={{ fontSize: '0.85em', color: '#666' }}>Add to your home screen for faster shopping</div>
       </div>
       <button
         onClick={handleInstall}

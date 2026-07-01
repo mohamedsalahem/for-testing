@@ -6,6 +6,7 @@ const { authenticate, optionalAuth } = require('../middleware/auth')
 const { validate: validateSchema, validateQuery, listProductsSchema, createReviewSchema, updateReviewSchema } = require('../middleware/validate')
 
 router.get('/', validateQuery(listProductsSchema), productsController.list)
+router.get('/suggestions', productsController.getSuggestions)
 router.get('/featured', productsController.getFeatured)
 router.get('/filters', productsController.getFilters)
 router.get('/recently-viewed', optionalAuth, productsController.getRecentViews)
@@ -16,5 +17,6 @@ router.get('/:id/reviews', reviewController.getReviews)
 router.post('/:id/reviews', authenticate, validateSchema(createReviewSchema), reviewController.createReview)
 router.post('/:id/view', optionalAuth, productsController.recordView)
 router.put('/:id/reviews', authenticate, validateSchema(updateReviewSchema), reviewController.updateReview)
+router.delete('/:id/reviews', authenticate, reviewController.deleteReview)
 
 module.exports = router

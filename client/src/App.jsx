@@ -51,7 +51,9 @@ const LegalMentionsPage = lazy(() => import('./pages/LegalMentionsPage.jsx'))
 const MarketplacePage = lazy(() => import('./pages/MarketplacePage.jsx'))
 const DigitalServiceActPage = lazy(() => import('./pages/DigitalServiceActPage.jsx'))
 const MobileAppPage = lazy(() => import('./pages/MobileAppPage.jsx'))
+const SearchResultsPage = lazy(() => import('./pages/SearchResultsPage.jsx'))
 const TrendsFashionRedirect = lazy(() => import('./pages/TrendsFashionRedirect.jsx'))
+const NotificationsPage = lazy(() => import('./pages/NotificationsPage.jsx'))
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage.jsx'))
 const OrderConfirmationPage = lazy(() => import('./pages/OrderConfirmationPage.jsx'))
 const OrdersPage = lazy(() => import('./pages/OrdersPage.jsx'))
@@ -133,9 +135,11 @@ function App() {
             <Route path="/digital-service-act" element={<DigitalServiceActPage />} />
             <Route path="/mobile-app" element={<MobileAppPage />} />
             <Route path="/trends-fashion" element={<TrendsFashionRedirect />} />
+            <Route path="/search" element={<SearchResultsPage />} />
             <Route path="/mobile/women" element={<Navigate to="/women" replace />} />
             <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
             <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
+            <Route path="/notifications" element={<ProtectedRoute><NotificationsPage /></ProtectedRoute>} />
             <Route path="/orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
             <Route path="/orders/:id" element={<ProtectedRoute><OrderDetailPage /></ProtectedRoute>} />
             <Route path="/403" element={<ForbiddenPage />} />

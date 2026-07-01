@@ -2,7 +2,7 @@ const express = require('express')
 const router = express.Router()
 const authController = require('../controllers/auth.controller')
 const { authenticate } = require('../middleware/auth')
-const { validate, registerSchema, loginSchema, googleLoginSchema, updateProfileSchema, requestPasswordResetSchema, resetPasswordSchema, verifySecurityAnswerSchema, refreshTokenSchema } = require('../middleware/validate')
+const { validate, registerSchema, loginSchema, googleLoginSchema, updateProfileSchema, changePasswordSchema, requestPasswordResetSchema, resetPasswordSchema, verifySecurityAnswerSchema, refreshTokenSchema } = require('../middleware/validate')
 
 router.post('/register', validate(registerSchema), authController.register)
 router.post('/login', validate(loginSchema), authController.login)
@@ -14,6 +14,8 @@ router.post('/password-reset/verify-security-answer', validate(verifySecurityAns
 router.post('/password-reset/confirm', validate(resetPasswordSchema), authController.resetPassword)
 router.get('/me', authenticate, authController.getMe)
 router.put('/me', authenticate, validate(updateProfileSchema), authController.updateMe)
+router.put('/me/password', authenticate, validate(changePasswordSchema), authController.changePassword)
+router.delete('/me', authenticate, authController.deleteAccount)
 router.get('/security-questions', authController.getSecurityQuestions)
 router.get('/register-data', authController.getRegisterData)
 

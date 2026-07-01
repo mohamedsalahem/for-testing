@@ -35,4 +35,15 @@ async function updateReview(req, res) {
   }
 }
 
-module.exports = { getReviews, createReview, updateReview }
+async function deleteReview(req, res) {
+  try {
+    const result = await reviewService.deleteReview(req.user.id, req.params.id)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 404) return res.status(404).json({ error: err.message })
+    req.log.error('Error deleting review: ' + err.message)
+    res.status(500).json({ error: 'Failed to delete review' })
+  }
+}
+
+module.exports = { getReviews, createReview, updateReview, deleteReview }

@@ -1,15 +1,66 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { getMenu } from '../api/menu'
+import SearchSuggestions from './SearchSuggestions'
+import NotificationBell from './NotificationBell'
 
 function Header() {
   const { user } = useApp()
+  const navigate = useNavigate()
   const [menuData, setMenuData] = useState(null)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [debouncedQuery, setDebouncedQuery] = useState('')
+  const [showSuggestions, setShowSuggestions] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [bagHover, setBagHover] = useState(false)
+  const searchRef = useRef(null)
+  const inputRef = useRef(null)
+  const navRef = useRef(null)
+  const menuBtnRef = useRef(null)
+  const debounceRef = useRef(null)
 
   useEffect(() => {
     getMenu().then(setMenuData).catch(() => {})
   }, [])
+
+  useEffect(() => {
+    if (debounceRef.current) clearTimeout(debounceRef.current)
+    debounceRef.current = setTimeout(() => {
+      setDebouncedQuery(searchQuery)
+    }, 300)
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current)
+    }
+  }, [searchQuery])
+
+  useEffect(() => {
+    if (debouncedQuery.trim().length >= 2) {
+      setShowSuggestions(true)
+    }
+  }, [debouncedQuery])
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (searchRef.current && !searchRef.current.contains(e.target)) {
+        setShowSuggestions(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  useEffect(() => {
+    if (!mobileNavOpen) return
+    const handler = (e) => {
+      if (e.key === 'Escape') {
+        setMobileNavOpen(false)
+        menuBtnRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
+  }, [mobileNavOpen])
 
   function renderColumn(column, tabId) {
     if (!column) return null
@@ -212,11 +263,62 @@ function Header() {
           <Link to="/" className="logo">
             <img src="/images/topLogo.svg" alt="Logo" width="230" height="115" fetchPriority="high" />
           </Link>
-          <form className="searchContainer search headerSearch" action="/products" method="get" id="form_search" role="search">
+          <div className="searchContainer search headerSearch" id="form_search" role="search" ref={searchRef}>
             <label htmlFor="keywords_field" className="sr-only">Search for a product, brand, reference</label>
-            <input className="headerSearchBar" type="text" name="keywords" id="keywords_field" autoComplete="off" defaultValue="" placeholder="Search for a product, brand, reference" />
-            <button id="submit_search" className="valid_search" type="submit" aria-label="Search"><i className="icon-rechercher"></i></button>
-          </form>
+            <input
+              className="headerSearchBar"
+              type="text"
+              name="keywords"
+              id="keywords_field"
+              autoComplete="off"
+              placeholder="Search for a product, brand, reference"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value)
+              }}
+              onFocus={() => { if (debouncedQuery.trim().length >= 2) setShowSuggestions(true) }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') {
+                  setShowSuggestions(false)
+                  inputRef.current?.blur()
+                }
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  const trimmed = searchQuery.trim()
+                  if (trimmed) {
+                    setShowSuggestions(false)
+                    navigate('/search?q=' + encodeURIComponent(trimmed))
+                  }
+                }
+              }}
+              ref={inputRef}
+              aria-autocomplete="list"
+              aria-controls="search-suggestions"
+              aria-expanded={showSuggestions}
+              aria-activedescendant={undefined}
+            />
+            <button
+              id="submit_search"
+              className="valid_search"
+              type="button"
+              aria-label="Search"
+              onClick={() => {
+                const trimmed = searchQuery.trim()
+                if (trimmed) {
+                  setShowSuggestions(false)
+                  navigate('/search?q=' + encodeURIComponent(trimmed))
+                }
+              }}
+            ><i className="icon-rechercher"></i></button>
+            {showSuggestions && debouncedQuery.trim().length >= 2 && (
+              <div id="search-suggestions">
+                <SearchSuggestions
+                  query={debouncedQuery}
+                  onClose={() => setShowSuggestions(false)}
+                />
+              </div>
+            )}
+          </div>
           <div className="headerOptions">
             <div className="headerOption">
               <Link to={user ? '/account' : '/login'}><i className="icon-persoCompte"></i>{user ? 'My account' : 'Sign in'}</Link>
@@ -225,14 +327,34 @@ function Header() {
               <Link to="/wishlist"><i className="icon-coeur"></i>My Favourites</Link>
             </div>
             <div className="headerOption">
-              <Link to="/cart"><i className="icon-panier"></i>Shopping bag</Link>
+              <Link
+                to="/cart"
+                style={{ textDecoration: 'none', color: 'inherit' }}
+                onMouseEnter={() => setBagHover(true)}
+                onMouseLeave={() => setBagHover(false)}
+              >
+                <i className="icon-panier" style={{ color: bagHover ? '#c30040' : '#888' }}></i>
+                <span style={{ display: 'block', fontSize: '0.75em', textTransform: 'uppercase', lineHeight: 1.2, marginTop: '2px', color: bagHover ? '#c30040' : '#888' }}>Shopping bag</span>
+              </Link>
               <div id="topPanier"></div>
             </div>
+            <NotificationBell />
           </div>
         </div>
       </header>
-      <nav id="nav">
-        <ul id="onglets">
+      <nav id="nav" ref={navRef} aria-label="Main navigation">
+        <button
+          ref={menuBtnRef}
+          className="nav-toggle"
+          onClick={() => setMobileNavOpen(v => !v)}
+          aria-expanded={mobileNavOpen}
+          aria-controls="onglets"
+          aria-label={mobileNavOpen ? 'Close menu' : 'Open menu'}
+          style={{ display: 'none' }}
+        >
+          <span className="nav-toggle-icon"></span>
+        </button>
+        <ul id="onglets" style={mobileNavOpen ? { display: 'flex' } : undefined}>
           <div style={{ width: 'calc((100% - 1200px)/2)' }}></div>
           {menuData && menuData.tabs.map(tab => renderTab(tab))}
         </ul>

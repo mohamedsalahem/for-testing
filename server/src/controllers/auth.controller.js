@@ -153,4 +153,28 @@ async function verifySecurityAnswer(req, res) {
   }
 }
 
-module.exports = { register, login, googleLogin, refresh, logout, getMe, updateMe, requestPasswordReset, resetPassword, verifySecurityAnswer, getSecurityQuestions, getRegisterData }
+async function changePassword(req, res) {
+  const log = createLogger(req)
+  try {
+    const result = await authService.changePassword(req.user.id, req.body.currentPassword, req.body.newPassword)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 401) return res.status(401).json({ error: err.message })
+    log.error('Error changing password: ' + err.message)
+    res.status(500).json({ error: 'Failed to change password' })
+  }
+}
+
+async function deleteAccount(req, res) {
+  const log = createLogger(req)
+  try {
+    const result = await authService.deleteAccount(req.user.id)
+    res.json(result)
+  } catch (err) {
+    if (err.status === 404) return res.status(404).json({ error: err.message })
+    log.error('Error deleting account: ' + err.message)
+    res.status(500).json({ error: 'Failed to delete account' })
+  }
+}
+
+module.exports = { register, login, googleLogin, refresh, logout, getMe, updateMe, changePassword, deleteAccount, requestPasswordReset, resetPassword, verifySecurityAnswer, getSecurityQuestions, getRegisterData }

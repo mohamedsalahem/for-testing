@@ -179,6 +179,8 @@ const uploadRoutes = require('./routes/upload');
 const sitemapRoutes = require('./routes/sitemap');
 const menuRoutes = require('./routes/menu');
 const footerRoutes = require('./routes/footer');
+const notificationRoutes = require('./notification/routes/notification.routes');
+const invoiceRoutes = require('./routes/invoice');
 const prisma = require('./db/prisma');
 
 app.use('/api/auth', authLimiter);
@@ -215,6 +217,8 @@ app.use('/api/sponsor', sponsorRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/menu', cacheStatic, menuRoutes);
 app.use('/api/footer', cacheStatic, footerRoutes);
+app.use('/api/notifications', notificationRoutes);
+app.use('/api/invoices', invoiceRoutes);
 app.use('/api', uploadRoutes);
 app.use('/', sitemapRoutes);
 

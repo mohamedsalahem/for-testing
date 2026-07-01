@@ -1,4 +1,4 @@
-import { apiGet, apiPost, apiPut } from './client'
+import { apiGet, apiPost, apiPut, apiDelete } from './client'
 
 export function loginUser(data) {
   return apiPost('/auth/login', data)
@@ -30,4 +30,12 @@ export function verifySecurityAnswer(email, answer) {
 
 export function resetPassword(token, password) {
   return apiPost('/auth/password-reset/confirm', { token, password })
+}
+
+export function changePassword(currentPassword, newPassword) {
+  return apiPut('/auth/me/password', { currentPassword, newPassword })
+}
+
+export function deleteMyAccount() {
+  return apiDelete('/auth/me')
 }

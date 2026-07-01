@@ -348,6 +348,19 @@ async function updateProfile(userId, data) {
       createdAt: true, updatedAt: true,
     },
   })
+
+  const notificationService = require('./notification.service')
+  notificationService.create({
+    userId,
+    type: 'ACCOUNT',
+    title: 'Profile Updated',
+    message: 'Your account profile has been updated successfully.',
+    entityType: 'user',
+    entityId: userId,
+    icon: 'user',
+    link: '/account',
+  }).catch(() => {})
+
   return user
 }
 
@@ -487,4 +500,39 @@ function getRegisterData() {
   return { countries: COUNTRIES, states: US_STATES, securityQuestions: SECURITY_QUESTIONS }
 }
 
-module.exports = { register, login, googleLogin, refreshTokens, logout, getProfile, updateProfile, requestPasswordReset, verifySecurityAnswer, resetPassword, lookupRefreshToken, SECURITY_QUESTIONS, getRegisterData }
+async function changePassword(userId, currentPassword, newPassword) {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true, password: true },
+  })
+  if (!user || !user.password) {
+    throw new AppError('Current password is incorrect', 401)
+  }
+  const valid = await bcrypt.compare(currentPassword, user.password)
+  if (!valid) {
+    throw new AppError('Current password is incorrect', 401)
+  }
+  const hashedPassword = await bcrypt.hash(newPassword, SALT_ROUNDS)
+  await prisma.user.update({
+    where: { id: userId },
+    data: { password: hashedPassword },
+  })
+  return { message: 'Password changed successfully' }
+}
+
+async function deleteAccount(userId) {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { id: true },
+  })
+  if (!user) {
+    throw new AppError('User not found', 404)
+  }
+  await prisma.user.update({
+    where: { id: userId },
+    data: { isGuest: true, email: `deleted-${userId}@deleted`, firstName: 'Deleted', lastName: 'Account' },
+  })
+  return { message: 'Account deleted successfully' }
+}
+
+module.exports = { register, login, googleLogin, refreshTokens, logout, getProfile, updateProfile, changePassword, deleteAccount, requestPasswordReset, verifySecurityAnswer, resetPassword, lookupRefreshToken, SECURITY_QUESTIONS, getRegisterData }

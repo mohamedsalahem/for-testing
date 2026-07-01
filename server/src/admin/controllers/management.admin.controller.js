@@ -414,6 +414,28 @@ async function updateReturnStatus(req, res) {
   try {
     const result = await adminService.updateReturnStatus(req.params.id, req.body.status)
     auditService.log(req.admin?.id, 'UPDATE_STATUS', 'ReturnRequest', req.params.id, { status: req.body.status }, req.ip).catch(() => {})
+
+    const notificationService = require('../../services/notification.service')
+    const returnRequest = await prisma.returnRequest.findUnique({
+      where: { id: req.params.id },
+      select: { userId: true, orderId: true },
+    })
+    if (returnRequest) {
+      const isApproved = req.body.status === 'approved'
+      notificationService.create({
+        userId: returnRequest.userId,
+        type: 'RETURN',
+        title: isApproved ? 'Return Approved' : 'Return Rejected',
+        message: isApproved
+          ? `Your return request for order #${returnRequest.orderId.slice(-8)} has been approved.`
+          : `Your return request for order #${returnRequest.orderId.slice(-8)} has been rejected.`,
+        entityType: 'return',
+        entityId: returnRequest.orderId,
+        icon: isApproved ? 'check-circle' : 'x-circle',
+        link: '/account/orders/' + returnRequest.orderId,
+      }).catch(() => {})
+    }
+
     res.json(result)
   } catch (err) {
     if (err.code === 'P2025') return res.status(404).json({ error: 'Return request not found' })

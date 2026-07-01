@@ -18,11 +18,12 @@ export default function AdminLayout({ children }) {
 
   return (
     <ToastProvider>
-      <div style={{ display: 'flex', height: '100vh', backgroundColor: '#f8fafc' }}>
-        <Sidebar />
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <a href="#admin-main" className="skip-link" style={{ position: 'absolute', left: '-9999px', top: 0, zIndex: 9999, padding: '1em', background: '#000', color: '#fff', textDecoration: 'none' }} onFocus={(e) => { e.target.style.left = '0'; e.target.style.position = 'fixed' }} onBlur={(e) => { e.target.style.left = '-9999px'; e.target.style.position = 'absolute' }}>Skip to admin content</a>
+      <div className="admin-layout" style={{ display: 'flex', height: '100vh', backgroundColor: '#f8fafc' }}>
+        <div className="admin-sidebar"><Sidebar /></div>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', minWidth: 0 }}>
           <Topbar />
-          <main style={{ flex: 1, overflow: 'auto', padding: 24 }}>
+          <main id="admin-main" className="admin-main" style={{ flex: 1, overflow: 'auto', padding: 24 }}>
             {children}
           </main>
         </div>

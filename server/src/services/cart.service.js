@@ -14,7 +14,7 @@ function cartCreateData(ident) {
   return { id, guestId: ident.guestId }
 }
 
-const cartSelect = { id: true, userId: true, guestId: true, subtotal: true, shipping: true, total: true, couponCode: true, discount: true, CartItem: { select: { id: true, cartId: true, productId: true, productName: true, productImage: true, brandName: true, quantity: true, unitPrice: true, size: true, color: true } } }
+const cartSelect = { id: true, userId: true, guestId: true, subtotal: true, shipping: true, total: true, couponCode: true, discount: true, CartItem: { select: { id: true, cartId: true, productId: true, variantId: true, productName: true, productImage: true, brandName: true, quantity: true, unitPrice: true, size: true, color: true } } }
 
 async function getCart(ident) {
   const where = cartWhere(ident)
@@ -33,7 +33,7 @@ async function getCart(ident) {
   return cart
 }
 
-async function addItem(ident, { productId, size, color, quantity }) {
+async function addItem(ident, { productId, variantId, size, color, quantity }) {
   if (!productId || typeof productId !== 'string') {
     throw new AppError('productId is required', 400)
   }
@@ -58,14 +58,29 @@ async function addItem(ident, { productId, size, color, quantity }) {
     throw new AppError('Product not found', 404)
   }
 
+  let unitPrice = product.price
+  let stockToCheck = product.stock
+
+  if (variantId) {
+    const variant = await prisma.productVariant.findUnique({
+      where: { id: variantId },
+      select: { price: true, stock: true },
+    })
+    if (!variant) {
+      throw new AppError('Variant not found', 404)
+    }
+    unitPrice = variant.price ?? product.price
+    stockToCheck = variant.stock
+  }
+
   const existingItem = cart.CartItem.find(
-    item => item.productId === productId && item.size === size && item.color === color
+    item => item.productId === productId && item.variantId === variantId
   )
 
   const totalQty = existingItem ? existingItem.quantity + qty : qty
-  if (product.stock != null && product.stock < totalQty) {
+  if (stockToCheck != null && stockToCheck < totalQty) {
     throw new AppError(
-      `Insufficient stock for "${product.name}". Available: ${product.stock}, requested: ${totalQty}`,
+      `Insufficient stock for "${product.name}". Available: ${stockToCheck}, requested: ${totalQty}`,
       400,
       'STOCK_CONFLICT'
     )
@@ -83,13 +98,14 @@ async function addItem(ident, { productId, size, color, quantity }) {
       id: `ci-${cart.id}-${productId}-${Date.now()}`,
       cartId: cart.id,
       productId,
+      variantId: variantId || null,
       productName: product.name,
       productImage: product.ProductImage?.[0]?.url || null,
       brandName: product.Brand?.name || null,
       size: size || null,
       color: color || null,
       quantity: qty,
-      unitPrice: product.price,
+      unitPrice,
     },
   })
 
@@ -108,14 +124,24 @@ async function updateItem(ident, itemId, { quantity }) {
     throw new AppError('Cart item not found', 404)
   }
 
-  const product = await prisma.product.findUnique({
-    where: { id: item.productId },
-    select: { stock: true, name: true },
-  })
+  let stockToCheck
+  if (item.variantId) {
+    const variant = await prisma.productVariant.findUnique({
+      where: { id: item.variantId },
+      select: { stock: true },
+    })
+    stockToCheck = variant?.stock
+  } else {
+    const product = await prisma.product.findUnique({
+      where: { id: item.productId },
+      select: { stock: true },
+    })
+    stockToCheck = product?.stock
+  }
 
-  if (product && product.stock != null && product.stock < Math.floor(quantity)) {
+  if (stockToCheck != null && stockToCheck < Math.floor(quantity)) {
     throw new AppError(
-      `Insufficient stock for "${product.name}". Available: ${product.stock}, requested: ${Math.floor(quantity)}`,
+      `Insufficient stock. Available: ${stockToCheck}, requested: ${Math.floor(quantity)}`,
       400,
       'STOCK_CONFLICT'
     )
@@ -158,8 +184,7 @@ async function mergeGuestCart(userId, guestId) {
     for (const guestItem of guestCart.CartItem) {
       const existing = userCart.CartItem.find(
         item => item.productId === guestItem.productId &&
-                item.size === guestItem.size &&
-                item.color === guestItem.color
+                item.variantId === guestItem.variantId
       )
 
       if (existing) {
@@ -176,6 +201,7 @@ async function mergeGuestCart(userId, guestId) {
               id: `ci-${userCart.id}-${guestItem.productId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
               cartId: userCart.id,
               productId: guestItem.productId,
+              variantId: guestItem.variantId || null,
               productName: guestItem.productName,
               productImage: guestItem.productImage,
               brandName: guestItem.brandName,

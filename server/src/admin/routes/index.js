@@ -114,6 +114,12 @@ router.delete('/notifications/:id', adminAuth, mgmtCtrl.deleteNotification)
 
 router.get('/audit-logs', adminAuth, mgmtCtrl.listAuditLogs)
 
+const invoicesCtrl = require('../controllers/invoices.admin.controller')
+router.get('/invoices', adminAuth, invoicesCtrl.list)
+router.get('/invoices/:id', adminAuth, invoicesCtrl.getById)
+router.get('/invoices/:id/download', adminAuth, invoicesCtrl.download)
+router.post('/invoices/:id/regenerate', adminAuth, invoicesCtrl.regenerate)
+
 router.post('/upload', adminAuth, upload.single('image'), uploadCtrl.uploadImage)
 router.post('/upload/multiple', adminAuth, upload.array('images', 20), uploadCtrl.uploadMultipleImages)
 router.delete('/upload/orphaned/cleanup', adminAuth, uploadCtrl.deleteOrphaned)

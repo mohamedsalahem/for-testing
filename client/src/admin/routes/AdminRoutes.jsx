@@ -23,6 +23,8 @@ import SponsorsPage from '../pages/SponsorsPage'
 import ReturnsPage from '../pages/ReturnsPage'
 import NotificationsPage from '../pages/NotificationsPage'
 import AuditLogsPage from '../pages/AuditLogsPage'
+import InvoicesPage from '../pages/InvoicesPage'
+import InvoiceDetailPage from '../pages/InvoiceDetailPage'
 
 function ProtectedLayout({ children }) {
   return (
@@ -59,6 +61,8 @@ export default function AdminRoutes() {
         <Route path="returns" element={<ProtectedLayout><ReturnsPage /></ProtectedLayout>} />
         <Route path="notifications" element={<ProtectedLayout><NotificationsPage /></ProtectedLayout>} />
         <Route path="audit-logs" element={<ProtectedLayout><AuditLogsPage /></ProtectedLayout>} />
+        <Route path="invoices" element={<ProtectedLayout><InvoicesPage /></ProtectedLayout>} />
+        <Route path="invoices/:id" element={<ProtectedLayout><InvoiceDetailPage /></ProtectedLayout>} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
     </AdminProvider>

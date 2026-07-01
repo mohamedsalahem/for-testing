@@ -1,4 +1,5 @@
-import { createContext, useReducer, useContext, useEffect } from 'react'
+import { createContext, useReducer, useContext, useEffect, useCallback } from 'react'
+import { getUnreadCount } from '../api/notifications'
 
 const AppContext = createContext(null)
 const AppDispatch = createContext(null)
@@ -25,7 +26,6 @@ function loadInitialState() {
     token = localStorage.getItem('token')
     const saved = localStorage.getItem('user')
     if (saved) user = JSON.parse(saved)
-    // Auto-logout if token expired
     if (token && getTokenExpiry() < Date.now()) {
       localStorage.removeItem('token')
       localStorage.removeItem('refreshToken')
@@ -41,7 +41,7 @@ function loadInitialState() {
     const savedCart = localStorage.getItem('cart')
     if (savedCart) cart = JSON.parse(savedCart)
   } catch {}
-  return { cart, wishlist: [], token, user, guestId }
+  return { cart, wishlist: [], token, user, guestId, notificationUnreadCount: 0 }
 }
 
 const initialState = loadInitialState()
@@ -113,13 +113,15 @@ function appReducer(state, action) {
       return { ...state, token: action.payload }
     case 'SET_WISHLIST':
       return { ...state, wishlist: action.payload }
+    case 'SET_NOTIFICATION_COUNT':
+      return { ...state, notificationUnreadCount: action.payload }
     case 'LOGOUT':
       try {
         localStorage.removeItem('token')
         localStorage.removeItem('user')
         localStorage.removeItem('cart')
       } catch {}
-      return { ...state, token: null, user: null, cart: [], wishlist: [] }
+      return { ...state, token: null, user: null, cart: [], wishlist: [], notificationUnreadCount: 0 }
     default:
       return state
   }
@@ -127,6 +129,17 @@ function appReducer(state, action) {
 
 export function AppProvider({ children }) {
   const [state, dispatch] = useReducer(appReducer, initialState)
+
+  const refreshNotificationCount = useCallback(async () => {
+    if (!state.user) {
+      dispatch({ type: 'SET_NOTIFICATION_COUNT', payload: 0 })
+      return
+    }
+    try {
+      const data = await getUnreadCount()
+      dispatch({ type: 'SET_NOTIFICATION_COUNT', payload: data.unreadCount })
+    } catch {}
+  }, [state.user])
 
   useEffect(() => {
     function handleLogout() {
@@ -136,8 +149,15 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener('auth:logout', handleLogout)
   }, [])
 
+  useEffect(() => {
+    if (!state.user) return
+    refreshNotificationCount()
+    const interval = setInterval(refreshNotificationCount, 30000)
+    return () => clearInterval(interval)
+  }, [state.user, refreshNotificationCount])
+
   return (
-    <AppContext.Provider value={state}>
+    <AppContext.Provider value={{ ...state, refreshNotificationCount }}>
       <AppDispatch.Provider value={dispatch}>
         {children}
       </AppDispatch.Provider>

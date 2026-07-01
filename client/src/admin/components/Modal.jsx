@@ -1,13 +1,48 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 
 export default function Modal({ isOpen, onClose, title, children, width = 600 }) {
   const overlayRef = useRef(null)
+  const modalRef = useRef(null)
+  const previousFocusRef = useRef(null)
+
+  const focusTrap = useCallback((e) => {
+    if (e.key !== 'Tab' || !modalRef.current) return
+    const focusable = modalRef.current.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    )
+    if (focusable.length === 0) return
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault()
+      last.focus()
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault()
+      first.focus()
+    }
+  }, [])
 
   useEffect(() => {
     if (!isOpen) return
-    const handler = (e) => { if (e.key === 'Escape') onClose() }
+    previousFocusRef.current = document.activeElement
+    document.body.style.overflow = 'hidden'
+    const handler = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    const focusable = modalRef.current?.querySelectorAll(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    )
+    if (focusable && focusable.length > 0) {
+      setTimeout(() => focusable[0].focus(), 50)
+    }
     window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
+    return () => {
+      window.removeEventListener('keydown', handler)
+      document.body.style.overflow = ''
+      if (previousFocusRef.current && previousFocusRef.current.focus) {
+        previousFocusRef.current.focus()
+      }
+    }
   }, [isOpen, onClose])
 
   if (!isOpen) return null
@@ -17,11 +52,18 @@ export default function Modal({ isOpen, onClose, title, children, width = 600 })
       ref={overlayRef}
       style={styles.overlay}
       onClick={(e) => { if (e.target === overlayRef.current) onClose() }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title || 'Dialog'}
     >
-      <div style={{ ...styles.modal, maxWidth: width }}>
+      <div
+        ref={modalRef}
+        style={{ ...styles.modal, maxWidth: width }}
+        onKeyDown={focusTrap}
+      >
         <div style={styles.header}>
-          <h2 style={styles.title}>{title}</h2>
-          <button onClick={onClose} style={styles.closeBtn}>&times;</button>
+          <h2 style={styles.title} id="modal-title">{title}</h2>
+          <button onClick={onClose} style={styles.closeBtn} aria-label="Close dialog">&times;</button>
         </div>
         <div style={{ padding: 20, maxHeight: '70vh', overflowY: 'auto' }}>
           {children}

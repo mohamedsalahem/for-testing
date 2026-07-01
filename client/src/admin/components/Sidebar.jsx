@@ -7,6 +7,7 @@ const navItems = [
   { label: 'Categories', path: '/admin/categories' },
   { label: 'Brands', path: '/admin/brands' },
   { label: 'Orders', path: '/admin/orders' },
+  { label: 'Invoices', path: '/admin/invoices' },
   { label: 'Customers', path: '/admin/users' },
   { label: 'Reviews', path: '/admin/reviews' },
   { label: 'Coupons', path: '/admin/coupons' },

@@ -1,4 +1,5 @@
 const productsService = require('../services/products.service')
+const suggestionsService = require('../services/suggestions.service')
 const { productToDTO, productListToDTO } = require('../dto/product.dto')
 
 async function list(req, res) {
@@ -74,6 +75,16 @@ async function recordView(req, res) {
   }
 }
 
+async function getSuggestions(req, res) {
+  try {
+    const result = await suggestionsService.getSuggestions(req.query.q)
+    res.json(result)
+  } catch (err) {
+    req.log.error('Error fetching suggestions: ' + err.message)
+    res.status(500).json({ error: 'Failed to load suggestions' })
+  }
+}
+
 async function getRecentViews(req, res) {
   try {
     if (!req.user) return res.json([])
@@ -85,4 +96,4 @@ async function getRecentViews(req, res) {
   }
 }
 
-module.exports = { list, getById, getBySlug, getFeatured, getFilters, getRelated, recordView, getRecentViews }
+module.exports = { list, getById, getBySlug, getFeatured, getFilters, getRelated, recordView, getRecentViews, getSuggestions }

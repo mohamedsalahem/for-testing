@@ -21,6 +21,13 @@ function LoginPage() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+
+  useEffect(() => {
+    if (error) {
+      const input = document.getElementById('loginForm_emailAddress')
+      if (input) input.focus()
+    }
+  }, [error])
   const [googleLoading, setGoogleLoading] = useState(false)
 
   async function onSuccess(data) {
@@ -156,6 +163,9 @@ function LoginPage() {
                       maxLength="128"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
+                      aria-required="true"
+                      aria-invalid={error && error.includes('email') ? 'true' : undefined}
+                      aria-describedby={error && error.includes('email') ? 'login-error' : undefined}
                     />
                   </div>
                   <div className="line2">
@@ -168,10 +178,13 @@ function LoginPage() {
                       className="inputGrey"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      aria-required="true"
+                      aria-invalid={error && error.includes('password') ? 'true' : undefined}
+                      aria-describedby={error && error.includes('password') ? 'login-error' : undefined}
                     />
                   </div>
                 </div>
-                {error && <div className="registration_error" style={{ margin: '0.5em 0' }} role="alert">{error}</div>}
+                {error && <div id="login-error" className="registration_error" style={{ margin: '0.5em 0' }} role="alert">{error}</div>}
                 <div className="loginValid">
                   <button id="loginVal" type="submit" className="btn btn-small btn-vert" disabled={loading}>
                     <i className="icon-valider"></i> Sign in

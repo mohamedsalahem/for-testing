@@ -48,8 +48,8 @@ export default function usePageData(fetchFn, initialParams = {}) {
       } else if (res.homeBrands) {
         setData(res.homeBrands)
         setPagination(res.pagination || { page: 1, totalPages: 1, total: 0 })
-      } else if (res.subscribers) {
-        setData(res.subscribers)
+      } else if (res.newsletters) {
+        setData(res.newsletters)
         setPagination(res.pagination || { page: 1, totalPages: 1, total: 0 })
       } else if (res.sponsors) {
         setData(res.sponsors)

@@ -53,138 +53,117 @@ cd server && npx prisma studio
 | Backend | `server/src/app.js` | Express server entry |
 | Backend | `server/src/routes/` | All API route files |
 
-## Session in progress — Phase 2 (Security Hardening)
+## Session in progress — Notification System Implementation
 
 ### Goal
-Harden application security for production deployment.
+Build a complete production-grade in-app notification system (no Web Push, no Firebase, no Service Workers) with database storage, automatic triggers, bell UI, and dedicated page.
 
-### Tasks Completed
+### Done
+- **Prisma schema upgrade**: Added `entityType`, `entityId`, `icon`, `link`, `isRead` (renamed from `read`), `updatedAt` to Notification model; added `@@index([userId, isRead])` and `@@index([createdAt])`
+- **Notification module** (`server/src/notification/`): Full module with validators, DTO, service, controller, routes — follows existing layered architecture
+- **Public API endpoints**:
+  - `GET /api/notifications` — paginated list (newest first), returns `{ notifications, pagination }`
+  - `GET /api/notifications/unread-count` — returns `{ unreadCount }`
+  - `PATCH /api/notifications/:id/read` — mark single notification as read
+  - `PATCH /api/notifications/read-all` — mark all as read
+  - `DELETE /api/notifications/:id` — delete notification
+- **Security**: All notification routes require `authenticate` JWT middleware; users can only access/update/delete their own notifications
+- **Automatic notification triggers**:
+  - **Order placed** → `sendOrderConfirmationWithTx` (in `checkout.service.js`)
+  - **Order status changed** → `sendOrderStatusUpdate` (in `orders.service.js`)
+  - **Return approved/rejected** → `RETURN` notification (in admin `updateReturnStatus`)
+  - **Profile updated** → `ACCOUNT` notification (in `auth.service.js` updateProfile)
+  - **Admin announcement** → `POST /api/admin/notifications` (existing admin endpoint)
+- **Legacy notification service** (`server/src/services/notification.service.js`): Updated to delegate to new module; all existing imports (`sendOrderConfirmation`, `sendOrderStatusUpdate`, etc.) remain functional
+- **Frontend API module** (`client/src/api/notifications.js`): `getNotifications`, `getUnreadCount`, `markAsRead`, `markAllAsRead`, `deleteNotification`
+- **API client upgrade**: Added `apiPatch` export to `client/src/api/client.js`
+- **AppContext integration**: Added `notificationUnreadCount` state, `SET_NOTIFICATION_COUNT` reducer action, `refreshNotificationCount` callback, 30s polling interval when user is authenticated
+- **NotificationBell** (`client/src/components/NotificationBell.jsx`): Bell icon with unread badge, dropdown showing 5 most recent notifications with time-ago, mark-read per item, mark-all-read, "View all notifications" link; keyboard navigation (Escape to close); click-outside-to-close
+- **Header integration**: `NotificationBell` placed in `headerOptions` div before account link
+- **NotificationsPage** (`client/src/pages/NotificationsPage.jsx`): Full page with `Pagination`, mark-read, mark-all-read, delete, loading/error/empty states, SEO head, Spartoo CSS classes
+- **Route**: `/notifications` registered as a protected route in `App.jsx`
+- **Build**: `vite build` passes (178 modules, 2.31s, 0 warnings); server loads OK
 
-#### 1. CSRF Protection
-- Architecture: JWT stored in `localStorage`, sent as `Authorization: Bearer <token>` header — no cookies, so traditional CSRF does not apply
-- Defense-in-depth: Added `csrfProtection` middleware that rejects mutation endpoints (POST/PUT/PATCH/DELETE) without `Content-Type: application/json`
-- Client: All API requests now include `X-Requested-With: XMLHttpRequest` header
-- Exempted routes: auth refresh, Google login (where Content-Type may vary)
-- **No regressions** — all existing POST endpoints verified working
+### Key Files Modified/Created
+| File | Role |
+|------|------|
+| `server/prisma/schema.prisma` | Upgraded Notification model with entityType, entityId, icon, link, isRead, updatedAt, composite indexes |
+| `server/src/notification/validators/notification.validator.js` | **NEW** — Zod schemas: createNotificationSchema, listNotificationsSchema, type/entity type enums |
+| `server/src/notification/dto/notification.dto.js` | **NEW** — notificationToDTO / notificationListToDTO |
+| `server/src/notification/services/notification.service.js` | **NEW** — Full CRUD service: create, getNotifications (with pagination + unreadCount), getUnreadCount, markAsRead, markAllAsRead, remove |
+| `server/src/notification/controllers/notification.controller.js` | **NEW** — list, getUnreadCount, markAsRead, markAllAsRead, remove |
+| `server/src/notification/routes/notification.routes.js` | **NEW** — All 5 routes mounted with `authenticate` + validateQuery |
+| `server/src/app.js` | Added `notificationRoutes` require + mount at `/api/notifications` |
+| `server/src/services/notification.service.js` | **REWRITTEN** — Delegates to new module; backward compatible exports |
+| `server/src/services/auth.service.js` | Added ACCOUNT notification in `updateProfile` |
+| `server/src/admin/controllers/management.admin.controller.js` | Added RETURN notification in `updateReturnStatus` |
+| `client/src/api/client.js` | Added `apiPatch` export |
+| `client/src/api/notifications.js` | **NEW** — Frontend API module (5 functions) |
+| `client/src/context/AppContext.jsx` | Added notificationUnreadCount state, SET_NOTIFICATION_COUNT action, refreshNotificationCount callback, 30s polling |
+| `client/src/components/NotificationBell.jsx` | **NEW** — Bell icon + badge + dropdown component |
+| `client/src/components/Header.jsx` | Imported + rendered NotificationBell in headerOptions |
+| `client/src/pages/NotificationsPage.jsx` | **NEW** — Full page with pagination, CRUD, loading/error/empty/guest states |
+| `client/src/App.jsx` | Added lazy import + `/notifications` protected route |
 
-#### 2. CSP Audit (Content Security Policy)
-- Audit result: 3 external origins required — `https://accounts.google.com` (GSI), `https://res.cloudinary.com` (product images), and the API server origin
-- No external fonts, CDN scripts, or third-party CSS in the app
-- All CSS files use self-hosted assets (fonts, images) with relative paths
-- **Implementation:**
-  - Vite dev server: CSP headers via `server.headers` in `vite.config.js`
-  - Production fallback: `<meta http-equiv="Content-Security-Policy">` in `index.html`
-  - Express API: Helmet CSP config in `app.js` (covers API responses)
-- Policy: `default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://res.cloudinary.com data:; connect-src 'self' http://localhost:3001; font-src 'self'; frame-src https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'`
-- Spartoo assets, Google Sign-In, Cloudinary images all verified functional
+### API Endpoints Created
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| GET | `/api/notifications` | JWT | Paginated list, newest first |
+| GET | `/api/notifications/unread-count` | JWT | Unread count |
+| PATCH | `/api/notifications/:id/read` | JWT | Mark single as read |
+| PATCH | `/api/notifications/read-all` | JWT | Mark all as read |
+| DELETE | `/api/notifications/:id` | JWT | Delete notification |
 
-#### 3. JWT Expiry Handling
-- **Client-side detection:** `api/client.js` decodes JWT payload (`atob` of second segment) and checks `exp` claim before every request
-- Pre-emptive refresh: if token expires within 30s, refresh triggers automatically before the request fires
-- Server-side: `auth middleware` already catches expired JWTs via `jwt.verify()` and returns 401
+### Automatic Notification Triggers
+| Trigger | Type | File | Location |
+|---------|------|------|----------|
+| Order placed | ORDER | `checkout.service.js` | `sendOrderConfirmationWithTx` |
+| Order status changed | ORDER | `orders.service.js` | `updateOrderStatus` → `sendOrderStatusUpdate` |
+| Return approved/rejected | RETURN | `management.admin.controller.js` | `updateReturnStatus` |
+| Profile updated | ACCOUNT | `auth.service.js` | `updateProfile` |
+| Admin announcement | ADMIN | `management.admin.controller.js` | `createNotification` (existing) |
 
-#### 4. Auto Logout
-- On token expiry (detected at app init or during API calls):
-  - `localStorage` cleared (token, refreshToken, user, cart)
-  - `CustomEvent('auth:logout')` dispatched from `api/client.js`
-  - `AppContext.jsx` listens for `auth:logout` event and dispatches `LOGOUT` reducer
-  - Reducer clears all state (token, user, cart, wishlist)
-- **Init check:** `loadInitialState()` in `AppContext.jsx` checks token expiry on app load and auto-clears expired tokens
+### Future-Ready Architecture
+- `NotificationService.create()` / `createWithTx()` accepts `{ userId, type, title, message, entityType, entityId, icon, link }` — decoupled from any transport layer
+- Socket.IO can be added layer by subscribing to notification DB changes or adding a `POST /api/notifications` webhook without changing existing API contracts
+- 30s polling already implemented in AppContext; switch to WebSocket by replacing the `setInterval` with a socket event listener
 
-#### 5. Refresh Token Flow
-- **Architecture:**
-  - Refresh tokens were previously created by the backend but never used by the client
-  - Now stored in `localStorage` as `refreshToken` alongside the access token
-  - Written on login/register/auth-success in `LoginPage.jsx` and `RegisterPage.jsx`
-- **Auto-renewal** (`api/client.js`):
-  - `apiFetch()` interceptor detects 401 responses
-  - On 401, calls `POST /api/auth/refresh` with stored refresh token
-  - On success: stores new access + refresh tokens, retries original request
-  - On failure: triggers auto-logout
-- **Race condition handling:** `isRefreshing` flag + shared `refreshPromise` prevents concurrent refresh calls
-  - Only one refresh request in flight at a time
-  - All concurrent 401s await the same refresh promise
-- **Backend:** Existing `POST /api/auth/refresh` endpoint (creates new token pair, invalidates old refresh token)
+### Constraints Met
+- No browser Push API, Firebase, or Service Workers used
+- All notifications stored in MySQL via Prisma
+- Users only access their own notifications (scoped by `userId` in every query)
+- Pagination with `page`/`limit` params; `select: NOTIFICATION_SELECT` avoids overfetching
+- Keyboard nav (Escape), click-outside-to-close, ARIA labels on bell/dropdown
+- Spartoo CSS architecture maintained (no new CSS files); inline styles used only where no Spartoo class exists
+- 0 new lint errors; 0 build warnings
 
-#### 6. Security Headers
-- Helmet configured with:
-  - CSP (above)
-  - `referrerPolicy: 'strict-origin-when-cross-origin'`
-- `x-powered-by` disabled
-- CORS restricted to `CLIENT_URL` in production
+### Goal
+Make the application production-ready across all screen sizes with a complete accessibility review.
 
-### Build Verification
-- `vite build` passes with 0 errors (108 modules, 1.33s)
-- Server starts and all endpoints respond correctly
-- CSRF: requests without `application/json` rejected with 400
-- Refresh: invalid token returns 401, triggers client-side auto-logout
+### Done
+- **Safe Area Support**: Added CSS `env(safe-area-inset-*)` variables to `responsive_SP.css` for header, footer, cookie banner, install prompt, mobile nav; updated `index.html` viewport to `viewport-fit=cover` with `apple-mobile-web-app-status-bar-style: black-translucent`
+- **Prefers-reduced-motion**: Added `@media (prefers-reduced-motion: reduce)` reset to disable all animations/transitions
+- **Focus-visible indicators**: Added `:focus-visible` global outline styles, `:focus:not(:focus-visible)` removes mouse focus
+- **Responsive audit**: Added responsive CSS for admin layout, forms, buttons, inputs (iOS zoom fix), pagination, filters, search suggestions, tables, overflow prevention
+- **Admin responsiveness**: Admin layout uses CSS classes for responsive (`.admin-layout`, `.admin-sidebar`, `.admin-main`); skip link added; modal focus trapping with `aria-modal`, `aria-label`, `aria-describedby`, focus restoration
+- **Mobile nav toggle**: Header now has hamburger toggle (`nav-toggle`) with ARIA (aria-expanded, aria-controls, aria-label); nav collapses at 480px
+- **Keyboard navigation**: Cookie dialog scroll lock + focus trap; InstallPrompt focus trap + Escape dismiss; admin Modal focus trap + initial focus + focus restoration on close
+- **ARIA improvements**: Cookie dialog `aria-describedby` + `aria-labelledby`; InstallPrompt `role="dialog"` + `aria-label` + `aria-describedby`; admin Modal `role="dialog"` + `aria-modal` + close button `aria-label`
+- **Form accessibility**: LoginPage `aria-required`, `aria-invalid`, `aria-describedby` on inputs; auto-focus first field on error; `useCallback` cleanup
+- **Body overflow prevention**: `box-sizing: border-box` global reset; `max-width: 100%` on all images/media; explicit overflow hidden for cookie dialog and modals
+- **Build**: `vite build` passes (175 modules, 2.05s); server starts OK
 
 ### Key Files Modified This Session
-
 | File | Change |
 |------|--------|
-| `client/src/api/client.js` | Full rewrite: `apiFetch` wrapper with JWT expiry detection, auto-refresh on 401, concurrent request queue, auto-logout event dispatch; `X-Requested-With` header added |
-| `client/src/context/AppContext.jsx` | Token expiry check in `loadInitialState`; `auth:logout` event listener; auto-clears expired tokens on init |
-| `client/src/pages/LoginPage.jsx` | Stores `refreshToken` in localStorage on login |
-| `client/src/pages/RegisterPage.jsx` | Stores `refreshToken` in localStorage on register (2 locations: `onSuccess` helper + inline `handleSubmit`) |
-| `client/vite.config.js` | CSP headers configured on Vite dev server |
-| `client/index.html` | CSP meta tag added for production fallback |
-| `server/src/app.js` | Helmet CSP + referrerPolicy configured; `csrfProtection` middleware added to `/api` routes |
-| `server/src/middleware/csrf.js` | **New** — Content-Type check for mutation endpoints (defense-in-depth CSRF) |
-
-### Threats Mitigated
-
-| Threat | Mitigation | Severity Before | After |
-|--------|-----------|-----------------|-------|
-| Cross-Site Request Forgery (CSRF) | JWT Bearer token (not cookies) + Content-Type check + `X-Requested-With` header | Low | None |
-| Cross-Site Scripting (XSS) — inline script injection | CSP `script-src 'self'` blocks all inline `<script>` tags | Medium | Low |
-| Data exfiltration via `connect-src` | CSP restricts XHR targets to API + Google | Medium | Low |
-| Image-based tracking/pixel injection | CSP `img-src` restricts to known origins | Medium | Low |
-| Token theft — expired token reuse | Auto-refresh + short-lived access tokens (15m) + logout clears state | Medium | Low |
-| Token theft — session replay after logout | Refresh tokens invalidated on use (DB delete + create new) | Medium | Low |
-| Session fixation | New guestId generated on each page load; token cleared on expiry | Low | None |
-| Clickjacking | Helmet default `X-Frame-Options` (DENY) | Medium | Low |
-| MIME-type sniffing | Helmet `X-Content-Type-Options: nosniff` | Low | None |
-| Referrer leakage | `referrerPolicy: strict-origin-when-cross-origin` | Medium | Low |
-
-### Manual Test Checklist
-
-| # | Test | Steps | Expected |
-|---|------|-------|----------|
-| 1 | Login stores refresh token | Login with valid credentials | `localStorage.refreshToken` exists |
-| 2 | Register stores refresh token | Register new account | `localStorage.refreshToken` exists |
-| 3 | API calls include CSRF headers | Inspect any POST request | `Content-Type: application/json`, `X-Requested-With: XMLHttpRequest` |
-| 4 | CSRF blocks wrong Content-Type | POST `application/x-www-form-urlencoded` to `/api/contact` | 400 `Invalid Content-Type` |
-| 5 | Token refresh on 401 | Wait 15m or manually expire token, then make API call | New token in localStorage, request succeeds |
-| 6 | Auto-logout on refresh failure | Clear stored refresh token, then make API call | 401 response, localStorage cleared, redirected |
-| 7 | Token expiry detected at init | Open app with expired token in localStorage | Token cleared, user logged out |
-| 8 | CSP blocks inline scripts | Open DevTools Console — check for CSP violation errors | No CSP errors for legitimate resources |
-| 9 | Google Sign-In works | Click Sign in with Google | Popup opens, auth completes |
-| 10 | Cloudinary images load | Browse products, view product detail | Images load from `res.cloudinary.com` |
-| 11 | Health endpoint | `GET /api/health` | `{ status: "ok", database: "connected" }` |
-| 12 | Refresh endpoint 401 | `POST /api/auth/refresh` with invalid token | `401 Invalid refresh token` |
-
-### Key files modified this session
-- `client/src/pages/MenPage.jsx` — full structural copy of WomenPage
-- `client/src/pages/ForgotPasswordPage.jsx` — new
-- `client/src/pages/ResetPasswordPage.jsx` — new
-- `client/src/pages/VerifyEmailPage.jsx` — new
-- `client/src/pages/AccountPage.jsx` — updated with edit form
-- `client/src/pages/LoginPage.jsx` — wishlist merge on login
-- `client/src/pages/RegisterPage.jsx` — wishlist merge on register
-- `client/src/pages/WishlistPage.jsx` — backend API integration
-- `client/src/components/ProductCard.jsx` — heart API toggle
-- `client/src/context/AppContext.jsx` — SET_WISHLIST, LOGOUT clears wishlist
-- `client/src/api/auth.js` — requestPasswordReset, resetPassword, updateMe
-- `client/src/api/verification.js` — verifyEmail
-- `client/src/api/wishlist.js` — getWishlist, addToWishlist, removeWishlistItem
-- `client/src/App.jsx` — routes for /password_forgotten, /reset-password, /verify-email
-- `server/src/routes/auth.js` — password-reset/request, password-reset/confirm, /me
-- `server/src/routes/verification.js` — POST /verify-email
-- `server/src/services/auth.service.js` — requestPasswordReset, resetPassword
-- `server/src/services/wishlist.service.js` — addItem dedup
-- `server/src/services/verification.service.js` — verifyEmail
-- All Header/Footer/SideMenu components — Spartoo URL→Link migration
+| `client/public/css/responsive_SP-20260612.css` | Safe area variables, prefers-reduced-motion, focus-visible, admin responsive, form responsive, pagination, filters, search, tables, mobile nav toggle, overflow prevention |
+| `client/index.html` | `viewport-fit=cover`, `apple-mobile-web-app-status-bar-style: black-translucent` |
+| `client/src/components/Layout.jsx` | Cookie dialog `aria-describedby`, body scroll lock, `useCallback` for announce, announcer ref, improved skip link |
+| `client/src/components/Header.jsx` | Mobile nav toggle with `aria-expanded`/`aria-controls`, `aria-label` on nav, Escape handler |
+| `client/src/components/InstallPrompt.jsx` | `role="dialog"`, `aria-label`, `aria-describedby`, focus trapping, Escape dismiss, safe area inset |
+| `client/src/admin/components/Modal.jsx` | Focus trapping, `role="dialog"`, `aria-modal`, `aria-label`, initial focus, focus restoration, body scroll lock |
+| `client/src/admin/layouts/AdminLayout.jsx` | Skip link, CSS class names for responsive layout |
+| `client/src/pages/LoginPage.jsx` | `aria-required`, `aria-invalid`, `aria-describedby`, auto-focus on error |
 
 ## Previous sessions summary
 

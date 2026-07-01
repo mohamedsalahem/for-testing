@@ -17,6 +17,7 @@ function generatePhotoLabels(count) {
 
 function productToDTO(product) {
   const images = product.ProductImage || []
+  const variants = product.ProductVariant || []
 
   const firstImage = images.length > 0 ? images[0].url : null
 
@@ -29,7 +30,7 @@ function productToDTO(product) {
     }
   })
 
-  return {
+  const dto = {
     id: product.id,
     name: product.name,
     brandName: product.Brand ? product.Brand.name : null,
@@ -56,7 +57,34 @@ function productToDTO(product) {
       sortOrder: img.sortOrder,
     })),
     ...photos,
+    variants: variants.map(v => ({
+      id: v.id,
+      color: v.color,
+      size: v.size,
+      price: v.price,
+      compareAtPrice: v.compareAtPrice,
+      stock: v.stock,
+      sku: v.sku,
+      images: (v.ProductVariantImage || []).map(vi => ({
+        url: vi.url,
+        alt: vi.alt,
+        sortOrder: vi.sortOrder,
+      })),
+    })),
+    hasVariants: variants.length > 0,
   }
+
+  if (variants.length > 0) {
+    const colors = [...new Set(variants.map(v => v.color).filter(Boolean))]
+    const sizes = [...new Set(variants.map(v => v.size).filter(Boolean))]
+    dto.availableColors = colors
+    dto.availableSizes = sizes
+  } else {
+    dto.availableColors = product.color ? [product.color] : []
+    dto.availableSizes = product.size ? product.size.split(',').map(s => s.trim()).filter(Boolean) : []
+  }
+
+  return dto
 }
 
 function productListToDTO(products, count, page, limit) {

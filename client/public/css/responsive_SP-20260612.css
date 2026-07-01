@@ -319,3 +319,285 @@
 
 body { overflow-x: hidden; width: 100%; }
 #parent { max-width: 100%; overflow-x: hidden; }
+
+/*****************************************************
+*** @SAFE AREA SUPPORT — iPhone notch / Dynamic Island
+*****************************************************/
+
+@supports (padding: env(safe-area-inset-top)) {
+  :root {
+    --sat: env(safe-area-inset-top);
+    --sar: env(safe-area-inset-right);
+    --sab: env(safe-area-inset-bottom);
+    --sal: env(safe-area-inset-left);
+  }
+}
+@supports not (padding: env(safe-area-inset-top)) {
+  :root {
+    --sat: 0px;
+    --sar: 0px;
+    --sab: 0px;
+    --sal: 0px;
+  }
+}
+
+/* Applies to fixed/sticky elements */
+#header, .header_top, .topLine {
+  padding-top: calc(4px + var(--sat, 0px));
+}
+#footer {
+  padding-bottom: calc(10px + var(--sab, 0px));
+}
+.cookies_info {
+  padding-bottom: calc(10px + var(--sab, 0px)) !important;
+}
+div[style*="position: fixed"][style*="bottom"],
+[class*="installPrompt"],
+[class*="toast"] {
+  padding-bottom: calc(8px + var(--sab, 0px)) !important;
+}
+/* Mobile nav safe area */
+@media screen and (max-width: 768px) {
+  #nav {
+    padding-left: calc(4px + var(--sal, 0px));
+    padding-right: calc(4px + var(--sar, 0px));
+  }
+}
+
+/*****************************************************
+*** @PREFERS-REDUCED-MOTION
+*****************************************************/
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*****************************************************
+*** @FOCUS-VISIBLE — Keyboard focus indicator
+*****************************************************/
+
+:focus-visible {
+  outline: 2px solid #ff6255 !important;
+  outline-offset: 2px !important;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/*****************************************************
+*** @ADMIN RESPONSIVE
+*****************************************************/
+
+@media screen and (max-width: 1024px) {
+  .admin-layout { flex-direction: column !important; }
+  .admin-sidebar { width: 100% !important; max-width: 100% !important; flex-direction: row !important; overflow-x: auto !important; }
+  .admin-sidebar nav { flex-direction: row !important; }
+  .admin-main { padding: 16px !important; }
+}
+@media screen and (max-width: 768px) {
+  .admin-main { padding: 12px !important; }
+  .admin-data-table { overflow-x: auto; display: block; }
+  .admin-data-table table { min-width: 600px; }
+  .admin-stat-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .admin-form-field { flex-direction: column !important; }
+  .admin-form-field label { width: 100% !important; }
+}
+@media screen and (max-width: 480px) {
+  .admin-stat-grid { grid-template-columns: 1fr !important; }
+  .admin-form-actions { flex-direction: column !important; }
+  .admin-form-actions button { width: 100% !important; }
+}
+
+/*****************************************************
+*** @FORM RESPONSIVE — Buttons, inputs on small screens
+*****************************************************/
+
+@media screen and (max-width: 480px) {
+  .btn, button.btn, .loginValid .btn {
+    font-size: 0.9em;
+    padding: 0.6em 1.2em;
+    white-space: normal;
+    word-break: break-word;
+  }
+  input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="search"], textarea, select, .inputGrey {
+    font-size: 16px !important; /* Prevents iOS zoom */
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .content_login .loginValid .btn {
+    width: 100%;
+    margin: 0.5em 0 !important;
+  }
+  .panier_product_line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .panier_product_line > div {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .product_quantity_input {
+    max-width: 80px;
+  }
+}
+
+/*****************************************************
+*** @PAGINATION RESPONSIVE
+*****************************************************/
+
+@media screen and (max-width: 480px) {
+  .pagination, .pagination_list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25em;
+  }
+  .pagination a, .pagination span, .pagination_list a {
+    font-size: 0.85em;
+    padding: 0.4em 0.6em;
+  }
+}
+
+/*****************************************************
+*** @FILTER RESPONSIVE
+*****************************************************/
+
+@media screen and (max-width: 768px) {
+  .advancedMenu, .advanced_menu, .advanced_menu_brand, .advanced_menu_brand_content,
+  .advanced_menu_filtre, .advanced_menu_gender, .advanced_menu_size,
+  .advanced_menu_price, .advanced_menu_color, .advanced_menu_tri {
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+  .advanced_menu_brand_search {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .hfilter-item {
+    flex: 1 1 auto;
+    min-width: 40%;
+  }
+  .hfilter-more {
+    width: 100%;
+  }
+}
+@media screen and (max-width: 480px) {
+  .hfilter-item {
+    min-width: 100%;
+  }
+  .filterSection, .filter_block {
+    padding: 0.5em;
+  }
+}
+
+/*****************************************************
+*** @SEARCH RESPONSIVE
+*****************************************************/
+
+@media screen and (max-width: 480px) {
+  .searchSuggestions, [class*="searchSuggestions"] {
+    max-width: 100vw;
+    left: 0 !important;
+    right: 0 !important;
+    border-radius: 0;
+  }
+  .headerSearch .search_input_wrapper input {
+    font-size: 16px !important;
+  }
+}
+
+/*****************************************************
+*** @TABLES RESPONSIVE (orders, admin)
+*****************************************************/
+
+@media screen and (max-width: 768px) {
+  table, .table, [role="table"] {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .orders_table, #ordersList table {
+    min-width: 500px;
+  }
+}
+
+/*****************************************************
+*** @MOBILE NAV TOGGLE
+*****************************************************/
+
+@media screen and (max-width: 480px) {
+  .nav-toggle {
+    display: block !important;
+    background: none;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    position: relative;
+  }
+  .nav-toggle-icon,
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #333;
+    border-radius: 2px;
+    transition: transform 0.2s;
+  }
+  .nav-toggle-icon {
+    position: relative;
+    margin: 6px 0;
+  }
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .nav-toggle-icon::before { top: -7px; }
+  .nav-toggle-icon::after { top: 7px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+    background: transparent;
+  }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+  #onglets {
+    display: none !important;
+  }
+  #onglets[style*="display: flex"] {
+    display: flex !important;
+    flex-direction: column;
+  }
+  #onglets li {
+    min-width: 100% !important;
+  }
+}
+
+/*****************************************************
+*** @MISC OVERFLOW PREVENTION
+*****************************************************/
+
+img, video, iframe, embed, object {
+  max-width: 100%;
+  height: auto;
+}
+#contenu, .contenu, .content {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+}

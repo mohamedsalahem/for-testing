@@ -1,6 +1,7 @@
 const prisma = require('../db/prisma')
 const crypto = require('crypto')
 const notificationService = require('./notification.service')
+const invoiceService = require('./invoice.service')
 const { AppError } = require('../utils/AppError')
 const { createModuleLogger } = require('../utils/logger')
 
@@ -22,12 +23,23 @@ async function getShippingOptions() {
   return shippingOptions
 }
 
-async function createOrder(userId, { shippingAddress, paymentMethod, shippingOption }, idempotencyKey) {
-  if (!shippingAddress || typeof shippingAddress !== 'string' || shippingAddress.trim().length < 5) {
-    throw new AppError('Valid shipping address is required', 400)
-  }
+async function createOrder(userId, { shippingAddress, shippingAddressId, paymentMethod, shippingOption, couponCode, giftCardCode }, idempotencyKey) {
   if (!paymentMethod || typeof paymentMethod !== 'string') {
     throw new AppError('Payment method is required', 400)
+  }
+
+  if (!shippingAddress && shippingAddressId) {
+    const addr = await prisma.address.findFirst({
+      where: { id: shippingAddressId, userId },
+    })
+    if (!addr) {
+      throw new AppError('Shipping address not found', 404)
+    }
+    shippingAddress = `${addr.fullName}, ${addr.street}, ${addr.city}${addr.postcode ? `, ${addr.postcode}` : ''}, ${addr.phone}`
+  }
+
+  if (!shippingAddress || typeof shippingAddress !== 'string' || shippingAddress.trim().length < 5) {
+    throw new AppError('Valid shipping address is required', 400)
   }
 
   const shipping = shippingOptions.find(s => s.id === shippingOption)
@@ -64,7 +76,7 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
 
     const cart = await tx.cart.findUnique({
       where: { id: cartLock.id },
-      select: { id: true, userId: true, subtotal: true, shipping: true, total: true, couponCode: true, discount: true, CartItem: { select: { id: true, cartId: true, productId: true, productName: true, productImage: true, brandName: true, quantity: true, unitPrice: true, size: true, color: true } } },
+      select: { id: true, userId: true, subtotal: true, shipping: true, total: true, couponCode: true, discount: true, CartItem: { select: { id: true, cartId: true, productId: true, variantId: true, productName: true, productImage: true, brandName: true, quantity: true, unitPrice: true, size: true, color: true } } },
     })
 
     if (!cart || cart.CartItem.length === 0 || cart.total === 0) {
@@ -78,6 +90,15 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
         select: { id: true, price: true, isVisible: true, stock: true },
       })
       const productMap = new Map(products.map(p => [p.id, p]))
+      const variantIds = [...new Set(cart.CartItem.filter(i => i.variantId).map(i => i.variantId))]
+      let variantMap = new Map()
+      if (variantIds.length > 0) {
+        const variants = await tx.productVariant.findMany({
+          where: { id: { in: variantIds } },
+          select: { id: true, stock: true, price: true },
+        })
+        variantMap = new Map(variants.map(v => [v.id, v]))
+      }
       for (const item of cart.CartItem) {
         if (!item.productId) {
           throw new AppError('Product in cart is no longer available', 400)
@@ -86,17 +107,52 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
         if (!dbProduct || !dbProduct.isVisible) {
           throw new AppError(`"${item.productName}" is no longer available`, 400)
         }
-        if (Math.abs(Number(dbProduct.price) - Number(item.unitPrice)) > 0.001) {
-          throw new AppError(`Price changed for "${item.productName}". Please review your cart`, 400)
-        }
-        if (dbProduct.stock < item.quantity) {
-          throw new AppError(`Insufficient stock for "${item.productName}". Available: ${dbProduct.stock}, requested: ${item.quantity}`, 400, 'OUT_OF_STOCK')
+        if (item.variantId) {
+          const dbVariant = variantMap.get(item.variantId)
+          if (!dbVariant) {
+            throw new AppError(`Variant for "${item.productName}" is no longer available`, 400)
+          }
+          if (Math.abs(Number(dbVariant.price ?? dbProduct.price) - Number(item.unitPrice)) > 0.001) {
+            throw new AppError(`Price changed for "${item.productName}". Please review your cart`, 400)
+          }
+          if (dbVariant.stock < item.quantity) {
+            throw new AppError(`Insufficient stock for "${item.productName}". Available: ${dbVariant.stock}, requested: ${item.quantity}`, 400, 'OUT_OF_STOCK')
+          }
+        } else {
+          if (Math.abs(Number(dbProduct.price) - Number(item.unitPrice)) > 0.001) {
+            throw new AppError(`Price changed for "${item.productName}". Please review your cart`, 400)
+          }
+          if (dbProduct.stock < item.quantity) {
+            throw new AppError(`Insufficient stock for "${item.productName}". Available: ${dbProduct.stock}, requested: ${item.quantity}`, 400, 'OUT_OF_STOCK')
+          }
         }
       }
     }
 
     const subtotal = cart.subtotal
-    const total = subtotal + shipping.price
+
+    let discount = 0
+    let appliedCoupon = null
+    if (couponCode) {
+      const couponService = require('./coupon.service')
+      appliedCoupon = await couponService.validateCoupon(couponCode)
+      discount = await couponService.applyDiscount(subtotal, appliedCoupon)
+    }
+
+    let totalBeforeGiftCard = subtotal - discount + shipping.price
+    if (totalBeforeGiftCard < 0) totalBeforeGiftCard = 0
+
+    let giftCardApplied = 0
+    let giftCardRemainingBalance = 0
+    if (giftCardCode) {
+      const giftCardService = require('./giftcard.service')
+      const card = await giftCardService.validateGiftCard(giftCardCode)
+      giftCardApplied = Math.min(card.balance, totalBeforeGiftCard)
+      giftCardRemainingBalance = card.balance - giftCardApplied
+    }
+
+    const total = totalBeforeGiftCard - giftCardApplied
+    if (total < 0) total = 0
 
     const order = await tx.order.create({
       data: {
@@ -112,6 +168,7 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
           create: cart.CartItem.map(item => ({
             id: `oi-${Date.now()}-${item.id}`,
             productId: item.productId,
+            variantId: item.variantId || null,
             productName: item.productName,
             productImage: item.productImage,
             brandName: item.brandName,
@@ -125,7 +182,15 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
     })
 
     await Promise.all(cart.CartItem.map(async (item) => {
-      if (item.productId) {
+      if (item.variantId) {
+        const result = await tx.productVariant.updateMany({
+          where: { id: item.variantId, stock: { gte: item.quantity } },
+          data: { stock: { decrement: item.quantity } },
+        })
+        if (result.count === 0) {
+          throw new AppError(`Stock conflict for variant of "${item.productName}". Please retry.`, 409, 'STOCK_CONFLICT')
+        }
+      } else if (item.productId) {
         const result = await tx.product.updateMany({
           where: { id: item.productId, stock: { gte: item.quantity } },
           data: { stock: { decrement: item.quantity } },
@@ -136,11 +201,28 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
       }
     }))
 
+    if (giftCardApplied > 0 && giftCardCode) {
+      await tx.giftCard.update({
+        where: { code: giftCardCode.trim() },
+        data: {
+          balance: giftCardRemainingBalance,
+          isRedeemed: giftCardRemainingBalance <= 0,
+        },
+      })
+    }
+
     await tx.cartItem.deleteMany({ where: { cartId: cart.id } })
     await tx.cart.update({
       where: { id: cart.id },
       data: { subtotal: 0, shipping: 0, total: 0, couponCode: null, discount: 0 },
     })
+
+    const orderPayload = {
+      ...order,
+      discount: Math.round(discount * 100) / 100,
+      giftCardApplied: Math.round(giftCardApplied * 100) / 100,
+      giftCardRemainingBalance: Math.round(giftCardRemainingBalance * 100) / 100,
+    }
 
     await tx.idempotencyRecord.create({
       data: {
@@ -148,22 +230,26 @@ async function createOrder(userId, { shippingAddress, paymentMethod, shippingOpt
         key: effectiveKey,
         userId,
         orderId: order.id,
-        response: JSON.stringify(order),
+        response: JSON.stringify(orderPayload),
       },
     })
 
     await notificationService.sendOrderConfirmationWithTx(tx, { id: userId }, order)
 
-    return { ...order }
+    return orderPayload
+  })
+
+  invoiceService.createInvoice(orderResult.id).catch((err) => {
+    log.error('Failed to auto-create invoice for order ' + orderResult.id + ': ' + err.message)
   })
 
   return orderResult
 }
 
-async function calculate(ident, { shippingOption, couponCode }) {
+async function calculate(ident, { shippingOption, couponCode, giftCardCode }) {
   const cart = await prisma.cart.findFirst({
     where: ident.userId ? { userId: ident.userId } : { guestId: ident.guestId },
-    select: { id: true, subtotal: true, shipping: true, total: true, CartItem: { select: { id: true, productId: true, productName: true, quantity: true, unitPrice: true } } },
+    select: { id: true, subtotal: true, shipping: true, total: true, CartItem: { select: { id: true, productId: true, variantId: true, productName: true, quantity: true, unitPrice: true } } },
   })
 
   if (!cart || cart.CartItem.length === 0) {
@@ -186,14 +272,29 @@ async function calculate(ident, { shippingOption, couponCode }) {
   }
 
   const shippingCost = subtotal >= 50 ? 0 : shipping.price
-  const total = subtotal - discount + shippingCost
+  const totalBeforeGiftCard = Math.max(0, subtotal - discount + shippingCost)
+
+  let giftCard = null
+  let giftCardApplied = 0
+  let giftCardRemainingBalance = 0
+  if (giftCardCode) {
+    const giftCardService = require('./giftcard.service')
+    const card = await giftCardService.validateGiftCard(giftCardCode)
+    giftCardApplied = Math.min(card.balance, totalBeforeGiftCard)
+    giftCardRemainingBalance = card.balance - giftCardApplied
+    giftCard = { code: card.code, balance: card.balance, applied: giftCardApplied, remainingBalance: giftCardRemainingBalance }
+  }
+
+  const total = totalBeforeGiftCard - giftCardApplied
 
   return {
     subtotal: Math.round(subtotal * 100) / 100,
     discount: Math.round(discount * 100) / 100,
     shipping: Math.round(shippingCost * 100) / 100,
     total: Math.round(total * 100) / 100,
+    totalBeforeGiftCard: Math.round(totalBeforeGiftCard * 100) / 100,
     coupon: coupon ? { code: coupon.code, type: coupon.type, value: coupon.value } : null,
+    giftCard,
   }
 }
 

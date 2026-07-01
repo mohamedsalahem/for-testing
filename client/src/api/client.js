@@ -172,10 +172,17 @@ async function apiPut(endpoint, data) {
   });
 }
 
+async function apiPatch(endpoint, data) {
+  return apiFetch(endpoint, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+}
+
 async function apiDelete(endpoint, data) {
   const opts = { method: 'DELETE' };
   if (data) opts.body = JSON.stringify(data);
   return apiFetch(endpoint, opts);
 }
 
-export { apiGet, apiPost, apiPut, apiDelete };
+export { apiGet, apiPost, apiPut, apiPatch, apiDelete };

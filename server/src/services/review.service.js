@@ -57,4 +57,16 @@ async function createReview(userId, productId, { rating, comment }) {
   })
 }
 
-module.exports = { getReviews, createReview, updateReview }
+async function deleteReview(userId, productId) {
+  const existing = await prisma.review.findUnique({
+    where: { userId_productId: { userId, productId } },
+  })
+  if (!existing) {
+    throw new AppError('Review not found', 404)
+  }
+
+  await prisma.review.delete({ where: { id: existing.id } })
+  return { message: 'Review deleted' }
+}
+
+module.exports = { getReviews, createReview, updateReview, deleteReview }
