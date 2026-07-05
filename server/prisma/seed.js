@@ -35,7 +35,7 @@ async function main() {
     'ProductImage','Product','Category','Brand','User','Banner',
     'Influencer','Trend','HomeBrand','Address','Review','RefreshToken',
     'PasswordResetToken','ReturnRequest','Notification','GiftCard',
-    'Coupon','Newsletter','Page','IdempotencyRecord','AuditLog']
+    'Coupon','Newsletter','Page','IdempotencyRecord','AuditLog','NewArrivalBanner']
   for (const t of tables) {
     for (let attempt = 0; attempt < 10; attempt++) {
       try {
@@ -963,6 +963,15 @@ async function main() {
 
   await prisma.page.createMany({ data: pagesData })
   console.log(`  ✓ ${pagesData.length} CMS pages seeded`)
+
+  // ── NewArrivalBanner (category images for new arrivals page) ──
+  const newArrivalBanners = [
+    { id: 'nab-shoes', type: 'shoes', image: '/images/new-shoes.jpg', bgImage: '', sortOrder: 1 },
+    { id: 'nab-clothes', type: 'clothes', image: '/images/new-clothes.jpg', bgImage: '', sortOrder: 2 },
+    { id: 'nab-bags', type: 'bags', image: '/images/new-bags.jpg', bgImage: '', sortOrder: 3 },
+  ]
+  await prisma.newArrivalBanner.createMany({ data: newArrivalBanners })
+  console.log(`  ✓ ${newArrivalBanners.length} new arrival banners seeded`)
 
   console.log('Database seeded successfully!')
 }

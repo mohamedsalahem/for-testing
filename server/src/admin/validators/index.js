@@ -202,6 +202,12 @@ const updateHomeBrandSchema = z.object({
   sortOrder: z.number().int().min(0).optional(),
 })
 
+const updateNewArrivalBannerSchema = z.object({
+  image: z.string().max(500).optional(),
+  bgImage: z.string().max(500).optional(),
+  sortOrder: z.number().int().min(0).optional(),
+})
+
 const createGiftCardSchema = z.object({
   code: z.string().min(1).max(100),
   balance: z.number().positive().max(999999),
@@ -283,6 +289,7 @@ module.exports = { validate,
   updateHomeBrandSchema,
   createGiftCardSchema,
   updateGiftCardSchema,
+  updateNewArrivalBannerSchema,
   updateReturnStatusSchema,
   updateUserSchema,
   createNotificationSchema,

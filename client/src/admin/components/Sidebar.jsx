@@ -19,6 +19,7 @@ const navItems = [
   { label: 'Home Brands', path: '/admin/home-brands' },
   { label: 'Newsletter', path: '/admin/newsletters' },
   { label: 'Sponsors', path: '/admin/sponsors' },
+  { label: 'New Arrival Banners', path: '/admin/new-arrival-banners' },
   { label: 'Returns', path: '/admin/returns' },
   { label: 'Notifications', path: '/admin/notifications' },
   { label: 'Audit Logs', path: '/admin/audit-logs' },

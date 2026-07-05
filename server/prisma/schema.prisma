@@ -460,6 +460,17 @@ model Sponsor {
   createdAt   DateTime @default(now())
 }
 
+model NewArrivalBanner {
+  id        String   @id
+  type      String   @unique  // "shoes", "clothes", "bags"
+  image     String?
+  link      String?
+  bgImage   String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model AuditLog {
   id        String   @id
   userId    String?

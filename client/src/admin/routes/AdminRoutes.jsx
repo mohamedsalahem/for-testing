@@ -23,6 +23,7 @@ import SponsorsPage from '../pages/SponsorsPage'
 import ReturnsPage from '../pages/ReturnsPage'
 import NotificationsPage from '../pages/NotificationsPage'
 import AuditLogsPage from '../pages/AuditLogsPage'
+import NewArrivalBannersPage from '../pages/NewArrivalBannersPage'
 import InvoicesPage from '../pages/InvoicesPage'
 import InvoiceDetailPage from '../pages/InvoiceDetailPage'
 
@@ -61,6 +62,7 @@ export default function AdminRoutes() {
         <Route path="returns" element={<ProtectedLayout><ReturnsPage /></ProtectedLayout>} />
         <Route path="notifications" element={<ProtectedLayout><NotificationsPage /></ProtectedLayout>} />
         <Route path="audit-logs" element={<ProtectedLayout><AuditLogsPage /></ProtectedLayout>} />
+        <Route path="new-arrival-banners" element={<ProtectedLayout><NewArrivalBannersPage /></ProtectedLayout>} />
         <Route path="invoices" element={<ProtectedLayout><InvoicesPage /></ProtectedLayout>} />
         <Route path="invoices/:id" element={<ProtectedLayout><InvoiceDetailPage /></ProtectedLayout>} />
         <Route path="*" element={<Navigate to="/admin" replace />} />

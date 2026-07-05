@@ -285,6 +285,14 @@ async function deleteHomeBrand(id) {
   return { message: 'Home brand deleted' }
 }
 
+async function getNewArrivalBanners() {
+  return prisma.newArrivalBanner.findMany({ orderBy: { sortOrder: 'asc' } })
+}
+
+async function updateNewArrivalBanner(type, data) {
+  return prisma.newArrivalBanner.update({ where: { type }, data })
+}
+
 async function getNewsletters({ page = 1, limit = 50 } = {}) {
   page = Math.max(1, parseInt(page) || 1)
   limit = Math.min(200, Math.max(1, parseInt(limit) || 50))
@@ -421,5 +429,6 @@ module.exports = {
   getSponsors, deleteSponsor,
   getReturnRequests, updateReturnStatus,
   getNotifications, createNotification, deleteNotification,
+  getNewArrivalBanners, updateNewArrivalBanner,
   getAuditLogs, getDashboardStats,
 }

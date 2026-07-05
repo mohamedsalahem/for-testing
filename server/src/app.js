@@ -181,6 +181,7 @@ const menuRoutes = require('./routes/menu');
 const footerRoutes = require('./routes/footer');
 const notificationRoutes = require('./notification/routes/notification.routes');
 const invoiceRoutes = require('./routes/invoice');
+const newArrivalBannerRoutes = require('./routes/newArrivalBanner');
 const prisma = require('./db/prisma');
 
 app.use('/api/auth', authLimiter);
@@ -220,6 +221,7 @@ app.use('/api/footer', cacheStatic, footerRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/invoices', invoiceRoutes);
 app.use('/api', uploadRoutes);
+app.use('/api/new-arrival-banners', cacheStatic, newArrivalBannerRoutes);
 app.use('/', sitemapRoutes);
 
 app.get('/api/health', async (req, res) => {

@@ -55,6 +55,9 @@ export const deleteNotification = (id) => apiDelete(`/notifications/${id}`)
 
 export const getAuditLogs = (params) => apiGet('/audit-logs', params)
 
+export const getNewArrivalBanners = () => apiGet('/new-arrival-banners')
+export const updateNewArrivalBanner = (type, data) => apiPut(`/new-arrival-banners/${type}`, data)
+
 export const uploadImage = (file) => {
   const token = localStorage.getItem('admin_token')
   const formData = new FormData()

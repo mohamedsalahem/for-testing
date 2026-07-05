@@ -112,6 +112,9 @@ router.get('/notifications', adminAuth, mgmtCtrl.listNotifications)
 router.post('/notifications', adminAuth, sanitizeInput, V.validate(V.createNotificationSchema), mgmtCtrl.createNotification)
 router.delete('/notifications/:id', adminAuth, mgmtCtrl.deleteNotification)
 
+router.get('/new-arrival-banners', adminAuth, mgmtCtrl.listNewArrivalBanners)
+router.put('/new-arrival-banners/:type', adminAuth, V.validate(V.updateNewArrivalBannerSchema), mgmtCtrl.updateNewArrivalBanner)
+
 router.get('/audit-logs', adminAuth, mgmtCtrl.listAuditLogs)
 
 const invoicesCtrl = require('../controllers/invoices.admin.controller')

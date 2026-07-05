@@ -354,8 +354,7 @@ function Header() {
         >
           <span className="nav-toggle-icon"></span>
         </button>
-        <ul id="onglets" style={mobileNavOpen ? { display: 'flex' } : undefined}>
-          <div style={{ width: 'calc((100% - 1200px)/2)' }}></div>
+        <ul id="onglets" style={mobileNavOpen ? { display: 'flex' } : { justifyContent: 'center', gap: '2rem' }}>
           {menuData && menuData.tabs.map(tab => renderTab(tab))}
         </ul>
       </nav>

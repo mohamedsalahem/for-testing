@@ -476,6 +476,28 @@ async function deleteNotification(req, res) {
   }
 }
 
+async function listNewArrivalBanners(req, res) {
+  try {
+    const banners = await adminService.getNewArrivalBanners()
+    res.json({ banners })
+  } catch (err) {
+    req.log.error('Error listing new arrival banners: ' + err.message)
+    res.status(500).json({ error: 'Failed to load banners' })
+  }
+}
+
+async function updateNewArrivalBanner(req, res) {
+  try {
+    const banner = await adminService.updateNewArrivalBanner(req.params.type, req.body)
+    auditService.log(req.admin?.id, 'UPDATE', 'NewArrivalBanner', banner.id, { type: banner.type }, req.ip).catch(() => {})
+    res.json(banner)
+  } catch (err) {
+    if (err.code === 'P2025') return res.status(404).json({ error: 'Banner not found' })
+    req.log.error('Error updating new arrival banner: ' + err.message)
+    res.status(500).json({ error: 'Failed to update banner' })
+  }
+}
+
 async function listAuditLogs(req, res) {
   try {
     const result = await adminService.getAuditLogs(req.query)
@@ -509,5 +531,6 @@ module.exports = {
   listSponsors, deleteSponsor,
   listReturnRequests, updateReturnStatus,
   listNotifications, createNotification, deleteNotification,
+  listNewArrivalBanners, updateNewArrivalBanner,
   listAuditLogs, getDashboardStats,
 }
