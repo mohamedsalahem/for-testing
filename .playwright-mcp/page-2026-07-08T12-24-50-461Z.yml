@@ -1,0 +1,3277 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#skip-link-anchor"
+  - generic [ref=e4]:
+    - generic [ref=e6] [cursor=pointer]: 
+    - img "Spartoo" [ref=e7]
+    - generic [ref=e8]: Do you reside in the United Kingdom?
+    - generic [ref=e9]: Receive your delivery in the United Kingdom by clicking below.
+    - link "visit www.spartoo.co.uk" [ref=e11] [cursor=pointer]:
+      - /url: https://www.spartoo.co.uk/index.php?
+      - img "visit www.spartoo.co.uk" [ref=e12]
+    - generic [ref=e13]: If not, choose another option below
+    - combobox [ref=e14]:
+      - option "Delivery country - Language - Currency" [selected]
+      - option "Afghanistan - English - USD"
+      - option "Albania - English - EUR"
+      - option "Albania - English - USD"
+      - option "Algeria - English - USD"
+      - option "Algérie - Français - EUR"
+      - option "American Samoa - English - USD"
+      - option "Andorra - Français - EUR"
+      - option "Andorra - Español - EUR"
+      - option "Andorra - English - EUR"
+      - option "Angola - Português - EUR"
+      - option "Angola - English - USD"
+      - option "Anguilla - English - USD"
+      - option "Antigua and Barbuda - English - USD"
+      - option "Argentina - Español - EUR"
+      - option "Argentina - English - USD"
+      - option "Armenia - English - USD"
+      - option "Aruba - Nederlands - EUR"
+      - option "Aruba - English - USD"
+      - option "Australia - English - USD"
+      - option "Azerbaijan - English - USD"
+      - option "Bahamas - English - USD"
+      - option "Bahrain - English - USD"
+      - option "Bangladesh - English - USD"
+      - option "Barbados - English - USD"
+      - option "Belarus - English - EUR"
+      - option "Belarus - English - USD"
+      - option "België - Nederlands - EUR"
+      - option "België - Nederlands - EUR"
+      - option "Belgique - Français - EUR"
+      - option "Belize - English - USD"
+      - option "Benin - Français - EUR"
+      - option "Benin - English - USD"
+      - option "Bermuda - English - USD"
+      - option "Bhutan - English - USD"
+      - option "Bolivia - Español - EUR"
+      - option "Bolivia - English - USD"
+      - option "Bonaire - Nederlands - EUR"
+      - option "Bonaire - English - USD"
+      - option "Bosna i Hercegovina - English - EUR"
+      - option "Bosna i Hercegovina - English - USD"
+      - option "Botswana - English - USD"
+      - option "Brasil - Português - EUR"
+      - option "Brazil - English - USD"
+      - option "Brunei Darussalam - English - USD"
+      - option "Bulgaria - English - EUR"
+      - option "Burkina Faso - Français - EUR"
+      - option "Burkina Faso - English - USD"
+      - option "Burundi - Français - EUR"
+      - option "Burundi - English - USD"
+      - option "Cabo Verde - Português - EUR"
+      - option "Cambodia - English - USD"
+      - option "Cameroon - English - USD"
+      - option "Cameroun - Français - EUR"
+      - option "Canada - Français - EUR"
+      - option "Canada - English - USD"
+      - option "Cape Verde - English - USD"
+      - option "Cayman Islands - English - USD"
+      - option "Central African Republic - English - USD"
+      - option "Česká Republika - České - CZK"
+      - option "Ceuta y Melilla - Español - EUR"
+      - option "Chad - English - USD"
+      - option "Chile - Español - EUR"
+      - option "Chile - English - USD"
+      - option "Colombia - Español - EUR"
+      - option "Colombia - English - USD"
+      - option "Comores - Français - EUR"
+      - option "Comoros - English - USD"
+      - option "Congo - Français - EUR"
+      - option "Congo - English - USD"
+      - option "Congo the democratic republic of the - English - USD"
+      - option "Cook Islands - English - USD"
+      - option "Costa Rica - Español - EUR"
+      - option "Costa Rica - English - USD"
+      - option "Cote D'Ivoire - Français - EUR"
+      - option "Cote D'Ivoire - English - USD"
+      - option "Croatia - Hrvatski - EUR"
+      - option "Cuba - Español - EUR"
+      - option "Cuba - English - USD"
+      - option "Curaçao - Nederlands - EUR"
+      - option "Curaçao - English - USD"
+      - option "Cyprus - English - EUR"
+      - option "Denmark - Dansk - DKK"
+      - option "Deutschland - Deutsch - EUR"
+      - option "Djibouti - Français - EUR"
+      - option "Djibouti - English - USD"
+      - option "Dominica - English - USD"
+      - option "Dominican Republic - English - USD"
+      - option "Ecuador - Español - EUR"
+      - option "Ecuador - English - USD"
+      - option "Egypt - English - USD"
+      - option "El Salvador - Español - EUR"
+      - option "El Salvador - English - USD"
+      - option "Equatorial Guinea - English - USD"
+      - option "Eritrea - English - USD"
+      - option "España - Español - EUR"
+      - option "Estonia - English - EUR"
+      - option "Ethiopia - English - USD"
+      - option "Faroe Islands - English - USD"
+      - option "Færøerne - Dansk - DKK"
+      - option "Fiji - English - USD"
+      - option "France - Français - EUR"
+      - option "Gabon - Français - EUR"
+      - option "Gabon - English - USD"
+      - option "Gambia - English - USD"
+      - option "Georgia - English - USD"
+      - option "Ghana - English - USD"
+      - option "Gibraltar - English - USD"
+      - option "Greenland - English - USD"
+      - option "Grenada - English - USD"
+      - option "Grønland - Dansk - DKK"
+      - option "Guadeloupe - Français - EUR"
+      - option "Guatemala - Español - EUR"
+      - option "Guatemala - English - USD"
+      - option "Guiné Equatorial - Português - EUR"
+      - option "Guiné-Bissau - Português - EUR"
+      - option "Guinea - English - USD"
+      - option "Guinea Ecuatorial - Español - EUR"
+      - option "Guinea-bissau - English - USD"
+      - option "Guinée - Français - EUR"
+      - option "Guinée équatoriale - Français - EUR"
+      - option "Guyana - English - USD"
+      - option "Guyane - Français - EUR"
+      - option "Haïti - Français - EUR"
+      - option "Haiti - English - USD"
+      - option "Honduras - Español - EUR"
+      - option "Honduras - English - USD"
+      - option "Hong Kong - English - USD"
+      - option "Hungary - Magyar - HUF"
+      - option "Iceland - English - EUR"
+      - option "Iceland - English - USD"
+      - option "India - English - USD"
+      - option "Indonesia - English - USD"
+      - option "Iraq - English - USD"
+      - option "Ireland - English - EUR"
+      - option "Islas Canarias - Español - EUR"
+      - option "Italia - Italiano - EUR"
+      - option "Jamaica - English - USD"
+      - option "Japan - English - USD"
+      - option "Jordan - English - USD"
+      - option "Kazakhstan - English - USD"
+      - option "Kenya - English - USD"
+      - option "Kiribati - English - USD"
+      - option "Korea, Republic of - English - USD"
+      - option "Kosovo - English - EUR"
+      - option "Kosovo - English - USD"
+      - option "Kuwait - English - USD"
+      - option "Kyrgyzstan - English - USD"
+      - option "Lao People's Democratic Republic - English - USD"
+      - option "Latvia - English - EUR"
+      - option "Lebanon - English - USD"
+      - option "Les Iles Wallis et Futuna - Français - EUR"
+      - option "Lesotho - English - USD"
+      - option "Liban - Français - EUR"
+      - option "Liberia - English - USD"
+      - option "Libyan Arab Jamahiriya - English - USD"
+      - option "Liechtenstein - Deutsch - EUR"
+      - option "Lithuania - English - EUR"
+      - option "Luxembourg - Français - EUR"
+      - option "Macau - Português - EUR"
+      - option "Macau - English - USD"
+      - option "Macedonia - English - EUR"
+      - option "Macedonia - English - USD"
+      - option "Madagascar - Français - EUR"
+      - option "Madagascar - English - USD"
+      - option "Malawi - English - USD"
+      - option "Malaysia - English - USD"
+      - option "Maldives - English - USD"
+      - option "Mali - Français - EUR"
+      - option "Mali - English - USD"
+      - option "Malta - English - EUR"
+      - option "Maroc - Français - EUR"
+      - option "Martinique - Français - EUR"
+      - option "Maurice - Français - EUR"
+      - option "Mauritania - English - USD"
+      - option "Mauritanie - Français - EUR"
+      - option "Mayotte - Français - EUR"
+      - option "Mexico - Español - EUR"
+      - option "Mexico - English - USD"
+      - option "Moldova - English - EUR"
+      - option "Moldova - English - USD"
+      - option "Mongolia - English - USD"
+      - option "Montenegro - English - EUR"
+      - option "Montenegro - English - USD"
+      - option "Morocco - English - USD"
+      - option "Myanmar - English - USD"
+      - option "Namibia - English - USD"
+      - option "Nederland - Nederlands - EUR"
+      - option "Nepal - English - USD"
+      - option "New Zealand - English - USD"
+      - option "Nicaragua - Español - EUR"
+      - option "Nicaragua - English - USD"
+      - option "Niger - Français - EUR"
+      - option "Niger - English - USD"
+      - option "Nigeria - English - USD"
+      - option "Norge - Svenska - SEK"
+      - option "Norway - English - EUR"
+      - option "Norway - English - USD"
+      - option "Nouvelle Calédonie - Français - EUR"
+      - option "Oman - English - USD"
+      - option "Österreich - Deutsch - EUR"
+      - option "Pakistan - English - USD"
+      - option "Panamá - Español - EUR"
+      - option "Panama - English - USD"
+      - option "Papua New Guinea - English - USD"
+      - option "Paraguay - Español - EUR"
+      - option "Paraguay - English - USD"
+      - option "Perú - Español - EUR"
+      - option "Peru - English - USD"
+      - option "Philippines - English - USD"
+      - option "Polska - polski - PLN"
+      - option "Polynésie Française - Français - EUR"
+      - option "Portugal - Português - EUR"
+      - option "Puerto Rico - Español - EUR"
+      - option "Puerto Rico - English - USD"
+      - option "Qatar - English - USD"
+      - option "República Dominicana - Español - EUR"
+      - option "République centrafricaine - Français - EUR"
+      - option "République démocratique du Congo - Français - EUR"
+      - option "Réunion - Français - EUR"
+      - option "Romania - Romana - RON"
+      - option "Russian Federation - English - EUR"
+      - option "Russian Federation - English - USD"
+      - option "Rwanda - Français - EUR"
+      - option "Rwanda - English - USD"
+      - option "Saint Kitts and Nevis - English - USD"
+      - option "Saint Lucia - English - USD"
+      - option "Saint Vincent and the Grenadines - English - USD"
+      - option "Saint-Barthélemy - Français - EUR"
+      - option "Saint-Martin - Français - EUR"
+      - option "San Marino - Italiano - EUR"
+      - option "Sao Tome and Principe - English - USD"
+      - option "São Tomé e Príncipe - Português - EUR"
+      - option "Saudi Arabia - English - USD"
+      - option "Schweiz - Deutsch - CHF"
+      - option "Sénégal - Français - EUR"
+      - option "Senegal - English - USD"
+      - option "Serbia - English - EUR"
+      - option "Serbia - English - USD"
+      - option "Seychelles - Français - EUR"
+      - option "Seychelles - English - USD"
+      - option "Sierra Leone - English - USD"
+      - option "Singapore - English - USD"
+      - option "Sint Maarten - Nederlands - EUR"
+      - option "Slovenia - Slovenski - EUR"
+      - option "Slovensko - Slovenčina - EUR"
+      - option "Solomon Islands - English - USD"
+      - option "South Africa - English - USD"
+      - option "Sri Lanka - English - USD"
+      - option "St. Pierre et Miquelon - Français - EUR"
+      - option "Sudan - English - USD"
+      - option "Suisse - Français - CHF"
+      - option "Suomi - Suomi - EUR"
+      - option "Suriname - Nederlands - EUR"
+      - option "Suriname - English - USD"
+      - option "Sverige - Svenska - SEK"
+      - option "Svizzera - Italiano - CHF"
+      - option "Swaziland - English - USD"
+      - option "Taiwan - English - USD"
+      - option "Tajikistan - English - USD"
+      - option "Tanzania, United Republic of - English - USD"
+      - option "Tchad - Français - EUR"
+      - option "Terres australes françaises - Français - EUR"
+      - option "Thailand - English - USD"
+      - option "Togo - Français - EUR"
+      - option "Togo - English - USD"
+      - option "Tonga - English - USD"
+      - option "Trinidad and Tobago - English - USD"
+      - option "Tunisia - English - USD"
+      - option "Tunisie - Français - EUR"
+      - option "Turkey - English - EUR"
+      - option "Turkmenistan - English - USD"
+      - option "Uganda - English - USD"
+      - option "Ukraine - English - EUR"
+      - option "Ukraine - English - USD"
+      - option "United Arab Emirates - English - USD"
+      - option "United Kingdom - English - GBP"
+      - option "United States - English - USD"
+      - option "Uruguay - Español - EUR"
+      - option "Uruguay - English - USD"
+      - option "Uzbekistan - English - USD"
+      - option "Vanuatu - Français - EUR"
+      - option "Vanuatu - English - USD"
+      - option "Vaticano - Italiano - EUR"
+      - option "Venezuela - Español - EUR"
+      - option "Venezuela - English - USD"
+      - option "Vietnam - English - USD"
+      - option "Virgin Islands (British) - English - USD"
+      - option "Yemen - English - USD"
+      - option "Zambia - English - USD"
+      - option "Zhong Guo - 中文 - CNY"
+      - option "Zimbabwe - English - USD"
+      - option "Ελλάδα - Ελληνικά - EUR"
+      - option "Κύπρος - Ελληνικά - EUR"
+    - button "Ok" [ref=e15] [cursor=pointer]
+    - generic [ref=e16]: If you have any questions about an order, return or email, please contact our customer service at 02033 182709 or send us an e-mail to contact@[SITE_NAME]
+  - generic [ref=e18]:
+    - generic [ref=e19]: Manage your cookies preferences
+    - generic [ref=e20]: Spartoo uses cookies that are strictly necessary for the operation of the website, as well as for the personalization of content and traffic analysis. Our partners use cookies to display personalized advertising based on your browsing and profile. If you click on "Accept all and close" below, you can change your preferences at any time through your customer account. If you click on "refuse all", only cookies strictly necessary for the operation of the site will be used.
+    - generic [ref=e21]:
+      - button "Refuse all" [ref=e22] [cursor=pointer]
+      - button "Accept all and close" [ref=e23] [cursor=pointer]
+  - generic [ref=e24]:
+    - banner [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - text: Customer service
+          - link "0044 203 318 3120" [ref=e28]:
+            - /url: tel:0044 203 318 3120
+        - link "Order tracking" [ref=e29] [cursor=pointer]:
+          - /url: https://www.spartoo.eu/account?commande=1
+        - link "Returns" [ref=e30] [cursor=pointer]:
+          - /url: javascript:faq_popup('retour');
+        - link "Help & Contact" [ref=e31] [cursor=pointer]:
+          - /url: help.php
+      - generic [ref=e32]:
+        - link "Spartoo" [ref=e33] [cursor=pointer]:
+          - /url: /
+          - img "Spartoo" [ref=e34]
+        - generic [ref=e35]:
+          - textbox "Search for a product, brand, reference" [ref=e36]
+          - button "Search" [ref=e37]:
+            - generic [ref=e38]: 
+        - generic [ref=e39]:
+          - link " My account" [ref=e41] [cursor=pointer]:
+            - /url: https://www.spartoo.eu/account
+            - generic [ref=e42]: 
+            - text: My account
+          - link " My Favourites" [ref=e44] [cursor=pointer]:
+            - /url: https://www.spartoo.eu/wishList_sp.php
+            - generic [ref=e45]: 
+            - text: My Favourites
+          - link " Shopping bag" [ref=e47] [cursor=pointer]:
+            - /url: shoppingbag.php
+            - generic [ref=e48]: 
+            - text: Shopping bag
+    - navigation [ref=e49]:
+      - list [ref=e50]:
+        - listitem [ref=e51]:
+          - link "New arrivals" [ref=e52] [cursor=pointer]:
+            - /url: new-arrivals.php
+          - generic:
+            - generic [ref=e53]:
+              - link "Women" [ref=e55] [cursor=pointer]:
+                - /url: new-arrivals-women.php
+              - link "Spring / Summer Collection" [ref=e58] [cursor=pointer]:
+                - /url: new-arrivals-women.php
+              - link "New shoe collection" [ref=e59] [cursor=pointer]:
+                - /url: new-arrivals-women-shoes.php
+              - link "New clothing collection" [ref=e60] [cursor=pointer]:
+                - /url: new-arrivals-women-clothes.php
+              - link "New bag collection" [ref=e61] [cursor=pointer]:
+                - /url: new-arrivals-women-bags.php
+              - link "This weeks new arrivals" [ref=e62] [cursor=pointer]:
+                - /url: new-this-week-women.php
+              - link "This Months New Arrivals" [ref=e63] [cursor=pointer]:
+                - /url: new-this-month-women.php
+              - generic [ref=e64]:
+                - link "New arrivals this season" [ref=e65] [cursor=pointer]:
+                  - /url: new-arrivals-women.php
+                - generic [ref=e66]: 
+            - generic [ref=e67]:
+              - link "Men" [ref=e69] [cursor=pointer]:
+                - /url: new-arrivals-men.php
+              - link "Spring / Summer Collection" [ref=e72] [cursor=pointer]:
+                - /url: new-arrivals-men.php
+              - link "New shoe collection" [ref=e73] [cursor=pointer]:
+                - /url: new-arrivals-men-shoes.php
+              - link "New clothing collection" [ref=e74] [cursor=pointer]:
+                - /url: new-arrivals-men-clothes.php
+              - link "New bag collection" [ref=e75] [cursor=pointer]:
+                - /url: new-arrivals-men-bags.php
+              - link "This weeks new arrivals" [ref=e76] [cursor=pointer]:
+                - /url: new-this-week-men.php
+              - link "This Months New Arrivals" [ref=e77] [cursor=pointer]:
+                - /url: new-this-month-men.php
+              - generic [ref=e78]:
+                - link "New arrivals this season" [ref=e79] [cursor=pointer]:
+                  - /url: new-arrivals-men.php
+                - generic [ref=e80]: 
+            - generic [ref=e81]:
+              - link "Children" [ref=e83] [cursor=pointer]:
+                - /url: new-arrivals-children.php
+              - link "Spring / Summer Collection" [ref=e86] [cursor=pointer]:
+                - /url: new-arrivals-children.php
+              - link "New shoe collection" [ref=e87] [cursor=pointer]:
+                - /url: new-arrivals-children-shoes.php
+              - link "New clothing collection" [ref=e88] [cursor=pointer]:
+                - /url: new-arrivals-children-clothes.php
+              - link "New bag collection" [ref=e89] [cursor=pointer]:
+                - /url: new-arrivals-children-bags.php
+              - link "This weeks new arrivals" [ref=e90] [cursor=pointer]:
+                - /url: new-this-week-children.php
+              - link "This Months New Arrivals" [ref=e91] [cursor=pointer]:
+                - /url: new-this-month-children.php
+              - generic [ref=e92]:
+                - link "New arrivals this season" [ref=e93] [cursor=pointer]:
+                  - /url: new-arrivals-children.php
+                - generic [ref=e94]: 
+            - generic [ref=e95]:
+              - link "Luxury" [ref=e97] [cursor=pointer]:
+                - /url: luxury.php?classement=NEW_PRODUCTS
+              - link "Spring / Summer Collection" [ref=e100] [cursor=pointer]:
+                - /url: luxury.php?classement=NEW_PRODUCTS
+              - link "New shoe collection" [ref=e101] [cursor=pointer]:
+                - /url: luxury-shoes.php?classement=NEW_PRODUCTS
+              - link "New clothing collection" [ref=e102] [cursor=pointer]:
+                - /url: luxury-clothes.php?classement=NEW_PRODUCTS
+              - link "New bag collection" [ref=e103] [cursor=pointer]:
+                - /url: luxury-bags.php?classement=NEW_PRODUCTS
+              - generic [ref=e104]:
+                - link "New arrivals this season" [ref=e105] [cursor=pointer]:
+                  - /url: luxury.php?classement=NEW_PRODUCTS
+                - generic [ref=e106]: 
+            - generic [ref=e107]:
+              - link "Inspirations Women" [ref=e109] [cursor=pointer]:
+                - /url: trends-fashion.php?filterGender=f
+              - link "Under the sea" [ref=e110] [cursor=pointer]:
+                - /url: trends-fashion.php?tendance_id=33318
+              - link "Sportswear" [ref=e111] [cursor=pointer]:
+                - /url: trends-fashion.php?tendance_id=33270
+              - link "Sporty spirit" [ref=e112] [cursor=pointer]:
+                - /url: trends-fashion.php?tendance_id=33222
+              - link "Summer fashion" [ref=e113] [cursor=pointer]:
+                - /url: trends-fashion.php?tendance_id=33174
+              - link "Inspirations Men" [ref=e115] [cursor=pointer]:
+                - /url: trends-fashion.php?filterGender=h
+              - link "Vacation mode activated" [ref=e116] [cursor=pointer]:
+                - /url: trends-fashion.php?tendance_id=33342
+              - link "Sporty look" [ref=e117] [cursor=pointer]:
+                - /url: trends-fashion.php?tendance_id=33294
+              - link "Athleisure" [ref=e118] [cursor=pointer]:
+                - /url: trends-fashion.php?tendance_id=33246
+              - link "Colormania" [ref=e119] [cursor=pointer]:
+                - /url: trends-fashion.php?tendance_id=33198
+              - link "Give the gift of fashion Gift card" [ref=e120] [cursor=pointer]:
+                - /url: service_cadeau.php
+                - img "Give the gift of fashion" [ref=e121]
+                - text: Gift card
+        - listitem [ref=e122]:
+          - link "Women" [ref=e123] [cursor=pointer]:
+            - /url: women.php
+          - generic:
+            - generic [ref=e124]:
+              - link "Women's Shoes" [ref=e126] [cursor=pointer]:
+                - /url: shoes-women.php
+              - link " Trainers" [ref=e127] [cursor=pointer]:
+                - /url: Trainers-women-st-10217-10157-0.php
+                - generic [ref=e128]: 
+                - text: Trainers
+              - link " Sandals" [ref=e129] [cursor=pointer]:
+                - /url: Sandals-women-st-10217-10148-0.php
+                - generic [ref=e130]: 
+                - text: Sandals
+              - link " Flip-flops / Slides" [ref=e131] [cursor=pointer]:
+                - /url: Flip-flops-Slides-women-st-10217-10155-0.php
+                - generic [ref=e132]: 
+                - text: Flip-flops / Slides
+              - link " Mules / Clogs" [ref=e133] [cursor=pointer]:
+                - /url: Mules-Clogs-women-st-10217-10139-0.php
+                - generic [ref=e134]: 
+                - text: Mules / Clogs
+              - link " Ankle boots / Boots" [ref=e135] [cursor=pointer]:
+                - /url: Ankle-boots-women-st-10217-10127-0.php
+                - generic [ref=e136]: 
+                - text: Ankle boots / Boots
+              - link " Loafers & Boat shoes" [ref=e137] [cursor=pointer]:
+                - /url: Loafers-et-Boat-shoes-women-st-10217-10129-0.php
+                - generic [ref=e138]: 
+                - text: Loafers & Boat shoes
+              - link " Flat shoes" [ref=e139] [cursor=pointer]:
+                - /url: Flat-shoes-women-st-10217-10119-0.php
+                - generic [ref=e140]: 
+                - text: Flat shoes
+              - link " Boots" [ref=e141] [cursor=pointer]:
+                - /url: Boots-women-st-10217-10124-0.php
+                - generic [ref=e142]: 
+                - text: Boots
+              - link " Court shoes" [ref=e143] [cursor=pointer]:
+                - /url: Court-shoes-women-st-10217-10134-0.php
+                - generic [ref=e144]: 
+                - text: Court shoes
+              - link " Sports shoes" [ref=e145] [cursor=pointer]:
+                - /url: Sports-shoes-women-st-10217-10005-0.php
+                - generic [ref=e146]: 
+                - text: Sports shoes
+              - link " Espadrilles" [ref=e147] [cursor=pointer]:
+                - /url: Espadrilles-women-st-10217-10135-0.php
+                - generic [ref=e148]: 
+                - text: Espadrilles
+              - link " Derby shoes & Brogue shoes" [ref=e149] [cursor=pointer]:
+                - /url: Derby-shoes-et-Brogue-shoes-women-st-10217-10156-0.php
+                - generic [ref=e150]: 
+                - text: Derby shoes & Brogue shoes
+              - link "All women's shoes " [ref=e152] [cursor=pointer]:
+                - /url: shoes-women.php
+                - text: All women's shoes
+                - generic [ref=e153]: 
+            - generic [ref=e154]:
+              - link "Women's clothes" [ref=e156] [cursor=pointer]:
+                - /url: clothing-women.php
+              - link " Joggers & Tracksuits" [ref=e157] [cursor=pointer]:
+                - /url: Joggers-ET-Tracksuits-women-st-10617-10997-0.php
+                - generic [ref=e158]: 
+                - text: Joggers & Tracksuits
+              - link " Swimwear" [ref=e159] [cursor=pointer]:
+                - /url: Swimwear-women-st-10617-10193-0.php
+                - generic [ref=e160]: 
+                - text: Swimwear
+              - link " Coats" [ref=e161] [cursor=pointer]:
+                - /url: Coats-women-st-10617-10168-0.php
+                - generic [ref=e162]: 
+                - text: Coats
+              - link " Dresses" [ref=e163] [cursor=pointer]:
+                - /url: Dresses-women-st-10617-10515-0.php
+                - generic [ref=e164]: 
+                - text: Dresses
+              - link " Jackets" [ref=e165] [cursor=pointer]:
+                - /url: Jackets-women-st-10617-10174-0.php
+                - generic [ref=e166]: 
+                - text: Jackets
+              - link " T-shirts & Polo shirts" [ref=e167] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-women-st-10617-10170-0.php
+                - generic [ref=e168]: 
+                - text: T-shirts & Polo shirts
+              - link " Jeans" [ref=e169] [cursor=pointer]:
+                - /url: Jeans-women-st-10617-10176-0.php
+                - generic [ref=e170]: 
+                - text: Jeans
+              - link " Fleece" [ref=e171] [cursor=pointer]:
+                - /url: Fleece-women-st-10617-10801-0.php
+                - generic [ref=e172]: 
+                - text: Fleece
+              - link " Jumpers & Cardigans" [ref=e173] [cursor=pointer]:
+                - /url: Jumpers-ET-Cardigans-women-st-10617-10171-0.php
+                - generic [ref=e174]: 
+                - text: Jumpers & Cardigans
+              - link " Blouses" [ref=e175] [cursor=pointer]:
+                - /url: Blouses-ET-Tunics-women-st-10617-10183-0.php
+                - generic [ref=e176]: 
+                - text: Blouses
+              - link " Trousers" [ref=e177] [cursor=pointer]:
+                - /url: Trousers-women-st-10617-10179-0.php
+                - generic [ref=e178]: 
+                - text: Trousers
+              - link " Dress shirts" [ref=e179] [cursor=pointer]:
+                - /url: Dress-shirts-women-st-10617-10166-0.php
+                - generic [ref=e180]: 
+                - text: Dress shirts
+              - link "All women's clothing " [ref=e182] [cursor=pointer]:
+                - /url: clothing-women.php
+                - text: All women's clothing
+                - generic [ref=e183]: 
+            - generic [ref=e184]:
+              - link "Women's underwear" [ref=e186] [cursor=pointer]:
+                - /url: Underwear-st-11474-0-women.php
+              - link " Bras" [ref=e187] [cursor=pointer]:
+                - /url: Bras-women-st-11474-10191-0.php
+                - generic [ref=e188]: 
+                - text: Bras
+              - link " Knickers/panties and other bottoms" [ref=e189] [cursor=pointer]:
+                - /url: Knickers-panties-and-other-bottoms-women-st-11474-11392-0.php
+                - generic [ref=e190]: 
+                - text: Knickers/panties and other bottoms
+              - link " Other types of lingerie" [ref=e191] [cursor=pointer]:
+                - /url: Other-types-of-lingerie-women-st-11474-11393-0.php
+                - generic [ref=e192]: 
+                - text: Other types of lingerie
+              - link "Women's bags" [ref=e194] [cursor=pointer]:
+                - /url: bags-women.php
+              - link " Shopper bags" [ref=e195] [cursor=pointer]:
+                - /url: Shopper-bags-women-st-10568-10674-0.php
+                - generic [ref=e196]: 
+                - text: Shopper bags
+              - link " Handbags" [ref=e197] [cursor=pointer]:
+                - /url: Handbags-women-st-10568-10160-0.php
+                - generic [ref=e198]: 
+                - text: Handbags
+              - link " Rucksacks" [ref=e199] [cursor=pointer]:
+                - /url: Rucksacks-women-st-10568-10162-0.php
+                - generic [ref=e200]: 
+                - text: Rucksacks
+              - link " Messenger / Shoulder bags" [ref=e201] [cursor=pointer]:
+                - /url: Shoulder-bags-women-st-10568-10147-0.php
+                - generic [ref=e202]: 
+                - text: Messenger / Shoulder bags
+              - link " Pouches / Clutches" [ref=e203] [cursor=pointer]:
+                - /url: Pouches-Clutches-women-st-10568-10677-0.php
+                - generic [ref=e204]: 
+                - text: Pouches / Clutches
+              - link " Suitcase" [ref=e205] [cursor=pointer]:
+                - /url: Suitcase-women-st-10568-10215-0.php
+                - generic [ref=e206]: 
+                - text: Suitcase
+              - link " Travel bags" [ref=e207] [cursor=pointer]:
+                - /url: Travel-bags-women-st-10568-10213-0.php
+                - generic [ref=e208]: 
+                - text: Travel bags
+              - link "All women's bags " [ref=e210] [cursor=pointer]:
+                - /url: bags-women.php
+                - text: All women's bags
+                - generic [ref=e211]: 
+            - generic [ref=e212]:
+              - link "Sport" [ref=e214] [cursor=pointer]:
+                - /url: shoes-sport-women.php#rst
+              - link " Sports shoes" [ref=e215] [cursor=pointer]:
+                - /url: Sports-shoes-women-st-2-10005-0.php
+                - generic [ref=e216]: 
+                - text: Sports shoes
+              - link " Trainers" [ref=e217] [cursor=pointer]:
+                - /url: Trainers-women-st-2-10157-0.php
+                - generic [ref=e218]: 
+                - text: Trainers
+              - link " Flip-flops / Slides" [ref=e219] [cursor=pointer]:
+                - /url: Flip-flops-Slides-women-st-2-10155-0.php
+                - generic [ref=e220]: 
+                - text: Flip-flops / Slides
+              - link " Sports bags" [ref=e221] [cursor=pointer]:
+                - /url: Sports-bags-women-st-2-10146-0.php
+                - generic [ref=e222]: 
+                - text: Sports bags
+              - link " Ankle boots / Boots" [ref=e223] [cursor=pointer]:
+                - /url: Ankle-boots-women-st-2-10127-0.php
+                - generic [ref=e224]: 
+                - text: Ankle boots / Boots
+              - link "Luxury" [ref=e226] [cursor=pointer]:
+                - /url: luxury.php
+              - link " Trainers" [ref=e227] [cursor=pointer]:
+                - /url: Trainers-women-st-10641-10157-0.php
+                - generic [ref=e228]: 
+                - text: Trainers
+              - link " Shopper bags" [ref=e229] [cursor=pointer]:
+                - /url: Shopper-bags-women-st-10641-10674-0.php
+                - generic [ref=e230]: 
+                - text: Shopper bags
+              - link " Swimwear" [ref=e231] [cursor=pointer]:
+                - /url: Swimwear-women-st-10641-10193-0.php
+                - generic [ref=e232]: 
+                - text: Swimwear
+              - link " Handbags" [ref=e233] [cursor=pointer]:
+                - /url: Handbags-women-st-10641-10160-0.php
+                - generic [ref=e234]: 
+                - text: Handbags
+              - link " Ankle boots / Boots" [ref=e235] [cursor=pointer]:
+                - /url: Ankle-boots-women-st-10641-10127-0.php
+                - generic [ref=e236]: 
+                - text: Ankle boots / Boots
+              - link " Sandals" [ref=e237] [cursor=pointer]:
+                - /url: Sandals-women-st-10641-10148-0.php
+                - generic [ref=e238]: 
+                - text: Sandals
+            - generic [ref=e239]:
+              - link "Selected Brands" [ref=e241] [cursor=pointer]:
+                - /url: marques.php
+              - link "Airstep / A.S.98" [ref=e242] [cursor=pointer]:
+                - /url: Airstep-b511-women.php
+              - link "BIRKENSTOCK" [ref=e243] [cursor=pointer]:
+                - /url: birkenstock-women.php
+              - link "Crocs" [ref=e244] [cursor=pointer]:
+                - /url: Crocs-b508-women.php
+              - link "Havaianas" [ref=e245] [cursor=pointer]:
+                - /url: Havaianas-b333-women.php
+              - link "Ipanema" [ref=e246] [cursor=pointer]:
+                - /url: Ipanema-b1514-women.php
+              - generic [ref=e247]: Shop the selection
+              - link "Made in Europe Made in Europe" [ref=e248] [cursor=pointer]:
+                - /url: made-in-europe-st-11584-0-women.php
+                - img "Made in Europe" [ref=e249]
+                - text: Made in Europe
+              - link "Large sizes" [ref=e250] [cursor=pointer]:
+                - /url: large-sizes-women.php
+              - link "Streetwear" [ref=e251] [cursor=pointer]:
+                - /url: shoes-trendy-women.php
+              - link " Ecofriendly" [ref=e252] [cursor=pointer]:
+                - /url: shoes-ecofriendly-women.php
+                - generic [ref=e253]: 
+                - text: Ecofriendly
+              - link "Inspirations" [ref=e255] [cursor=pointer]:
+                - /url: trends-fashion.php?filterGender=f
+              - link "Give the gift of fashion Gift card" [ref=e256] [cursor=pointer]:
+                - /url: service_cadeau.php
+                - img "Give the gift of fashion" [ref=e257]
+                - text: Gift card
+        - listitem [ref=e258]:
+          - link "Men" [ref=e259] [cursor=pointer]:
+            - /url: men.php
+          - generic:
+            - generic [ref=e260]:
+              - link "Men's Shoes" [ref=e262] [cursor=pointer]:
+                - /url: shoes-men.php
+              - link " Trainers" [ref=e263] [cursor=pointer]:
+                - /url: Trainers-men-st-10218-10157-0.php
+                - generic [ref=e264]: 
+                - text: Trainers
+              - link " Flip-flops / Slides" [ref=e265] [cursor=pointer]:
+                - /url: Flip-flops-Slides-men-st-10218-10155-0.php
+                - generic [ref=e266]: 
+                - text: Flip-flops / Slides
+              - link " Mules / Clogs" [ref=e267] [cursor=pointer]:
+                - /url: Mules-Clogs-men-st-10218-10139-0.php
+                - generic [ref=e268]: 
+                - text: Mules / Clogs
+              - link " Loafers & Boat shoes" [ref=e269] [cursor=pointer]:
+                - /url: Loafers-et-Boat-shoes-men-st-10218-10129-0.php
+                - generic [ref=e270]: 
+                - text: Loafers & Boat shoes
+              - link " Sports shoes" [ref=e271] [cursor=pointer]:
+                - /url: Sports-shoes-men-st-10218-10005-0.php
+                - generic [ref=e272]: 
+                - text: Sports shoes
+              - link " Skate shoes" [ref=e273] [cursor=pointer]:
+                - /url: Skate-shoes-men-st-10218-10150-0.php
+                - generic [ref=e274]: 
+                - text: Skate shoes
+              - link " Ankle boots / Boots" [ref=e275] [cursor=pointer]:
+                - /url: Ankle-boots-men-st-10218-10127-0.php
+                - generic [ref=e276]: 
+                - text: Ankle boots / Boots
+              - link " Derby shoes & Brogue shoes" [ref=e277] [cursor=pointer]:
+                - /url: Derby-shoes-et-Brogue-shoes-men-st-10218-10156-0.php
+                - generic [ref=e278]: 
+                - text: Derby shoes & Brogue shoes
+              - link " Slippers" [ref=e279] [cursor=pointer]:
+                - /url: Slippers-men-st-10218-10141-0.php
+                - generic [ref=e280]: 
+                - text: Slippers
+              - link " Boots" [ref=e281] [cursor=pointer]:
+                - /url: Boots-men-st-10218-10124-0.php
+                - generic [ref=e282]: 
+                - text: Boots
+              - link " Sandals" [ref=e283] [cursor=pointer]:
+                - /url: Sandals-men-st-10218-10148-0.php
+                - generic [ref=e284]: 
+                - text: Sandals
+              - link " Espadrilles" [ref=e285] [cursor=pointer]:
+                - /url: Espadrilles-men-st-10218-10135-0.php
+                - generic [ref=e286]: 
+                - text: Espadrilles
+              - link "All men's shoes " [ref=e288] [cursor=pointer]:
+                - /url: shoes-men.php
+                - text: All men's shoes
+                - generic [ref=e289]: 
+            - generic [ref=e290]:
+              - link "Men's clothes" [ref=e292] [cursor=pointer]:
+                - /url: clothing-men.php
+              - link " T-shirts & Polo shirts" [ref=e293] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-men-st-10617-10170-0.php
+                - generic [ref=e294]: 
+                - text: T-shirts & Polo shirts
+              - link " Fleece" [ref=e295] [cursor=pointer]:
+                - /url: Fleece-men-st-10617-10801-0.php
+                - generic [ref=e296]: 
+                - text: Fleece
+              - link " Coats" [ref=e297] [cursor=pointer]:
+                - /url: Coats-men-st-10617-10168-0.php
+                - generic [ref=e298]: 
+                - text: Coats
+              - link " Jackets" [ref=e299] [cursor=pointer]:
+                - /url: Jackets-men-st-10617-10174-0.php
+                - generic [ref=e300]: 
+                - text: Jackets
+              - link " Joggers & Tracksuits" [ref=e301] [cursor=pointer]:
+                - /url: Joggers-ET-Tracksuits-men-st-10617-10997-0.php
+                - generic [ref=e302]: 
+                - text: Joggers & Tracksuits
+              - link " Jeans" [ref=e303] [cursor=pointer]:
+                - /url: Jeans-men-st-10617-10176-0.php
+                - generic [ref=e304]: 
+                - text: Jeans
+              - link " Shorts" [ref=e305] [cursor=pointer]:
+                - /url: Shorts-men-st-10617-10181-0.php
+                - generic [ref=e306]: 
+                - text: Shorts
+              - link " Dress shirts" [ref=e307] [cursor=pointer]:
+                - /url: Dress-shirts-men-st-10617-10166-0.php
+                - generic [ref=e308]: 
+                - text: Dress shirts
+              - link " Trousers" [ref=e309] [cursor=pointer]:
+                - /url: Trousers-men-st-10617-10179-0.php
+                - generic [ref=e310]: 
+                - text: Trousers
+              - link " Jumpers & Cardigans" [ref=e311] [cursor=pointer]:
+                - /url: Jumpers-ET-Cardigans-men-st-10617-10171-0.php
+                - generic [ref=e312]: 
+                - text: Jumpers & Cardigans
+              - link " Swimwear" [ref=e313] [cursor=pointer]:
+                - /url: Swimwear-men-st-10617-10193-0.php
+                - generic [ref=e314]: 
+                - text: Swimwear
+              - link " Pyjamas / Nightgowns" [ref=e315] [cursor=pointer]:
+                - /url: Pyjamas-Nightgowns-men-st-10617-9988-0.php
+                - generic [ref=e316]: 
+                - text: Pyjamas / Nightgowns
+              - link "All men's clothing " [ref=e318] [cursor=pointer]:
+                - /url: clothing-men.php
+                - text: All men's clothing
+                - generic [ref=e319]: 
+            - generic [ref=e320]:
+              - link "Men's underwear" [ref=e322] [cursor=pointer]:
+                - /url: Underwear-st-11474-0-men.php
+              - link " Boxer shorts" [ref=e323] [cursor=pointer]:
+                - /url: Boxer-shorts-men-st-11474-10185-0.php
+                - generic [ref=e324]: 
+                - text: Boxer shorts
+              - link " Underpants / Brief" [ref=e325] [cursor=pointer]:
+                - /url: Underpants-Brief-men-st-11474-10190-0.php
+                - generic [ref=e326]: 
+                - text: Underpants / Brief
+              - link " Boxers" [ref=e327] [cursor=pointer]:
+                - /url: Boxers-men-st-11474-10187-0.php
+                - generic [ref=e328]: 
+                - text: Boxers
+              - link "Men's bags" [ref=e330] [cursor=pointer]:
+                - /url: bags-men.php
+              - link " Rucksacks" [ref=e331] [cursor=pointer]:
+                - /url: Rucksacks-men-st-10568-10162-0.php
+                - generic [ref=e332]: 
+                - text: Rucksacks
+              - link " Pouches / Clutches" [ref=e333] [cursor=pointer]:
+                - /url: Pouches-Clutches-men-st-10568-10677-0.php
+                - generic [ref=e334]: 
+                - text: Pouches / Clutches
+              - link " Suitcase" [ref=e335] [cursor=pointer]:
+                - /url: Suitcase-men-st-10568-10215-0.php
+                - generic [ref=e336]: 
+                - text: Suitcase
+              - link " Messenger / Shoulder bags" [ref=e337] [cursor=pointer]:
+                - /url: Shoulder-bags-men-st-10568-10147-0.php
+                - generic [ref=e338]: 
+                - text: Messenger / Shoulder bags
+              - link " Travel bags" [ref=e339] [cursor=pointer]:
+                - /url: Travel-bags-men-st-10568-10213-0.php
+                - generic [ref=e340]: 
+                - text: Travel bags
+              - link " Sports bags" [ref=e341] [cursor=pointer]:
+                - /url: Sports-bags-men-st-10568-10146-0.php
+                - generic [ref=e342]: 
+                - text: Sports bags
+              - link " Wallets / Purses" [ref=e343] [cursor=pointer]:
+                - /url: Wallet-Purse-men-st-10568-10201-0.php
+                - generic [ref=e344]: 
+                - text: Wallets / Purses
+              - link "All men's bags " [ref=e346] [cursor=pointer]:
+                - /url: bags-men.php
+                - text: All men's bags
+                - generic [ref=e347]: 
+            - generic [ref=e348]:
+              - link "Sport" [ref=e350] [cursor=pointer]:
+                - /url: shoes-sport-men.php#rst
+              - link " Sports shoes" [ref=e351] [cursor=pointer]:
+                - /url: Sports-shoes-men-st-2-10005-0.php
+                - generic [ref=e352]: 
+                - text: Sports shoes
+              - link " Trainers" [ref=e353] [cursor=pointer]:
+                - /url: Trainers-men-st-2-10157-0.php
+                - generic [ref=e354]: 
+                - text: Trainers
+              - link " Flip-flops / Slides" [ref=e355] [cursor=pointer]:
+                - /url: Flip-flops-Slides-men-st-2-10155-0.php
+                - generic [ref=e356]: 
+                - text: Flip-flops / Slides
+              - link " Sports bags" [ref=e357] [cursor=pointer]:
+                - /url: Sports-bags-men-st-2-10146-0.php
+                - generic [ref=e358]: 
+                - text: Sports bags
+              - link " Boots" [ref=e359] [cursor=pointer]:
+                - /url: Boots-men-st-2-10124-0.php
+                - generic [ref=e360]: 
+                - text: Boots
+              - link "Luxury" [ref=e362] [cursor=pointer]:
+                - /url: luxury.php
+              - link " T-shirts & Polo shirts" [ref=e363] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-men-st-10641-10170-0.php
+                - generic [ref=e364]: 
+                - text: T-shirts & Polo shirts
+              - link "Accessories" [ref=e365] [cursor=pointer]:
+                - /url: Accessories-men-st-10641-10161-0.php
+              - link " Flip-flops / Slides" [ref=e366] [cursor=pointer]:
+                - /url: Flip-flops-Slides-men-st-10641-10155-0.php
+                - generic [ref=e367]: 
+                - text: Flip-flops / Slides
+              - link " Trainers" [ref=e368] [cursor=pointer]:
+                - /url: Trainers-men-st-10641-10157-0.php
+                - generic [ref=e369]: 
+                - text: Trainers
+              - link " Fleece" [ref=e370] [cursor=pointer]:
+                - /url: Fleece-men-st-10641-10801-0.php
+                - generic [ref=e371]: 
+                - text: Fleece
+              - link " Coats" [ref=e372] [cursor=pointer]:
+                - /url: Coats-men-st-10641-10168-0.php
+                - generic [ref=e373]: 
+                - text: Coats
+            - generic [ref=e374]:
+              - link "Selected Brands" [ref=e376] [cursor=pointer]:
+                - /url: marques.php
+              - link "BIRKENSTOCK" [ref=e377] [cursor=pointer]:
+                - /url: birkenstock-men.php
+              - link "Feiyue" [ref=e378] [cursor=pointer]:
+                - /url: Feiyue-b914-men.php
+              - link "Havaianas" [ref=e379] [cursor=pointer]:
+                - /url: Havaianas-b333-men.php
+              - link "Timberland" [ref=e380] [cursor=pointer]:
+                - /url: Timberland-b103-men.php
+              - link "adidas" [ref=e381] [cursor=pointer]:
+                - /url: adidas-men.php
+              - generic [ref=e382]: Shop the selection
+              - link "Made in Europe Made in Europe" [ref=e383] [cursor=pointer]:
+                - /url: made-in-europe-st-11584-0-men.php
+                - img "Made in Europe" [ref=e384]
+                - text: Made in Europe
+              - link "Large sizes" [ref=e385] [cursor=pointer]:
+                - /url: large-sizes-men.php
+              - link "Streetwear" [ref=e386] [cursor=pointer]:
+                - /url: shoes-trendy-men.php
+              - link " Ecofriendly" [ref=e387] [cursor=pointer]:
+                - /url: shoes-ecofriendly-men.php
+                - generic [ref=e388]: 
+                - text: Ecofriendly
+              - link "Inspirations" [ref=e390] [cursor=pointer]:
+                - /url: trends-fashion.php?filterGender=h
+              - link "Give the gift of fashion Gift card" [ref=e391] [cursor=pointer]:
+                - /url: service_cadeau.php
+                - img "Give the gift of fashion" [ref=e392]
+                - text: Gift card
+        - listitem [ref=e393]:
+          - link "Children" [ref=e394] [cursor=pointer]:
+            - /url: child.php
+          - generic:
+            - generic [ref=e395]:
+              - link "Baby (0-2 years)" [ref=e397] [cursor=pointer]:
+                - /url: infant.php
+              - link " Sandals" [ref=e398] [cursor=pointer]:
+                - /url: Sandals-st-32-10148.php
+                - generic [ref=e399]: 
+                - text: Sandals
+              - link " Flip-flops / Slides" [ref=e400] [cursor=pointer]:
+                - /url: Flip-flops-Slides-st-32-10155.php
+                - generic [ref=e401]: 
+                - text: Flip-flops / Slides
+              - link " Trainers" [ref=e402] [cursor=pointer]:
+                - /url: Trainers-st-32-10157.php
+                - generic [ref=e403]: 
+                - text: Trainers
+              - link " Ankle boots / Boots" [ref=e404] [cursor=pointer]:
+                - /url: Ankle-boots-st-32-10127.php
+                - generic [ref=e405]: 
+                - text: Ankle boots / Boots
+              - link " Slippers" [ref=e406] [cursor=pointer]:
+                - /url: Slippers-st-32-10141.php
+                - generic [ref=e407]: 
+                - text: Slippers
+              - link " T-shirts & Polo shirts" [ref=e408] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-st-32-10170.php
+                - generic [ref=e409]: 
+                - text: T-shirts & Polo shirts
+              - link "Sets & Outfits" [ref=e410] [cursor=pointer]:
+                - /url: Sets-ET-Outfits-st-32-9990.php
+              - link " Coats" [ref=e411] [cursor=pointer]:
+                - /url: Coats-st-32-10168.php
+                - generic [ref=e412]: 
+                - text: Coats
+              - link "All shoes " [ref=e414] [cursor=pointer]:
+                - /url: infant-shoes.php
+                - text: All shoes
+                - generic [ref=e415]: 
+              - link "All clothing " [ref=e417] [cursor=pointer]:
+                - /url: infant-clothes.php
+                - text: All clothing
+                - generic [ref=e418]: 
+              - link "All bags " [ref=e420] [cursor=pointer]:
+                - /url: infant-bags.php
+                - text: All bags
+                - generic [ref=e421]: 
+            - generic [ref=e422]:
+              - link "Children (2-12 years)" [ref=e424] [cursor=pointer]:
+                - /url: children.php
+              - link " Sandals" [ref=e425] [cursor=pointer]:
+                - /url: Sandals-st-33-10148.php
+                - generic [ref=e426]: 
+                - text: Sandals
+              - link " Trainers" [ref=e427] [cursor=pointer]:
+                - /url: Trainers-st-33-10157.php
+                - generic [ref=e428]: 
+                - text: Trainers
+              - link " Ankle boots / Boots" [ref=e429] [cursor=pointer]:
+                - /url: Ankle-boots-st-33-10127.php
+                - generic [ref=e430]: 
+                - text: Ankle boots / Boots
+              - link " Boots" [ref=e431] [cursor=pointer]:
+                - /url: Boots-st-33-10124.php
+                - generic [ref=e432]: 
+                - text: Boots
+              - link " Mules / Clogs" [ref=e433] [cursor=pointer]:
+                - /url: Mules-Clogs-st-33-10139.php
+                - generic [ref=e434]: 
+                - text: Mules / Clogs
+              - link " T-shirts & Polo shirts" [ref=e435] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-st-33-10170.php
+                - generic [ref=e436]: 
+                - text: T-shirts & Polo shirts
+              - link " Coats" [ref=e437] [cursor=pointer]:
+                - /url: Coats-st-33-10168.php
+                - generic [ref=e438]: 
+                - text: Coats
+              - link " Fleece" [ref=e439] [cursor=pointer]:
+                - /url: Fleece-st-33-10801.php
+                - generic [ref=e440]: 
+                - text: Fleece
+              - link " School bags" [ref=e441] [cursor=pointer]:
+                - /url: School-bags-st-33-10610.php
+                - generic [ref=e442]: 
+                - text: School bags
+              - link " Rucksacks" [ref=e443] [cursor=pointer]:
+                - /url: Rucksacks-st-33-10162.php
+                - generic [ref=e444]: 
+                - text: Rucksacks
+              - link "All shoes " [ref=e446] [cursor=pointer]:
+                - /url: children-shoes.php
+                - text: All shoes
+                - generic [ref=e447]: 
+              - link "All clothing " [ref=e449] [cursor=pointer]:
+                - /url: children-clothes.php
+                - text: All clothing
+                - generic [ref=e450]: 
+              - link "All bags " [ref=e452] [cursor=pointer]:
+                - /url: children-bags.php
+                - text: All bags
+                - generic [ref=e453]: 
+            - generic [ref=e454]:
+              - link "Teens (12-16 years)" [ref=e456] [cursor=pointer]:
+                - /url: teens.php
+              - link " Trainers" [ref=e457] [cursor=pointer]:
+                - /url: Trainers-st-34-10157.php
+                - generic [ref=e458]: 
+                - text: Trainers
+              - link " Sandals" [ref=e459] [cursor=pointer]:
+                - /url: Sandals-st-34-10148.php
+                - generic [ref=e460]: 
+                - text: Sandals
+              - link " Flip-flops / Slides" [ref=e461] [cursor=pointer]:
+                - /url: Flip-flops-Slides-st-34-10155.php
+                - generic [ref=e462]: 
+                - text: Flip-flops / Slides
+              - link " Sports shoes" [ref=e463] [cursor=pointer]:
+                - /url: Sports-shoes-st-34-10005.php
+                - generic [ref=e464]: 
+                - text: Sports shoes
+              - link " Ankle boots / Boots" [ref=e465] [cursor=pointer]:
+                - /url: Ankle-boots-st-34-10127.php
+                - generic [ref=e466]: 
+                - text: Ankle boots / Boots
+              - link " T-shirts & Polo shirts" [ref=e467] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-st-34-10170.php
+                - generic [ref=e468]: 
+                - text: T-shirts & Polo shirts
+              - link " Fleece" [ref=e469] [cursor=pointer]:
+                - /url: Fleece-st-34-10801.php
+                - generic [ref=e470]: 
+                - text: Fleece
+              - link " Coats" [ref=e471] [cursor=pointer]:
+                - /url: Coats-st-34-10168.php
+                - generic [ref=e472]: 
+                - text: Coats
+              - link " Rucksacks" [ref=e473] [cursor=pointer]:
+                - /url: Rucksacks-st-34-10162.php
+                - generic [ref=e474]: 
+                - text: Rucksacks
+              - link " Pencil Cases" [ref=e475] [cursor=pointer]:
+                - /url: Pencil-Cases-st-34-10566.php
+                - generic [ref=e476]: 
+                - text: Pencil Cases
+              - link "All shoes " [ref=e478] [cursor=pointer]:
+                - /url: teens-shoes.php
+                - text: All shoes
+                - generic [ref=e479]: 
+              - link "All clothing " [ref=e481] [cursor=pointer]:
+                - /url: teens-clothes.php
+                - text: All clothing
+                - generic [ref=e482]: 
+              - link "All bags " [ref=e484] [cursor=pointer]:
+                - /url: teens-bags.php
+                - text: All bags
+                - generic [ref=e485]: 
+            - generic [ref=e486]:
+              - link "Selected Brands" [ref=e488] [cursor=pointer]:
+                - /url: marques.php
+              - link "Acebo's" [ref=e489] [cursor=pointer]:
+                - /url: Acebo-s-b10187-children.php
+              - link "Agatha Ruiz de la Prada" [ref=e490] [cursor=pointer]:
+                - /url: Agatha-Ruiz-de-la-Prada-b481-children.php
+              - link "Aigle" [ref=e491] [cursor=pointer]:
+                - /url: Aigle-b16-children.php
+              - link "Armistice" [ref=e492] [cursor=pointer]:
+                - /url: Armistice-b43017-children.php
+              - link "Converse" [ref=e493] [cursor=pointer]:
+                - /url: Converse-b5-children.php
+              - link "Easy Peasy" [ref=e494] [cursor=pointer]:
+                - /url: Easy-Peasy-b7936-children.php
+              - link "GBB" [ref=e495] [cursor=pointer]:
+                - /url: GBB-b487-children.php
+              - link "Geox" [ref=e496] [cursor=pointer]:
+                - /url: Geox-b40-children.php
+              - link "Havaianas" [ref=e497] [cursor=pointer]:
+                - /url: Havaianas-b333-children.php
+              - link "Little Mary" [ref=e498] [cursor=pointer]:
+                - /url: Little-Mary-b806-children.php
+              - link "Primigi" [ref=e499] [cursor=pointer]:
+                - /url: Primigi-b1163-children.php
+              - link "UGG" [ref=e500] [cursor=pointer]:
+                - /url: UGG-b409-children.php
+              - link "adidas" [ref=e501] [cursor=pointer]:
+                - /url: adidas-children.php
+              - link "All brands for Children " [ref=e503] [cursor=pointer]:
+                - /url: brands.php?gender=K
+                - text: All brands for Children
+                - generic [ref=e504]: 
+            - generic [ref=e505]:
+              - generic [ref=e506]: Brand focus
+              - link "Citrouille et Compagnie" [ref=e507] [cursor=pointer]:
+                - /url: Citrouille-et-Compagnie-b1154.php#rst
+                - img "Citrouille et Compagnie" [ref=e508]
+              - link "Give the gift of fashion Gift card" [ref=e509] [cursor=pointer]:
+                - /url: service_cadeau.php
+                - img "Give the gift of fashion" [ref=e510]
+                - text: Gift card
+        - listitem [ref=e511]:
+          - link "559 Brands" [ref=e512] [cursor=pointer]:
+            - /url: brands.php
+          - list [ref=e513]:
+            - listitem [ref=e514]:
+              - paragraph [ref=e515]: Top 100
+              - generic [ref=e516]:
+                - generic [ref=e517]:
+                  - generic [ref=e518]: A
+                  - link "adidas" [ref=e519] [cursor=pointer]:
+                    - /url: adidas.php
+                  - link "Airstep / A.S.98" [ref=e520] [cursor=pointer]:
+                    - /url: Airstep-b511.php
+                  - link "Allrounder by Mephisto" [ref=e521] [cursor=pointer]:
+                    - /url: Allrounder-by-Mephisto-b2421.php
+                  - link "Asics" [ref=e522] [cursor=pointer]:
+                    - /url: Asics-b63.php
+                  - generic [ref=e523]: B
+                  - link "BIRKENSTOCK" [ref=e524] [cursor=pointer]:
+                    - /url: birkenstock.php
+                  - link "BOTD" [ref=e525] [cursor=pointer]:
+                    - /url: BOTD-b29549.php
+                  - link "Betty London" [ref=e526] [cursor=pointer]:
+                    - /url: Betty-London-b939.php
+                  - link "Bullboxer" [ref=e527] [cursor=pointer]:
+                    - /url: Bullboxer-b817.php
+                  - generic [ref=e528]: C
+                  - link "Cacatoès" [ref=e529] [cursor=pointer]:
+                    - /url: Cacatoes-b86127.php
+                  - link "CallagHan" [ref=e530] [cursor=pointer]:
+                    - /url: CallagHan-b1057.php
+                  - link "Calvin Klein Jeans" [ref=e531] [cursor=pointer]:
+                    - /url: Calvin-Klein-Jeans-b403.php
+                  - link "Carlington" [ref=e532] [cursor=pointer]:
+                    - /url: Carlington-b472.php
+                  - link "Casual Attitude" [ref=e533] [cursor=pointer]:
+                    - /url: Casual-Attitude-b985.php
+                  - link "Citrouille et Compagnie" [ref=e534] [cursor=pointer]:
+                    - /url: Citrouille-et-Compagnie-b1154.php
+                  - link "Converse" [ref=e535] [cursor=pointer]:
+                    - /url: Converse-b5.php
+                  - link "Cool shoe" [ref=e536] [cursor=pointer]:
+                    - /url: Cool-shoe-b803.php
+                  - link "Crocs" [ref=e537] [cursor=pointer]:
+                    - /url: Crocs-b508.php
+                  - generic [ref=e538]: D
+                  - link "DVS" [ref=e539] [cursor=pointer]:
+                    - /url: DVS-b20.php
+                  - link "Dream in Green" [ref=e540] [cursor=pointer]:
+                    - /url: Dream-in-Green-b940.php
+                - generic [ref=e541]:
+                  - generic [ref=e542]: E
+                  - link "Easy Peasy" [ref=e543] [cursor=pointer]:
+                    - /url: Easy-Peasy-b7936.php
+                  - link "El Naturalista" [ref=e544] [cursor=pointer]:
+                    - /url: El-Naturalista-b43.php
+                  - link "Eva Frutos" [ref=e545] [cursor=pointer]:
+                    - /url: Eva-Frutos-b89221.php
+                  - link "Exé Shoes" [ref=e546] [cursor=pointer]:
+                    - /url: Exe-Shoes-b88190.php
+                  - generic [ref=e547]: F
+                  - link "Fashion brands" [ref=e548] [cursor=pointer]:
+                    - /url: Fashion-brands-b68758.php
+                  - link "Feiyue" [ref=e549] [cursor=pointer]:
+                    - /url: Feiyue-b914.php
+                  - link "Felmini" [ref=e550] [cursor=pointer]:
+                    - /url: Felmini-b2071.php
+                  - link "Fericelli" [ref=e551] [cursor=pointer]:
+                    - /url: Fericelli-b984.php
+                  - generic [ref=e552]: G
+                  - link "GBB" [ref=e553] [cursor=pointer]:
+                    - /url: GBB-b487.php
+                  - link "Geox" [ref=e554] [cursor=pointer]:
+                    - /url: Geox-b40.php
+                  - link "Gioseppo" [ref=e555] [cursor=pointer]:
+                    - /url: Gioseppo-b1009.php
+                  - link "Globe" [ref=e556] [cursor=pointer]:
+                    - /url: Globe-b31.php
+                  - generic [ref=e557]: H
+                  - link "HUGO" [ref=e558] [cursor=pointer]:
+                    - /url: hugo-boss.php
+                  - link "Havaianas" [ref=e559] [cursor=pointer]:
+                    - /url: Havaianas-b333.php
+                  - link "Hispanitas" [ref=e560] [cursor=pointer]:
+                    - /url: Hispanitas-b691.php
+                  - link "hummel" [ref=e561] [cursor=pointer]:
+                    - /url: hummel-b957.php
+                  - generic [ref=e562]: I
+                  - link "Ipanema" [ref=e563] [cursor=pointer]:
+                    - /url: Ipanema-b1514.php
+                  - link "Irregular Choice" [ref=e564] [cursor=pointer]:
+                    - /url: Irregular-Choice-b69.php
+                - generic [ref=e565]:
+                  - generic [ref=e566]: J
+                  - link "JB Martin" [ref=e567] [cursor=pointer]:
+                    - /url: JB-Martin-b108.php
+                  - link "Jack & Jones" [ref=e568] [cursor=pointer]:
+                    - /url: Jack-ET-Jones-b1483.php
+                  - link "Josef Seibel" [ref=e569] [cursor=pointer]:
+                    - /url: Josef-Seibel-b1925.php
+                  - generic [ref=e570]: K
+                  - link "K-Way" [ref=e571] [cursor=pointer]:
+                    - /url: K-Way-b2430.php
+                  - link "Kappa" [ref=e572] [cursor=pointer]:
+                    - /url: Kappa-b345.php
+                  - link "Karl Lagerfeld" [ref=e573] [cursor=pointer]:
+                    - /url: Karl-Lagerfeld-b44199.php
+                  - generic [ref=e574]: L
+                  - link "Lady's Secret" [ref=e575] [cursor=pointer]:
+                    - /url: Lady-s-Secret-b888.php
+                  - link "Little Mary" [ref=e576] [cursor=pointer]:
+                    - /url: Little-Mary-b806.php
+                  - generic [ref=e577]: M
+                  - link "MTNG" [ref=e578] [cursor=pointer]:
+                    - /url: MTNG-b1371.php
+                  - link "Melvin & Hamilton" [ref=e579] [cursor=pointer]:
+                    - /url: Melvin-ET-Hamilton-b1932.php
+                  - link "Moony Mood" [ref=e580] [cursor=pointer]:
+                    - /url: Moony-Mood-b551.php
+                  - generic [ref=e581]: "N"
+                  - link "New Balance" [ref=e582] [cursor=pointer]:
+                    - /url: New-Balance-b337.php
+                  - generic [ref=e583]: P
+                  - link "Pellet" [ref=e584] [cursor=pointer]:
+                    - /url: Pellet-b1526.php
+                  - link "Primigi" [ref=e585] [cursor=pointer]:
+                    - /url: Primigi-b1163.php
+                  - generic [ref=e586]: S
+                  - link "So Size" [ref=e587] [cursor=pointer]:
+                    - /url: So-Size-b1542.php
+                  - generic [ref=e588]: T
+                - generic [ref=e589]:
+                  - link "Teddy Smith" [ref=e590] [cursor=pointer]:
+                    - /url: Teddy-Smith-b1880.php
+                  - link "Teva" [ref=e591] [cursor=pointer]:
+                    - /url: Teva-b1153.php
+                  - link "Timberland" [ref=e592] [cursor=pointer]:
+                    - /url: Timberland-b103.php
+                  - link "Tommy Jeans" [ref=e593] [cursor=pointer]:
+                    - /url: Tommy-Jeans-st-11221-0.php
+                  - generic [ref=e594]: U
+                  - link "UGG" [ref=e595] [cursor=pointer]:
+                    - /url: UGG-b409.php
+                  - link "Ulanka" [ref=e596] [cursor=pointer]:
+                    - /url: Ulanka-b69730.php
+                  - generic [ref=e597]: V
+                  - link "Vans" [ref=e598] [cursor=pointer]:
+                    - /url: Vans-b52.php
+                  - link "Victoria" [ref=e599] [cursor=pointer]:
+                    - /url: Victoria-b485.php
+                  - generic [ref=e600]: "Y"
+                  - link "YOKONO" [ref=e601] [cursor=pointer]:
+                    - /url: YOKONO-b71899.php
+                  - link "Yurban" [ref=e602] [cursor=pointer]:
+                    - /url: Yurban-b1893.php
+            - listitem [ref=e603]:
+              - paragraph [ref=e604]: A - C
+            - listitem [ref=e605]:
+              - paragraph [ref=e606]: D - J
+            - listitem [ref=e607]:
+              - paragraph [ref=e608]: K - N
+            - listitem [ref=e609]:
+              - paragraph [ref=e610]: O - S
+            - listitem [ref=e611]:
+              - paragraph [ref=e612]: T - Z
+        - listitem [ref=e613]:
+          - link "Ecofriendly fashion" [ref=e614] [cursor=pointer]:
+            - /url: operation-autrement.php
+          - generic:
+            - generic [ref=e615]:
+              - link "Made in Europe Made in Europe" [ref=e617] [cursor=pointer]:
+                - /url: made-in-europe-st-11584-0.php
+                - img "Made in Europe" [ref=e618]
+                - text: Made in Europe
+              - link " Sandals" [ref=e619] [cursor=pointer]:
+                - /url: Sandals-st-11584-10148.php
+                - generic [ref=e620]: 
+                - text: Sandals
+              - link " Trainers" [ref=e621] [cursor=pointer]:
+                - /url: Trainers-st-11584-10157.php
+                - generic [ref=e622]: 
+                - text: Trainers
+              - link " Ankle boots / Boots" [ref=e623] [cursor=pointer]:
+                - /url: Ankle-boots-st-11584-10127.php
+                - generic [ref=e624]: 
+                - text: Ankle boots / Boots
+              - link " Mules / Clogs" [ref=e625] [cursor=pointer]:
+                - /url: Mules-Clogs-st-11584-10139.php
+                - generic [ref=e626]: 
+                - text: Mules / Clogs
+              - link " Loafers & Boat shoes" [ref=e627] [cursor=pointer]:
+                - /url: Loafers-et-Boat-shoes-st-11584-10129.php
+                - generic [ref=e628]: 
+                - text: Loafers & Boat shoes
+              - link " Flat shoes" [ref=e629] [cursor=pointer]:
+                - /url: Flat-shoes-st-11584-10119.php
+                - generic [ref=e630]: 
+                - text: Flat shoes
+              - link " Boots" [ref=e631] [cursor=pointer]:
+                - /url: Boots-st-11584-10124.php
+                - generic [ref=e632]: 
+                - text: Boots
+              - link " Espadrilles" [ref=e633] [cursor=pointer]:
+                - /url: Espadrilles-st-11584-10135.php
+                - generic [ref=e634]: 
+                - text: Espadrilles
+              - link " Derby shoes & Brogue shoes" [ref=e635] [cursor=pointer]:
+                - /url: Derby-shoes-et-Brogue-shoes-st-11584-10156.php
+                - generic [ref=e636]: 
+                - text: Derby shoes & Brogue shoes
+              - link " Court shoes" [ref=e637] [cursor=pointer]:
+                - /url: Court-shoes-st-11584-10134.php
+                - generic [ref=e638]: 
+                - text: Court shoes
+              - link " Textile" [ref=e639] [cursor=pointer]:
+                - /url: Textile-st-11584-11589.php
+                - generic [ref=e640]: 
+                - text: Textile
+              - link "All styles " [ref=e642] [cursor=pointer]:
+                - /url: made-in-europe-st-11584-0.php
+                - text: All styles
+                - generic [ref=e643]: 
+            - generic [ref=e644]:
+              - link " Ecofriendly" [ref=e646] [cursor=pointer]:
+                - /url: shoes-ecofriendly.php
+                - generic [ref=e647]: 
+                - text: Ecofriendly
+              - link " Flip-flops / Slides" [ref=e648] [cursor=pointer]:
+                - /url: Flip-flops-Slides-st-520-10155.php
+                - generic [ref=e649]: 
+                - text: Flip-flops / Slides
+              - link " Sandals" [ref=e650] [cursor=pointer]:
+                - /url: Sandals-st-520-10148.php
+                - generic [ref=e651]: 
+                - text: Sandals
+              - link " Trainers" [ref=e652] [cursor=pointer]:
+                - /url: Trainers-st-520-10157.php
+                - generic [ref=e653]: 
+                - text: Trainers
+              - link " Ankle boots / Boots" [ref=e654] [cursor=pointer]:
+                - /url: Ankle-boots-st-520-10127.php
+                - generic [ref=e655]: 
+                - text: Ankle boots / Boots
+              - link " T-shirts & Polo shirts" [ref=e656] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-st-520-10170.php
+                - generic [ref=e657]: 
+                - text: T-shirts & Polo shirts
+              - link " Boots" [ref=e658] [cursor=pointer]:
+                - /url: Boots-st-520-10124.php
+                - generic [ref=e659]: 
+                - text: Boots
+              - link " Flat shoes" [ref=e660] [cursor=pointer]:
+                - /url: Flat-shoes-st-520-10119.php
+                - generic [ref=e661]: 
+                - text: Flat shoes
+              - link " Mules / Clogs" [ref=e662] [cursor=pointer]:
+                - /url: Mules-Clogs-st-520-10139.php
+                - generic [ref=e663]: 
+                - text: Mules / Clogs
+              - link " Slippers" [ref=e664] [cursor=pointer]:
+                - /url: Slippers-st-520-10141.php
+                - generic [ref=e665]: 
+                - text: Slippers
+              - link " Derby shoes & Brogue shoes" [ref=e666] [cursor=pointer]:
+                - /url: Derby-shoes-et-Brogue-shoes-st-520-10156.php
+                - generic [ref=e667]: 
+                - text: Derby shoes & Brogue shoes
+              - link " Loafers & Boat shoes" [ref=e668] [cursor=pointer]:
+                - /url: Loafers-et-Boat-shoes-st-520-10129.php
+                - generic [ref=e669]: 
+                - text: Loafers & Boat shoes
+              - link "All styles " [ref=e671] [cursor=pointer]:
+                - /url: shoes-ecofriendly.php
+                - text: All styles
+                - generic [ref=e672]: 
+            - generic [ref=e673]:
+              - link "Dream in Green" [ref=e674] [cursor=pointer]:
+                - /url: Dream-in-Green-b940.php#rst
+                - img "Dream in Green" [ref=e675]
+              - link "Easy Peasy" [ref=e676] [cursor=pointer]:
+                - /url: Easy-Peasy-b7936.php#rst
+                - img "Easy Peasy" [ref=e677]
+        - listitem [ref=e678]:
+          - link "SNEAKERS" [ref=e679] [cursor=pointer]:
+            - /url: sneakers.php#rst
+          - generic:
+            - generic:
+              - generic [ref=e680]:
+                - img "New Balance" [ref=e681]
+                - img "New Balance" [ref=e682]
+              - link "410" [ref=e683] [cursor=pointer]:
+                - /url: model-1612-New-Balance-410.php
+              - link "530" [ref=e684] [cursor=pointer]:
+                - /url: model-65846702-New-Balance-530.php
+              - link "720" [ref=e685] [cursor=pointer]:
+                - /url: model-66548453-New-Balance-720.php
+              - link "997" [ref=e686] [cursor=pointer]:
+                - /url: model-66248662-New-Balance-997.php
+              - link "See all styles " [ref=e688] [cursor=pointer]:
+                - /url: sneakers-brand337.php#rst
+                - text: See all styles
+                - generic [ref=e689]: 
+            - generic:
+              - generic [ref=e690]:
+                - img "Asics" [ref=e691]
+                - img "Asics" [ref=e692]
+              - link "Gel-nyc" [ref=e693] [cursor=pointer]:
+                - /url: model-67460722-Asics-GEL-NYC.php
+              - link "Kenun Lyte" [ref=e694] [cursor=pointer]:
+                - /url: model-66120801-Asics-KENUN-LYTE.php
+              - link "Japan S" [ref=e695] [cursor=pointer]:
+                - /url: model-66420688-Asics-JAPAN-S.php
+              - link "Gel-quantum 180" [ref=e696] [cursor=pointer]:
+                - /url: model-67556264-Asics-QUANTUM.php
+              - link "See all styles " [ref=e698] [cursor=pointer]:
+                - /url: sneakers-brand63.php#rst
+                - text: See all styles
+                - generic [ref=e699]: 
+            - generic:
+              - generic [ref=e700]:
+                - img "Nike" [ref=e701]
+                - img "Nike" [ref=e702]
+              - link "Air Heights W" [ref=e703] [cursor=pointer]:
+                - /url: model-66405953-Nike-Air-Heights.php
+              - link "Air Max Excee" [ref=e704] [cursor=pointer]:
+                - /url: model-3498-Nike-Air-Max.php
+              - link "Wearallday" [ref=e705] [cursor=pointer]:
+                - /url: model-66670422-Nike-WEARALLDAY.php
+              - link "Pico 5 Td" [ref=e706] [cursor=pointer]:
+                - /url: model-66703883-Nike-PICO-5-TD.php
+              - link "See all styles " [ref=e708] [cursor=pointer]:
+                - /url: sneakers-brand4.php#rst
+                - text: See all styles
+                - generic [ref=e709]: 
+            - generic:
+              - generic [ref=e710]:
+                - img "Saucony" [ref=e711]
+                - img "Saucony" [ref=e712]
+              - link "Jazz Original" [ref=e713] [cursor=pointer]:
+                - /url: model-65843669-Saucony-JAZZ-ORIGINAL.php
+              - link "Jazz Court" [ref=e714] [cursor=pointer]:
+                - /url: model-65909457-Saucony-JAZZ.php
+              - link "Shadow 5000" [ref=e715] [cursor=pointer]:
+                - /url: model-65843673-Saucony-Shadow-5000.php
+              - link "Progrid Omni 9" [ref=e716] [cursor=pointer]:
+                - /url: model-67559135-Saucony-Progrid-Omni-9.php
+              - link "See all styles " [ref=e718] [cursor=pointer]:
+                - /url: sneakers-brand59.php#rst
+                - text: See all styles
+                - generic [ref=e719]: 
+        - listitem [ref=e720]:
+          - link "Sport" [ref=e721] [cursor=pointer]:
+            - /url: shoes-sport.php
+          - generic:
+            - generic [ref=e722]:
+              - link "Categories" [ref=e724] [cursor=pointer]:
+                - /url: shoes-sport.php
+              - link " Sports shoes" [ref=e725] [cursor=pointer]:
+                - /url: Sports-shoes-st-2-10005.php
+                - generic [ref=e726]: 
+                - text: Sports shoes
+              - link " Trainers" [ref=e727] [cursor=pointer]:
+                - /url: Trainers-st-2-10157.php
+                - generic [ref=e728]: 
+                - text: Trainers
+              - link " Slip ons" [ref=e729] [cursor=pointer]:
+                - /url: Slip-ons-st-2-10152.php
+                - generic [ref=e730]: 
+                - text: Slip ons
+              - link " Flip-flops / Slides" [ref=e731] [cursor=pointer]:
+                - /url: Flip-flops-Slides-st-2-10155.php
+                - generic [ref=e732]: 
+                - text: Flip-flops / Slides
+              - link " Sports bags" [ref=e733] [cursor=pointer]:
+                - /url: Sports-bags-st-2-10146.php
+                - generic [ref=e734]: 
+                - text: Sports bags
+              - link " Boots" [ref=e735] [cursor=pointer]:
+                - /url: Boots-st-2-10124.php
+                - generic [ref=e736]: 
+                - text: Boots
+              - link " Shorts" [ref=e737] [cursor=pointer]:
+                - /url: Shorts-st-2-10181.php
+                - generic [ref=e738]: 
+                - text: Shorts
+              - link " Ankle boots / Boots" [ref=e739] [cursor=pointer]:
+                - /url: Ankle-boots-st-2-10127.php
+                - generic [ref=e740]: 
+                - text: Ankle boots / Boots
+              - link " Joggers & Tracksuits" [ref=e741] [cursor=pointer]:
+                - /url: Joggers-ET-Tracksuits-st-2-10997.php
+                - generic [ref=e742]: 
+                - text: Joggers & Tracksuits
+              - link " Leggings" [ref=e743] [cursor=pointer]:
+                - /url: Leggings-st-2-10203.php
+                - generic [ref=e744]: 
+                - text: Leggings
+              - link " Sandals" [ref=e745] [cursor=pointer]:
+                - /url: Sandals-st-2-10148.php
+                - generic [ref=e746]: 
+                - text: Sandals
+              - link " Sport bras" [ref=e747] [cursor=pointer]:
+                - /url: Sport-bras-st-2-11056.php
+                - generic [ref=e748]: 
+                - text: Sport bras
+              - link " Swimwear" [ref=e749] [cursor=pointer]:
+                - /url: Swimwear-st-2-10193.php
+                - generic [ref=e750]: 
+                - text: Swimwear
+              - link "All styles " [ref=e752] [cursor=pointer]:
+                - /url: shoes-sport.php
+                - text: All styles
+                - generic [ref=e753]: 
+            - generic [ref=e754]:
+              - link "Running Running" [ref=e756] [cursor=pointer]:
+                - /url: selection-running-407.php
+                - img "Running" [ref=e757]
+                - text: Running
+              - link "Trail Trail" [ref=e759] [cursor=pointer]:
+                - /url: Trail-st-12309-0.php
+                - img "Trail" [ref=e760]
+                - text: Trail
+              - link "Hiking Hiking" [ref=e762] [cursor=pointer]:
+                - /url: selection-hiking-412.php
+                - img "Hiking" [ref=e763]
+                - text: Hiking
+              - link "Indoor sports trainers Indoor sports trainers" [ref=e765] [cursor=pointer]:
+                - /url: selection-indoor-sports-trainers-402.php
+                - img "Indoor sports trainers" [ref=e766]
+                - text: Indoor sports trainers
+              - link "Fitness / Training Fitness / Training" [ref=e768] [cursor=pointer]:
+                - /url: selection-fitness-training-405.php
+                - img "Fitness / Training" [ref=e769]
+                - text: Fitness / Training
+              - link "Basketball Basketball" [ref=e771] [cursor=pointer]:
+                - /url: selection-basketball-408.php
+                - img "Basketball" [ref=e772]
+                - text: Basketball
+              - link "Tennis Tennis" [ref=e774] [cursor=pointer]:
+                - /url: selection-tennis-403.php
+                - img "Tennis" [ref=e775]
+                - text: Tennis
+              - link "Football Football" [ref=e777] [cursor=pointer]:
+                - /url: selection-football-406.php
+                - img "Football" [ref=e778]
+                - text: Football
+              - link "BMX / Skate BMX / Skate" [ref=e780] [cursor=pointer]:
+                - /url: selection-bmx-skate-413.php
+                - img "BMX / Skate" [ref=e781]
+                - text: BMX / Skate
+              - link "Rugby Rugby" [ref=e783] [cursor=pointer]:
+                - /url: selection-rugby-409.php
+                - img "Rugby" [ref=e784]
+                - text: Rugby
+        - listitem [ref=e785]:
+          - link "Outlet %" [ref=e786] [cursor=pointer]:
+            - /url: clearance.php
+          - generic:
+            - generic [ref=e787]:
+              - link "Women" [ref=e789] [cursor=pointer]:
+                - /url: clearance-women.php
+              - link " Trainers" [ref=e790] [cursor=pointer]:
+                - /url: Trainers-women-st-857-10157-0.php
+                - generic [ref=e791]: 
+                - text: Trainers
+              - link " Ankle boots / Boots" [ref=e792] [cursor=pointer]:
+                - /url: Ankle-boots-women-st-857-10127-0.php
+                - generic [ref=e793]: 
+                - text: Ankle boots / Boots
+              - link " Sandals" [ref=e794] [cursor=pointer]:
+                - /url: Sandals-women-st-857-10148-0.php
+                - generic [ref=e795]: 
+                - text: Sandals
+              - link " Mules / Clogs" [ref=e796] [cursor=pointer]:
+                - /url: Mules-Clogs-women-st-857-10139-0.php
+                - generic [ref=e797]: 
+                - text: Mules / Clogs
+              - link " Boots" [ref=e798] [cursor=pointer]:
+                - /url: Boots-women-st-857-10124-0.php
+                - generic [ref=e799]: 
+                - text: Boots
+              - link " Joggers & Tracksuits" [ref=e800] [cursor=pointer]:
+                - /url: Joggers-ET-Tracksuits-women-st-857-10997-0.php
+                - generic [ref=e801]: 
+                - text: Joggers & Tracksuits
+              - link " Swimwear" [ref=e802] [cursor=pointer]:
+                - /url: Swimwear-women-st-857-10193-0.php
+                - generic [ref=e803]: 
+                - text: Swimwear
+              - link " Coats" [ref=e804] [cursor=pointer]:
+                - /url: Coats-women-st-857-10168-0.php
+                - generic [ref=e805]: 
+                - text: Coats
+              - link " Handbags" [ref=e806] [cursor=pointer]:
+                - /url: Handbags-women-st-857-10160-0.php
+                - generic [ref=e807]: 
+                - text: Handbags
+              - link " Messenger / Shoulder bags" [ref=e808] [cursor=pointer]:
+                - /url: Shoulder-bags-women-st-857-10147-0.php
+                - generic [ref=e809]: 
+                - text: Messenger / Shoulder bags
+              - link " Rucksacks" [ref=e810] [cursor=pointer]:
+                - /url: Rucksacks-women-st-857-10162-0.php
+                - generic [ref=e811]: 
+                - text: Rucksacks
+              - link "All women's shoes " [ref=e813] [cursor=pointer]:
+                - /url: clearance-women-shoes.php
+                - text: All women's shoes
+                - generic [ref=e814]: 
+              - link "See all the clothing for women " [ref=e816] [cursor=pointer]:
+                - /url: clearance-women-clothes.php
+                - text: See all the clothing for women
+                - generic [ref=e817]: 
+              - link "All women's bags " [ref=e819] [cursor=pointer]:
+                - /url: clearance-women-bags.php
+                - text: All women's bags
+                - generic [ref=e820]: 
+            - generic [ref=e821]:
+              - link "Men" [ref=e823] [cursor=pointer]:
+                - /url: clearance-men.php
+              - link " Trainers" [ref=e824] [cursor=pointer]:
+                - /url: Trainers-men-st-857-10157-0.php
+                - generic [ref=e825]: 
+                - text: Trainers
+              - link " Mules / Clogs" [ref=e826] [cursor=pointer]:
+                - /url: Mules-Clogs-men-st-857-10139-0.php
+                - generic [ref=e827]: 
+                - text: Mules / Clogs
+              - link " Flip-flops / Slides" [ref=e828] [cursor=pointer]:
+                - /url: Flip-flops-Slides-men-st-857-10155-0.php
+                - generic [ref=e829]: 
+                - text: Flip-flops / Slides
+              - link " Skate shoes" [ref=e830] [cursor=pointer]:
+                - /url: Skate-shoes-men-st-857-10150-0.php
+                - generic [ref=e831]: 
+                - text: Skate shoes
+              - link " Ankle boots / Boots" [ref=e832] [cursor=pointer]:
+                - /url: Ankle-boots-men-st-857-10127-0.php
+                - generic [ref=e833]: 
+                - text: Ankle boots / Boots
+              - link " T-shirts & Polo shirts" [ref=e834] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-men-st-857-10170-0.php
+                - generic [ref=e835]: 
+                - text: T-shirts & Polo shirts
+              - link " Coats" [ref=e836] [cursor=pointer]:
+                - /url: Coats-men-st-857-10168-0.php
+                - generic [ref=e837]: 
+                - text: Coats
+              - link " Fleece" [ref=e838] [cursor=pointer]:
+                - /url: Fleece-men-st-857-10801-0.php
+                - generic [ref=e839]: 
+                - text: Fleece
+              - link " Rucksacks" [ref=e840] [cursor=pointer]:
+                - /url: Rucksacks-men-st-857-10162-0.php
+                - generic [ref=e841]: 
+                - text: Rucksacks
+              - link " Pouches / Clutches" [ref=e842] [cursor=pointer]:
+                - /url: Pouches-Clutches-men-st-857-10677-0.php
+                - generic [ref=e843]: 
+                - text: Pouches / Clutches
+              - link " Travel bags" [ref=e844] [cursor=pointer]:
+                - /url: Travel-bags-men-st-857-10213-0.php
+                - generic [ref=e845]: 
+                - text: Travel bags
+              - link "All men's shoes " [ref=e847] [cursor=pointer]:
+                - /url: clearance-men-shoes.php
+                - text: All men's shoes
+                - generic [ref=e848]: 
+              - link "See all the clothing for men " [ref=e850] [cursor=pointer]:
+                - /url: clearance-men-clothes.php
+                - text: See all the clothing for men
+                - generic [ref=e851]: 
+              - link "All men's bags " [ref=e853] [cursor=pointer]:
+                - /url: clearance-men-bags.php
+                - text: All men's bags
+                - generic [ref=e854]: 
+            - generic [ref=e855]:
+              - link "Children" [ref=e857] [cursor=pointer]:
+                - /url: clearance-children.php
+              - link " Sandals" [ref=e858] [cursor=pointer]:
+                - /url: Sandals-children-st-857-10148-0.php
+                - generic [ref=e859]: 
+                - text: Sandals
+              - link " Trainers" [ref=e860] [cursor=pointer]:
+                - /url: Trainers-children-st-857-10157-0.php
+                - generic [ref=e861]: 
+                - text: Trainers
+              - link " Ankle boots / Boots" [ref=e862] [cursor=pointer]:
+                - /url: Ankle-boots-children-st-857-10127-0.php
+                - generic [ref=e863]: 
+                - text: Ankle boots / Boots
+              - link " Slippers" [ref=e864] [cursor=pointer]:
+                - /url: Slippers-children-st-857-10141-0.php
+                - generic [ref=e865]: 
+                - text: Slippers
+              - link " Flat shoes" [ref=e866] [cursor=pointer]:
+                - /url: Flat-shoes-children-st-857-10119-0.php
+                - generic [ref=e867]: 
+                - text: Flat shoes
+              - link " T-shirts & Polo shirts" [ref=e868] [cursor=pointer]:
+                - /url: T-shirts-ET-Polo-shirts-children-st-857-10170-0.php
+                - generic [ref=e869]: 
+                - text: T-shirts & Polo shirts
+              - link " Coats" [ref=e870] [cursor=pointer]:
+                - /url: Coats-children-st-857-10168-0.php
+                - generic [ref=e871]: 
+                - text: Coats
+              - link " Fleece" [ref=e872] [cursor=pointer]:
+                - /url: Fleece-children-st-857-10801-0.php
+                - generic [ref=e873]: 
+                - text: Fleece
+              - link " School bags" [ref=e874] [cursor=pointer]:
+                - /url: School-bags-children-st-857-10610-0.php
+                - generic [ref=e875]: 
+                - text: School bags
+              - link " Rucksacks" [ref=e876] [cursor=pointer]:
+                - /url: Rucksacks-children-st-857-10162-0.php
+                - generic [ref=e877]: 
+                - text: Rucksacks
+              - link " Pouches / Clutches" [ref=e878] [cursor=pointer]:
+                - /url: Pouches-Clutches-children-st-857-10677-0.php
+                - generic [ref=e879]: 
+                - text: Pouches / Clutches
+              - link "All shoes " [ref=e881] [cursor=pointer]:
+                - /url: clearance-children-shoes.php
+                - text: All shoes
+                - generic [ref=e882]: 
+              - link "Clothes " [ref=e884] [cursor=pointer]:
+                - /url: clearance-children-clothes.php
+                - text: Clothes
+                - generic [ref=e885]: 
+              - link "Bags " [ref=e887] [cursor=pointer]:
+                - /url: clearance-children-bags.php
+                - text: Bags
+                - generic [ref=e888]: 
+            - generic:
+              - link "Last sizes" [ref=e890] [cursor=pointer]:
+                - /url: last-size.php
+              - generic [ref=e891]: Shoes
+              - link "17" [ref=e893] [cursor=pointer]:
+                - /url: last-size-size-23.php
+              - link "18" [ref=e895] [cursor=pointer]:
+                - /url: last-size-size-24.php
+              - link "19" [ref=e897] [cursor=pointer]:
+                - /url: last-size-size-25.php
+              - link "20" [ref=e899] [cursor=pointer]:
+                - /url: last-size-size-26.php
+              - link "21" [ref=e901] [cursor=pointer]:
+                - /url: last-size-size-27.php
+              - link "22" [ref=e903] [cursor=pointer]:
+                - /url: last-size-size-28.php
+              - link "23" [ref=e905] [cursor=pointer]:
+                - /url: last-size-size-29.php
+              - link "24" [ref=e907] [cursor=pointer]:
+                - /url: last-size-size-30.php
+              - link "25" [ref=e909] [cursor=pointer]:
+                - /url: last-size-size-31.php
+              - link "26" [ref=e911] [cursor=pointer]:
+                - /url: last-size-size-32.php
+              - link "27" [ref=e913] [cursor=pointer]:
+                - /url: last-size-size-33.php
+              - link "28" [ref=e915] [cursor=pointer]:
+                - /url: last-size-size-34.php
+              - link "29" [ref=e917] [cursor=pointer]:
+                - /url: last-size-size-35.php
+              - link "30" [ref=e919] [cursor=pointer]:
+                - /url: last-size-size-36.php
+              - link "31" [ref=e921] [cursor=pointer]:
+                - /url: last-size-size-37.php
+              - link "32" [ref=e923] [cursor=pointer]:
+                - /url: last-size-size-38.php
+              - link "33" [ref=e925] [cursor=pointer]:
+                - /url: last-size-size-39.php
+              - link "34" [ref=e927] [cursor=pointer]:
+                - /url: last-size-size-40.php
+              - link "35" [ref=e929] [cursor=pointer]:
+                - /url: last-size-size-41.php
+              - link "36" [ref=e931] [cursor=pointer]:
+                - /url: last-size-size-1.php
+              - link "37" [ref=e933] [cursor=pointer]:
+                - /url: last-size-size-2.php
+              - link "38" [ref=e935] [cursor=pointer]:
+                - /url: last-size-size-3.php
+              - link "39" [ref=e937] [cursor=pointer]:
+                - /url: last-size-size-4.php
+              - link "40" [ref=e939] [cursor=pointer]:
+                - /url: last-size-size-5.php
+              - link "41" [ref=e941] [cursor=pointer]:
+                - /url: last-size-size-6.php
+              - link "42" [ref=e943] [cursor=pointer]:
+                - /url: last-size-size-7.php
+              - link "43" [ref=e945] [cursor=pointer]:
+                - /url: last-size-size-8.php
+              - link "44" [ref=e947] [cursor=pointer]:
+                - /url: last-size-size-9.php
+              - link "45" [ref=e949] [cursor=pointer]:
+                - /url: last-size-size-10.php
+              - link "46" [ref=e951] [cursor=pointer]:
+                - /url: last-size-size-11.php
+              - link "47" [ref=e953] [cursor=pointer]:
+                - /url: last-size-size-84.php
+              - link "48" [ref=e955] [cursor=pointer]:
+                - /url: last-size-size-85.php
+              - link "49" [ref=e957] [cursor=pointer]:
+                - /url: last-size-size-86.php
+              - link "50" [ref=e959] [cursor=pointer]:
+                - /url: last-size-size-105.php
+              - link "51" [ref=e961] [cursor=pointer]:
+                - /url: last-size-size-289.php
+              - link "S" [ref=e963] [cursor=pointer]:
+                - /url: last-size-size-15314.php
+              - generic [ref=e964]: Clothes
+              - link "XXS" [ref=e966] [cursor=pointer]:
+                - /url: last-size-size-14979.php
+              - link "XS" [ref=e968] [cursor=pointer]:
+                - /url: last-size-size-291.php
+              - link "S" [ref=e970] [cursor=pointer]:
+                - /url: last-size-size-282.php
+              - link "M" [ref=e972] [cursor=pointer]:
+                - /url: last-size-size-283.php
+              - link "L" [ref=e974] [cursor=pointer]:
+                - /url: last-size-size-284.php
+              - link "XL" [ref=e976] [cursor=pointer]:
+                - /url: last-size-size-285.php
+              - link "XXL" [ref=e978] [cursor=pointer]:
+                - /url: last-size-size-250.php
+              - link "3XL" [ref=e980] [cursor=pointer]:
+                - /url: last-size-size-604.php
+              - link "34" [ref=e982] [cursor=pointer]:
+                - /url: last-size-size-15066.php
+              - link "36" [ref=e984] [cursor=pointer]:
+                - /url: last-size-size-15067.php
+              - link "38" [ref=e986] [cursor=pointer]:
+                - /url: last-size-size-15068.php
+              - link "40" [ref=e988] [cursor=pointer]:
+                - /url: last-size-size-15069.php
+              - link "42" [ref=e990] [cursor=pointer]:
+                - /url: last-size-size-15070.php
+              - link "44" [ref=e992] [cursor=pointer]:
+                - /url: last-size-size-15071.php
+              - link "46" [ref=e994] [cursor=pointer]:
+                - /url: last-size-size-15072.php
+              - link "48" [ref=e996] [cursor=pointer]:
+                - /url: last-size-size-15073.php
+              - link "50" [ref=e998] [cursor=pointer]:
+                - /url: last-size-size-15074.php
+              - link "52" [ref=e1000] [cursor=pointer]:
+                - /url: last-size-size-15075.php
+              - link "54" [ref=e1002] [cursor=pointer]:
+                - /url: last-size-size-15076.php
+              - link "US 24" [ref=e1004] [cursor=pointer]:
+                - /url: last-size-size-15080.php
+              - link "US 25" [ref=e1006] [cursor=pointer]:
+                - /url: last-size-size-15081.php
+              - link "US 26" [ref=e1008] [cursor=pointer]:
+                - /url: last-size-size-662.php
+              - link "US 27" [ref=e1010] [cursor=pointer]:
+                - /url: last-size-size-649.php
+              - link "US 28" [ref=e1012] [cursor=pointer]:
+                - /url: last-size-size-641.php
+              - link "US 29" [ref=e1014] [cursor=pointer]:
+                - /url: last-size-size-642.php
+              - link "US 30" [ref=e1016] [cursor=pointer]:
+                - /url: last-size-size-643.php
+              - link "US 31" [ref=e1018] [cursor=pointer]:
+                - /url: last-size-size-15082.php
+              - link "US 32" [ref=e1020] [cursor=pointer]:
+                - /url: last-size-size-15083.php
+              - link "US 33" [ref=e1022] [cursor=pointer]:
+                - /url: last-size-size-15084.php
+              - link "US 34" [ref=e1024] [cursor=pointer]:
+                - /url: last-size-size-15085.php
+              - link "US 36" [ref=e1026] [cursor=pointer]:
+                - /url: last-size-size-15087.php
+              - link "US 38" [ref=e1028] [cursor=pointer]:
+                - /url: last-size-size-15089.php
+              - link "T0" [ref=e1030] [cursor=pointer]:
+                - /url: last-size-size-14828.php
+              - link "T1" [ref=e1032] [cursor=pointer]:
+                - /url: last-size-size-891.php
+              - link "T3" [ref=e1034] [cursor=pointer]:
+                - /url: last-size-size-716.php
+              - link "T4" [ref=e1036] [cursor=pointer]:
+                - /url: last-size-size-14868.php
+              - link "T6" [ref=e1038] [cursor=pointer]:
+                - /url: last-size-size-15110.php
+              - link "Newborn" [ref=e1040] [cursor=pointer]:
+                - /url: last-size-size-15893.php
+              - link "3 months" [ref=e1042] [cursor=pointer]:
+                - /url: last-size-size-15726.php
+              - link "6 months" [ref=e1044] [cursor=pointer]:
+                - /url: last-size-size-15727.php
+              - link "9 months" [ref=e1046] [cursor=pointer]:
+                - /url: last-size-size-15728.php
+              - link "12 mois" [ref=e1048] [cursor=pointer]:
+                - /url: last-size-size-15729.php
+              - link "18 months" [ref=e1050] [cursor=pointer]:
+                - /url: last-size-size-15730.php
+              - link "2 years" [ref=e1052] [cursor=pointer]:
+                - /url: last-size-size-15731.php
+              - link "3 ans" [ref=e1054] [cursor=pointer]:
+                - /url: last-size-size-15732.php
+              - link "4 years" [ref=e1056] [cursor=pointer]:
+                - /url: last-size-size-15733.php
+              - link "5 years" [ref=e1058] [cursor=pointer]:
+                - /url: last-size-size-15734.php
+              - link "6 years" [ref=e1060] [cursor=pointer]:
+                - /url: last-size-size-15735.php
+              - link "7 years" [ref=e1062] [cursor=pointer]:
+                - /url: last-size-size-15736.php
+              - link "8 years" [ref=e1064] [cursor=pointer]:
+                - /url: last-size-size-15737.php
+              - link "9 years" [ref=e1066] [cursor=pointer]:
+                - /url: last-size-size-15902.php
+              - link "10 years" [ref=e1068] [cursor=pointer]:
+                - /url: last-size-size-15738.php
+              - link "12 years" [ref=e1070] [cursor=pointer]:
+                - /url: last-size-size-15739.php
+              - link "14 years" [ref=e1072] [cursor=pointer]:
+                - /url: last-size-size-15740.php
+              - link "16 years" [ref=e1074] [cursor=pointer]:
+                - /url: last-size-size-15741.php
+              - link "18 ans" [ref=e1076] [cursor=pointer]:
+                - /url: last-size-size-19781.php
+        - listitem [ref=e1077]:
+          - link "Exclusives" [ref=e1078] [cursor=pointer]:
+            - /url: exclusives.php
+          - generic:
+            - generic [ref=e1079]:
+              - link "Betty London" [ref=e1081] [cursor=pointer]:
+                - /url: Betty-London-b939.php
+                - img "Betty London" [ref=e1082]
+              - link "Casual Attitude" [ref=e1084] [cursor=pointer]:
+                - /url: Casual-Attitude-b985.php
+                - img "Casual Attitude" [ref=e1085]
+            - generic [ref=e1086]:
+              - link "Moony Mood" [ref=e1088] [cursor=pointer]:
+                - /url: Moony-Mood-b551.php
+                - img "Moony Mood" [ref=e1089]
+              - link "Dream in Green" [ref=e1091] [cursor=pointer]:
+                - /url: Dream-in-Green-b940.php
+                - img "Dream in Green" [ref=e1092]
+            - generic [ref=e1093]:
+              - link "Fericelli" [ref=e1095] [cursor=pointer]:
+                - /url: Fericelli-b984.php
+                - img "Fericelli" [ref=e1096]
+              - link "Yurban" [ref=e1098] [cursor=pointer]:
+                - /url: Yurban-b1893.php
+                - img "Yurban" [ref=e1099]
+            - generic [ref=e1100]:
+              - link "Carlington" [ref=e1102] [cursor=pointer]:
+                - /url: Carlington-b472.php
+                - img "Carlington" [ref=e1103]
+              - link "BOTD" [ref=e1105] [cursor=pointer]:
+                - /url: BOTD-b29549.php
+                - img "BOTD" [ref=e1106]
+            - generic [ref=e1107]:
+              - link "Citrouille et Compagnie" [ref=e1109] [cursor=pointer]:
+                - /url: Citrouille-et-Compagnie-b1154.php
+                - img "Citrouille et Compagnie" [ref=e1110]
+              - link "So Size" [ref=e1112] [cursor=pointer]:
+                - /url: So-Size-b1542.php
+                - img "So Size" [ref=e1113]
+            - link "Our Exclusive Offers " [ref=e1115] [cursor=pointer]:
+              - /url: exclusives.php
+              - text: Our Exclusive Offers
+              - generic [ref=e1116]: 
+        - listitem [ref=e1117]:
+          - link "Luxury" [ref=e1118] [cursor=pointer]:
+            - /url: luxury.php
+          - generic:
+            - generic [ref=e1119]:
+              - link "Selected Brands" [ref=e1121] [cursor=pointer]:
+                - /url: marques.php?type=2
+              - link "ARIZONA LOVE" [ref=e1122] [cursor=pointer]:
+                - /url: ARIZONA-LOVE-b88825.php
+              - link "Alexis Mabille" [ref=e1123] [cursor=pointer]:
+                - /url: Alexis-Mabille-b901.php
+              - link "Anthology Paris" [ref=e1124] [cursor=pointer]:
+                - /url: Anthology-Paris-b88827.php
+              - link "Armani Exchange" [ref=e1125] [cursor=pointer]:
+                - /url: Armani-Exchange-st-11503-0.php
+              - link "Armani jeans" [ref=e1126] [cursor=pointer]:
+                - /url: Armani-jeans-b33342.php
+              - link "Azzaro" [ref=e1127] [cursor=pointer]:
+                - /url: Azzaro-b122.php
+              - link "BOSS" [ref=e1128] [cursor=pointer]:
+                - /url: hugo-boss.php
+              - link "Blauer" [ref=e1129] [cursor=pointer]:
+                - /url: Blauer-b89141.php
+              - link "Calvin Klein Jeans" [ref=e1130] [cursor=pointer]:
+                - /url: Calvin-Klein-Jeans-b403.php
+              - link "HUGO" [ref=e1131] [cursor=pointer]:
+                - /url: hugo-boss.php
+              - link "K-Way" [ref=e1132] [cursor=pointer]:
+                - /url: K-Way-b2430.php
+              - link "Karl Lagerfeld" [ref=e1133] [cursor=pointer]:
+                - /url: Karl-Lagerfeld-b44199.php
+              - link "UGG" [ref=e1134] [cursor=pointer]:
+                - /url: UGG-b409.php
+              - link "All luxury brands " [ref=e1136] [cursor=pointer]:
+                - /url: marques.php?type=2
+                - text: All luxury brands
+                - generic [ref=e1137]: 
+            - generic [ref=e1138]:
+              - link "Shoes " [ref=e1140] [cursor=pointer]:
+                - /url: luxury-shoes.php
+                - text: Shoes
+                - generic [ref=e1141]: 
+              - link " Trainers" [ref=e1142] [cursor=pointer]:
+                - /url: Trainers-st-10641-10157.php
+                - generic [ref=e1143]: 
+                - text: Trainers
+              - link " Sandals" [ref=e1144] [cursor=pointer]:
+                - /url: Sandals-st-10641-10148.php
+                - generic [ref=e1145]: 
+                - text: Sandals
+              - link " Flip-flops / Slides" [ref=e1146] [cursor=pointer]:
+                - /url: Flip-flops-Slides-st-10641-10155.php
+                - generic [ref=e1147]: 
+                - text: Flip-flops / Slides
+              - link " Ankle boots / Boots" [ref=e1148] [cursor=pointer]:
+                - /url: Ankle-boots-st-10641-10127.php
+                - generic [ref=e1149]: 
+                - text: Ankle boots / Boots
+              - link " Loafers & Boat shoes" [ref=e1150] [cursor=pointer]:
+                - /url: Loafers-et-Boat-shoes-st-10641-10129.php
+                - generic [ref=e1151]: 
+                - text: Loafers & Boat shoes
+              - link " Mules / Clogs" [ref=e1152] [cursor=pointer]:
+                - /url: Mules-Clogs-st-10641-10139.php
+                - generic [ref=e1153]: 
+                - text: Mules / Clogs
+              - link " Boots" [ref=e1154] [cursor=pointer]:
+                - /url: Boots-st-10641-10124.php
+                - generic [ref=e1155]: 
+                - text: Boots
+              - link " Slippers" [ref=e1156] [cursor=pointer]:
+                - /url: Slippers-st-10641-10141.php
+                - generic [ref=e1157]: 
+                - text: Slippers
+              - link " Court shoes" [ref=e1158] [cursor=pointer]:
+                - /url: Court-shoes-st-10641-10134.php
+                - generic [ref=e1159]: 
+                - text: Court shoes
+              - link " Flat shoes" [ref=e1160] [cursor=pointer]:
+                - /url: Flat-shoes-st-10641-10119.php
+                - generic [ref=e1161]: 
+                - text: Flat shoes
+              - link " Espadrilles" [ref=e1162] [cursor=pointer]:
+                - /url: Espadrilles-st-10641-10135.php
+                - generic [ref=e1163]: 
+                - text: Espadrilles
+              - link " Derby shoes & Brogue shoes" [ref=e1164] [cursor=pointer]:
+                - /url: Derby-shoes-et-Brogue-shoes-st-10641-10156.php
+                - generic [ref=e1165]: 
+                - text: Derby shoes & Brogue shoes
+              - link " Slip ons" [ref=e1166] [cursor=pointer]:
+                - /url: Slip-ons-st-10641-10152.php
+                - generic [ref=e1167]: 
+                - text: Slip ons
+              - link "All luxury shoes " [ref=e1169] [cursor=pointer]:
+                - /url: luxury-shoes.php
+                - text: All luxury shoes
+                - generic [ref=e1170]: 
+            - generic [ref=e1171]:
+              - link "Leather goods " [ref=e1173] [cursor=pointer]:
+                - /url: luxury-bags.php
+                - text: Leather goods
+                - generic [ref=e1174]: 
+              - link " Shopper bags" [ref=e1175] [cursor=pointer]:
+                - /url: Shopper-bags-st-10641-10674.php
+                - generic [ref=e1176]: 
+                - text: Shopper bags
+              - link " Handbags" [ref=e1177] [cursor=pointer]:
+                - /url: Handbags-st-10641-10160.php
+                - generic [ref=e1178]: 
+                - text: Handbags
+              - link " Messenger / Shoulder bags" [ref=e1179] [cursor=pointer]:
+                - /url: Shoulder-bags-st-10641-10147.php
+                - generic [ref=e1180]: 
+                - text: Messenger / Shoulder bags
+              - link " Pouches / Clutches" [ref=e1181] [cursor=pointer]:
+                - /url: Pouches-Clutches-st-10641-10677.php
+                - generic [ref=e1182]: 
+                - text: Pouches / Clutches
+              - link " Rucksacks" [ref=e1183] [cursor=pointer]:
+                - /url: Rucksacks-st-10641-10162.php
+                - generic [ref=e1184]: 
+                - text: Rucksacks
+              - link " Wallets / Purses" [ref=e1185] [cursor=pointer]:
+                - /url: Wallet-Purse-st-10641-10201.php
+                - generic [ref=e1186]: 
+                - text: Wallets / Purses
+              - link " Briefcases" [ref=e1187] [cursor=pointer]:
+                - /url: Briefcases-st-10641-10683.php
+                - generic [ref=e1188]: 
+                - text: Briefcases
+              - link " Sports bags" [ref=e1189] [cursor=pointer]:
+                - /url: Sports-bags-st-10641-10146.php
+                - generic [ref=e1190]: 
+                - text: Sports bags
+              - link " Travel bags" [ref=e1191] [cursor=pointer]:
+                - /url: Travel-bags-st-10641-10213.php
+                - generic [ref=e1192]: 
+                - text: Travel bags
+              - link " Vanity bags/ Toiletry bags" [ref=e1193] [cursor=pointer]:
+                - /url: Vanity-bags-Toiletry-bags-st-10641-10673.php
+                - generic [ref=e1194]: 
+                - text: Vanity bags/ Toiletry bags
+              - link " Suitcase" [ref=e1195] [cursor=pointer]:
+                - /url: Suitcase-st-10641-10215.php
+                - generic [ref=e1196]: 
+                - text: Suitcase
+              - link "All luxury leather goods " [ref=e1198] [cursor=pointer]:
+                - /url: luxury-bags.php
+                - text: All luxury leather goods
+                - generic [ref=e1199]: 
+    - text: 
+    - generic [ref=e1200]:
+      - generic [ref=e1201]:
+        - generic [ref=e1202]: Fashion as seen by
+        - generic [ref=e1203]:
+          - generic [ref=e1204]:
+            - link "@alexandra.lauclair | Moony Mood" [ref=e1206] [cursor=pointer]:
+              - /url: Moony-Mood-EDEN-x30726250.php
+              - generic [ref=e1207]: "@alexandra.lauclair | Moony Mood"
+            - link "@laurine__br | adidas" [ref=e1209] [cursor=pointer]:
+              - /url: adidas-adizero-Evo-SL-W-x29991981.php
+              - generic [ref=e1210]: "@laurine__br | adidas"
+            - link "@rodrigocnj | Casual Attitude" [ref=e1212] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e1213]: "@rodrigocnj | Casual Attitude"
+            - link "@urbanblueville | Vivienne Westwood" [ref=e1215] [cursor=pointer]:
+              - /url: Vivienne-Westwood-BELLE-HEART-FRAME-PURSE-x30931076.php
+              - generic [ref=e1216]: "@urbanblueville | Vivienne Westwood"
+            - link "@thuvnn | Vagabond Shoemakers" [ref=e1218] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e1219]: "@thuvnn | Vagabond Shoemakers"
+            - link "@alinaal.jpg | adidas" [ref=e1221] [cursor=pointer]:
+              - /url: adidas-BARREDA-MARY-JANE-x31020216.php
+              - generic [ref=e1222]: "@alinaal.jpg | adidas"
+            - link "@its.finnii | Havaianas" [ref=e1224] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=e1225]: "@its.finnii | Havaianas"
+            - link "@agulax | New Balance" [ref=e1227] [cursor=pointer]:
+              - /url: New-Balance-530-x31112301.php
+              - generic [ref=e1228]: "@agulax | New Balance"
+          - generic [ref=e1229] [cursor=pointer]: 
+          - generic [ref=e1230] [cursor=pointer]: 
+      - generic [ref=e1231]:
+        - generic [ref=e1232]: Inspirations
+        - generic [ref=e1233]:
+          - generic [ref=e1234]:
+            - generic [ref=e1235]:
+              - link "Summer romance" [ref=e1236] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=33366
+                - img "Summer romance" [ref=e1238]
+              - generic [ref=e1239]:
+                - generic [ref=e1240]: Summer romance
+                - link "Shop " [ref=e1243] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=33366
+                  - text: Shop
+                  - generic [ref=e1244]: 
+            - generic [ref=e1245]:
+              - link "Under the sea" [ref=e1246] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=33318
+                - img "Under the sea" [ref=e1248]
+              - generic [ref=e1249]:
+                - generic [ref=e1250]: Under the sea
+                - link "See models " [ref=e1253] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=33318
+                  - text: See models
+                  - generic [ref=e1254]: 
+            - generic [ref=e1255]:
+              - link "Sportswear" [ref=e1256] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=33270
+                - img "Sportswear" [ref=e1258]
+              - generic [ref=e1259]:
+                - generic [ref=e1260]: Sportswear
+                - link "I've been won over " [ref=e1263] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=33270
+                  - text: I've been won over
+                  - generic [ref=e1264]: 
+            - generic [ref=e1265]:
+              - link "Sporty spirit" [ref=e1266] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=33222
+                - img "Sporty spirit" [ref=e1268]
+              - generic [ref=e1269]:
+                - generic [ref=e1270]: Sporty spirit
+                - link "Shop " [ref=e1273] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=33222
+                  - text: Shop
+                  - generic [ref=e1274]: 
+            - generic [ref=e1275]:
+              - link "Summer fashion" [ref=e1276] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=33174
+                - img "Summer fashion" [ref=e1278]
+              - generic [ref=e1279]:
+                - generic [ref=e1280]: Summer fashion
+                - link "Shop " [ref=e1283] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=33174
+                  - text: Shop
+                  - generic [ref=e1284]: 
+            - generic [ref=e1285]:
+              - link "Striped clothing" [ref=e1286] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=33126
+                - img "Striped clothing" [ref=e1288]
+              - generic [ref=e1289]:
+                - generic [ref=e1290]: Striped clothing
+                - link "I've been won over " [ref=e1293] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=33126
+                  - text: I've been won over
+                  - generic [ref=e1294]: 
+            - generic [ref=e1295]:
+              - link "Boho style" [ref=e1296] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=33078
+                - img "Boho style" [ref=e1298]
+              - generic [ref=e1299]:
+                - generic [ref=e1300]: Boho style
+                - link "Shop " [ref=e1303] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=33078
+                  - text: Shop
+                  - generic [ref=e1304]: 
+            - generic [ref=e1305]:
+              - link "Flower mania" [ref=e1306] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=33030
+                - img "Flower mania" [ref=e1308]
+              - generic [ref=e1309]:
+                - generic [ref=e1310]: Flower mania
+                - link "Shop " [ref=e1313] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=33030
+                  - text: Shop
+                  - generic [ref=e1314]: 
+            - generic [ref=e1315]:
+              - link "90s minimalist" [ref=e1316] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=32982
+                - img "90s minimalist" [ref=e1318]
+              - generic [ref=e1319]:
+                - generic [ref=e1320]: 90s minimalist
+                - link "I've been won over " [ref=e1323] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=32982
+                  - text: I've been won over
+                  - generic [ref=e1324]: 
+            - generic [ref=e1325]:
+              - link "Polka dots" [ref=e1326] [cursor=pointer]:
+                - /url: tendances_hebdo.php?tendance_id=32934
+                - img "Polka dots" [ref=e1328]
+              - generic [ref=e1329]:
+                - generic [ref=e1330]: Polka dots
+                - link "Shop " [ref=e1333] [cursor=pointer]:
+                  - /url: tendances_hebdo.php?tendance_id=32934
+                  - text: Shop
+                  - generic [ref=e1334]: 
+            - link "See all trends " [ref=e1339] [cursor=pointer]:
+              - /url: tendances_hebdo.php
+              - text: See all trends
+              - generic [ref=e1340]: 
+          - generic [ref=e1341] [cursor=pointer]: 
+          - generic [ref=e1342] [cursor=pointer]: 
+      - generic [ref=e1343]:
+        - link "Bags" [ref=e1344] [cursor=pointer]:
+          - /url: bags.php
+          - img "Bags" [ref=e1346]
+        - generic [ref=e1347]:
+          - generic [ref=e1348]: Bags
+          - generic [ref=e1349]: Hand bags, Messenger bags, Rucksacks...
+          - generic [ref=e1351]:
+            - link "See all" [ref=e1352] [cursor=pointer]:
+              - /url: bags.php
+            - text: 
+      - generic [ref=e1353]:
+        - generic [ref=e1354]: Last viewed items - Shoes
+        - generic [ref=e1355]:
+          - generic [ref=e1356]:
+            - generic [ref=e1357]:
+              - link "BIRKENSTOCK Madrid" [ref=e1358] [cursor=pointer]:
+                - /url: BIRKENSTOCK-Madrid-x8012.php
+                - img "BIRKENSTOCK Madrid" [ref=e1360]
+              - link "BIRKENSTOCK" [ref=e1361] [cursor=pointer]:
+                - /url: BIRKENSTOCK-Madrid-x8012.php
+              - link "Madrid" [ref=e1362] [cursor=pointer]:
+                - /url: BIRKENSTOCK-Madrid-x8012.php
+              - link "88,00 €" [ref=e1363] [cursor=pointer]:
+                - /url: BIRKENSTOCK-Madrid-x8012.php
+            - generic [ref=e1364]:
+              - link "Converse CHUCK TAYLOR ALL STAR CORE OX" [ref=e1365] [cursor=pointer]:
+                - /url: Converse-CHUCK-TAYLOR-ALL-STAR-CORE-OX-x1562.php
+                - img "Converse CHUCK TAYLOR ALL STAR CORE OX" [ref=e1367]
+              - link "Converse" [ref=e1368] [cursor=pointer]:
+                - /url: Converse-CHUCK-TAYLOR-ALL-STAR-CORE-OX-x1562.php
+              - link "CHUCK TAYLOR ALL STAR CORE OX" [ref=e1369] [cursor=pointer]:
+                - /url: Converse-CHUCK-TAYLOR-ALL-STAR-CORE-OX-x1562.php
+              - link "77,00 €" [ref=e1370] [cursor=pointer]:
+                - /url: Converse-CHUCK-TAYLOR-ALL-STAR-CORE-OX-x1562.php
+            - generic [ref=e1371]:
+              - link "Asics GEL-1130" [ref=e1372] [cursor=pointer]:
+                - /url: Asics-GEL-1130-x28409463.php
+                - img "Asics GEL-1130" [ref=e1374]
+              - link "Asics" [ref=e1375] [cursor=pointer]:
+                - /url: Asics-GEL-1130-x28409463.php
+              - link "GEL-1130" [ref=e1376] [cursor=pointer]:
+                - /url: Asics-GEL-1130-x28409463.php
+              - link "110,00 €" [ref=e1377] [cursor=pointer]:
+                - /url: Asics-GEL-1130-x28409463.php
+            - generic [ref=e1378]:
+              - link "Les Tropeziennes par M.Belarbi HERILO" [ref=e1379] [cursor=pointer]:
+                - /url: Les-Tropeziennes-par-M.Belarbi-HERILO-x6951154.php
+                - img "Les Tropeziennes par M.Belarbi HERILO" [ref=e1381]
+              - link "Les Tropeziennes par M.Belarbi" [ref=e1382] [cursor=pointer]:
+                - /url: Les-Tropeziennes-par-M.Belarbi-HERILO-x6951154.php
+              - link "HERILO" [ref=e1383] [cursor=pointer]:
+                - /url: Les-Tropeziennes-par-M.Belarbi-HERILO-x6951154.php
+              - link "66,00 €" [ref=e1384] [cursor=pointer]:
+                - /url: Les-Tropeziennes-par-M.Belarbi-HERILO-x6951154.php
+            - generic [ref=e1385]:
+              - link "Cacatoès RIO DE JANEIRO" [ref=e1386] [cursor=pointer]:
+                - /url: Cacatoes-RIO-DE-JANEIRO-x27420951.php
+                - img "Cacatoès RIO DE JANEIRO" [ref=e1388]
+              - link "Cacatoès" [ref=e1389] [cursor=pointer]:
+                - /url: Cacatoes-RIO-DE-JANEIRO-x27420951.php
+              - link "RIO DE JANEIRO" [ref=e1390] [cursor=pointer]:
+                - /url: Cacatoes-RIO-DE-JANEIRO-x27420951.php
+              - link "39,00 €" [ref=e1391] [cursor=pointer]:
+                - /url: Cacatoes-RIO-DE-JANEIRO-x27420951.php
+            - generic [ref=e1392]:
+              - link "Crocs CLASSIC" [ref=e1393] [cursor=pointer]:
+                - /url: Crocs-CLASSIC-x175733.php
+                - img "Crocs CLASSIC" [ref=e1395]
+              - link "Crocs" [ref=e1396] [cursor=pointer]:
+                - /url: Crocs-CLASSIC-x175733.php
+              - link "CLASSIC" [ref=e1397] [cursor=pointer]:
+                - /url: Crocs-CLASSIC-x175733.php
+              - link "60,00 €" [ref=e1398] [cursor=pointer]:
+                - /url: Crocs-CLASSIC-x175733.php
+            - generic [ref=e1399]:
+              - link "Les Petites Bombes FIRMA" [ref=e1400] [cursor=pointer]:
+                - /url: Les-Petites-Bombes-FIRMA-x24528896.php
+                - img "Les Petites Bombes FIRMA" [ref=e1402]
+              - link "Les Petites Bombes" [ref=e1403] [cursor=pointer]:
+                - /url: Les-Petites-Bombes-FIRMA-x24528896.php
+              - link "FIRMA" [ref=e1404] [cursor=pointer]:
+                - /url: Les-Petites-Bombes-FIRMA-x24528896.php
+              - link "44,00 € 35,20 €" [ref=e1405] [cursor=pointer]:
+                - /url: Les-Petites-Bombes-FIRMA-x24528896.php
+            - generic [ref=e1406]:
+              - link "Vans KNU SKOOL" [ref=e1407] [cursor=pointer]:
+                - /url: Vans-KNU-SKOOL-x26050298.php
+                - img "Vans KNU SKOOL" [ref=e1409]
+              - link "Vans" [ref=e1410] [cursor=pointer]:
+                - /url: Vans-KNU-SKOOL-x26050298.php
+              - link "KNU SKOOL" [ref=e1411] [cursor=pointer]:
+                - /url: Vans-KNU-SKOOL-x26050298.php
+              - link "105,00 €" [ref=e1412] [cursor=pointer]:
+                - /url: Vans-KNU-SKOOL-x26050298.php
+            - generic [ref=e1413]:
+              - link "Dr. Martens Blaire Black Athena" [ref=e1414] [cursor=pointer]:
+                - /url: Dr.-Martens-Blaire-Black-Athena-x28720958.php
+                - img "Dr. Martens Blaire Black Athena" [ref=e1416]
+              - link "Dr. Martens" [ref=e1417] [cursor=pointer]:
+                - /url: Dr.-Martens-Blaire-Black-Athena-x28720958.php
+              - link "Blaire Black Athena" [ref=e1418] [cursor=pointer]:
+                - /url: Dr.-Martens-Blaire-Black-Athena-x28720958.php
+              - link "143,00 €" [ref=e1419] [cursor=pointer]:
+                - /url: Dr.-Martens-Blaire-Black-Athena-x28720958.php
+            - generic [ref=e1420]:
+              - link "Superga 2750 CLASSIC" [ref=e1421] [cursor=pointer]:
+                - /url: Superga-2750-CLASSIC-x6008.php
+                - img "Superga 2750 CLASSIC" [ref=e1423]
+              - link "Superga" [ref=e1424] [cursor=pointer]:
+                - /url: Superga-2750-CLASSIC-x6008.php
+              - link "2750 CLASSIC" [ref=e1425] [cursor=pointer]:
+                - /url: Superga-2750-CLASSIC-x6008.php
+              - link "83,00 €" [ref=e1426] [cursor=pointer]:
+                - /url: Superga-2750-CLASSIC-x6008.php
+            - generic [ref=e1427]:
+              - link "L'Atelier Tropézien FANNY" [ref=e1428] [cursor=pointer]:
+                - /url: L-Atelier-Tropezien-FANNY-x24610362.php
+                - img "L'Atelier Tropézien FANNY" [ref=e1430]
+              - link "L'Atelier Tropézien" [ref=e1431] [cursor=pointer]:
+                - /url: L-Atelier-Tropezien-FANNY-x24610362.php
+              - link "FANNY" [ref=e1432] [cursor=pointer]:
+                - /url: L-Atelier-Tropezien-FANNY-x24610362.php
+              - link "65,00 €" [ref=e1433] [cursor=pointer]:
+                - /url: L-Atelier-Tropezien-FANNY-x24610362.php
+            - generic [ref=e1434]:
+              - link "Victoria TENNIS 1915 INGLESA TOILE" [ref=e1435] [cursor=pointer]:
+                - /url: Victoria-TENNIS-1915-INGLESA-TOILE-x42323.php
+                - img "Victoria TENNIS 1915 INGLESA TOILE" [ref=e1437]
+              - link "Victoria" [ref=e1438] [cursor=pointer]:
+                - /url: Victoria-TENNIS-1915-INGLESA-TOILE-x42323.php
+              - link "TENNIS 1915 INGLESA TOILE" [ref=e1439] [cursor=pointer]:
+                - /url: Victoria-TENNIS-1915-INGLESA-TOILE-x42323.php
+              - link "43,00 €" [ref=e1440] [cursor=pointer]:
+                - /url: Victoria-TENNIS-1915-INGLESA-TOILE-x42323.php
+            - generic [ref=e1441]:
+              - link "New Balance 530" [ref=e1442] [cursor=pointer]:
+                - /url: New-Balance-530-x21324064.php
+                - img "New Balance 530" [ref=e1444]
+              - link "New Balance" [ref=e1445] [cursor=pointer]:
+                - /url: New-Balance-530-x21324064.php
+              - link "530" [ref=e1446] [cursor=pointer]:
+                - /url: New-Balance-530-x21324064.php
+              - link "132,00 €" [ref=e1447] [cursor=pointer]:
+                - /url: New-Balance-530-x21324064.php
+            - generic [ref=e1448]:
+              - link "Tamaris 28300-001" [ref=e1449] [cursor=pointer]:
+                - /url: Tamaris-28300-001-x24300027.php
+                - img "Tamaris 28300-001" [ref=e1451]
+              - link "Tamaris" [ref=e1452] [cursor=pointer]:
+                - /url: Tamaris-28300-001-x24300027.php
+              - link "28300-001" [ref=e1453] [cursor=pointer]:
+                - /url: Tamaris-28300-001-x24300027.php
+              - link "55,00 €" [ref=e1454] [cursor=pointer]:
+                - /url: Tamaris-28300-001-x24300027.php
+            - generic [ref=e1455]:
+              - link "Havaianas SLIM" [ref=e1456] [cursor=pointer]:
+                - /url: Havaianas-SLIM-x42129.php
+                - img "Havaianas SLIM" [ref=e1458]
+              - link "Havaianas" [ref=e1459] [cursor=pointer]:
+                - /url: Havaianas-SLIM-x42129.php
+              - link "SLIM" [ref=e1460] [cursor=pointer]:
+                - /url: Havaianas-SLIM-x42129.php
+              - link "33,00 €" [ref=e1461] [cursor=pointer]:
+                - /url: Havaianas-SLIM-x42129.php
+            - generic [ref=e1462]:
+              - link "Citrouille et Compagnie ASMILO" [ref=e1463] [cursor=pointer]:
+                - /url: Citrouille-et-Compagnie-ASMILO-x29130767.php
+                - img "Citrouille et Compagnie ASMILO" [ref=e1465]
+              - link "Citrouille et Compagnie" [ref=e1466] [cursor=pointer]:
+                - /url: Citrouille-et-Compagnie-ASMILO-x29130767.php
+              - link "ASMILO" [ref=e1467] [cursor=pointer]:
+                - /url: Citrouille-et-Compagnie-ASMILO-x29130767.php
+              - link "39,00 €" [ref=e1468] [cursor=pointer]:
+                - /url: Citrouille-et-Compagnie-ASMILO-x29130767.php
+          - generic [ref=e1469] [cursor=pointer]: 
+          - generic [ref=e1470] [cursor=pointer]: 
+      - generic [ref=e1471]:
+        - generic [ref=e1472]: Latest Brands
+        - generic [ref=e1473]:
+          - generic [ref=e1474]:
+            - link "LANCASTER LANCASTER" [ref=e1476] [cursor=pointer]:
+              - /url: LANCASTER-b59834.php#rst
+              - img "LANCASTER" [ref=e1477]
+              - generic [ref=e1478]: LANCASTER
+            - link "Patagonia Patagonia" [ref=e1480] [cursor=pointer]:
+              - /url: Patagonia-b671.php#rst
+              - img "Patagonia" [ref=e1481]
+              - generic [ref=e1482]: Patagonia
+            - link "Levi's Levi's" [ref=e1484] [cursor=pointer]:
+              - /url: Levi-s-b95.php#rst
+              - img "Levi's" [ref=e1485]
+              - generic [ref=e1486]: Levi's
+            - link "K-Way K-Way" [ref=e1488] [cursor=pointer]:
+              - /url: K-Way-b2430.php#rst
+              - img "K-Way" [ref=e1489]
+              - generic [ref=e1490]: K-Way
+            - link "Guess Guess" [ref=e1492] [cursor=pointer]:
+              - /url: Guess-b775.php#rst
+              - img "Guess" [ref=e1493]
+              - generic [ref=e1494]: Guess
+            - link "Coach Coach" [ref=e1496] [cursor=pointer]:
+              - /url: Coach-b59002.php#rst
+              - img "Coach" [ref=e1497]
+              - generic [ref=e1498]: Coach
+            - link "Lauren Ralph Lauren Lauren Ralph Lauren" [ref=e1500] [cursor=pointer]:
+              - /url: Ralph-Lauren-st-11220-0.php#rst
+              - img "Lauren Ralph Lauren" [ref=e1501]
+              - generic [ref=e1502]: Lauren Ralph Lauren
+            - link "Jack & Jones Jack & Jones" [ref=e1504] [cursor=pointer]:
+              - /url: Jack-ET-Jones-b1483.php#rst
+              - img "Jack & Jones" [ref=e1505]
+              - generic [ref=e1506]: Jack & Jones
+            - link "Only Only" [ref=e1508] [cursor=pointer]:
+              - /url: Only-b1500.php#rst
+              - img "Only" [ref=e1509]
+              - generic [ref=e1510]: Only
+            - link "Polo Ralph Lauren Polo Ralph Lauren" [ref=e1512] [cursor=pointer]:
+              - /url: Ralph-Lauren-st-11220-0.php#rst
+              - img "Polo Ralph Lauren" [ref=e1513]
+              - generic [ref=e1514]: Polo Ralph Lauren
+            - link "The North Face The North Face" [ref=e1516] [cursor=pointer]:
+              - /url: The-North-Face-b627.php#rst
+              - img "The North Face" [ref=e1517]
+              - generic [ref=e1518]: The North Face
+            - link "Nat et Nin Nat et Nin" [ref=e1520] [cursor=pointer]:
+              - /url: Nat-et-Nin-b579.php#rst
+              - img "Nat et Nin" [ref=e1521]
+              - generic [ref=e1522]: Nat et Nin
+          - generic [ref=e1523] [cursor=pointer]: 
+          - generic [ref=e1524] [cursor=pointer]: 
+      - generic [ref=e1525]:
+        - link "Carlington" [ref=e1526] [cursor=pointer]:
+          - /url: Carlington-b472.php
+          - img "Carlington" [ref=e1528]
+        - generic [ref=e1529]:
+          - generic [ref=e1530]: Carlington
+          - generic [ref=e1531]: Don't miss out on these new items
+          - generic [ref=e1533]:
+            - link "Shop" [ref=e1534] [cursor=pointer]:
+              - /url: Carlington-b472.php
+            - text: 
+      - generic [ref=e1535]:
+        - generic [ref=e1536]: Latest Brands
+        - generic [ref=e1537]:
+          - generic [ref=e1538]:
+            - link "New Balance New Balance" [ref=e1540] [cursor=pointer]:
+              - /url: New-Balance-b337.php#rst
+              - img "New Balance" [ref=e1541]
+              - generic [ref=e1542]: New Balance
+            - link "Aigle Aigle" [ref=e1544] [cursor=pointer]:
+              - /url: Aigle-b16.php#rst
+              - img "Aigle" [ref=e1545]
+              - generic [ref=e1546]: Aigle
+            - link "Skechers Skechers" [ref=e1548] [cursor=pointer]:
+              - /url: skechers.php#rst
+              - img "Skechers" [ref=e1549]
+              - generic [ref=e1550]: Skechers
+            - link "Les Tropeziennes par M.Belarbi Les Tropeziennes par M.Belarbi" [ref=e1552] [cursor=pointer]:
+              - /url: Les-Tropeziennes-par-M.Belarbi-b118.php#rst
+              - img "Les Tropeziennes par M.Belarbi" [ref=e1553]
+              - generic [ref=e1554]: Les Tropeziennes par M.Belarbi
+            - link "Crocs Crocs" [ref=e1556] [cursor=pointer]:
+              - /url: Crocs-b508.php#rst
+              - img "Crocs" [ref=e1557]
+              - generic [ref=e1558]: Crocs
+            - link "Converse Converse" [ref=e1560] [cursor=pointer]:
+              - /url: Converse-b5.php#rst
+              - img "Converse" [ref=e1561]
+              - generic [ref=e1562]: Converse
+            - link "Vans Vans" [ref=e1564] [cursor=pointer]:
+              - /url: Vans-b52.php#rst
+              - img "Vans" [ref=e1565]
+              - generic [ref=e1566]: Vans
+            - link "Semerdjian Semerdjian" [ref=e1568] [cursor=pointer]:
+              - /url: Semerdjian-b61485.php#rst
+              - img "Semerdjian" [ref=e1569]
+              - generic [ref=e1570]: Semerdjian
+            - link "Dr. Martens Dr. Martens" [ref=e1572] [cursor=pointer]:
+              - /url: Dr.-Martens-b76.php#rst
+              - img "Dr. Martens" [ref=e1573]
+              - generic [ref=e1574]: Dr. Martens
+            - link "Asics Asics" [ref=e1576] [cursor=pointer]:
+              - /url: Asics-b63.php#rst
+              - img "Asics" [ref=e1577]
+              - generic [ref=e1578]: Asics
+            - link "adidas adidas" [ref=e1580] [cursor=pointer]:
+              - /url: adidas.php#rst
+              - img "adidas" [ref=e1581]
+              - generic [ref=e1582]: adidas
+            - link "ALOHAS ALOHAS" [ref=e1584] [cursor=pointer]:
+              - /url: ALOHAS-b88139.php#rst
+              - img "ALOHAS" [ref=e1585]
+              - generic [ref=e1586]: ALOHAS
+            - link "Clarks Clarks" [ref=e1588] [cursor=pointer]:
+              - /url: Clarks-b21.php#rst
+              - img "Clarks" [ref=e1589]
+              - generic [ref=e1590]: Clarks
+            - link "Timberland Timberland" [ref=e1592] [cursor=pointer]:
+              - /url: Timberland-b103.php#rst
+              - img "Timberland" [ref=e1593]
+              - generic [ref=e1594]: Timberland
+            - link "UGG UGG" [ref=e1596] [cursor=pointer]:
+              - /url: UGG-b409.php#rst
+              - img "UGG" [ref=e1597]
+              - generic [ref=e1598]: UGG
+            - link "BIRKENSTOCK" [ref=e1600] [cursor=pointer]:
+              - /url: birkenstock.php
+              - img "BIRKENSTOCK" [ref=e1601]
+          - generic [ref=e1602] [cursor=pointer]: 
+          - generic [ref=e1603] [cursor=pointer]: 
+      - generic [ref=e1604]:
+        - link "Moony Mood" [ref=e1605] [cursor=pointer]:
+          - /url: Moony-Mood-b551.php
+          - img "Moony Mood" [ref=e1607]
+        - generic [ref=e1608]:
+          - generic [ref=e1609]: Moony Mood
+          - generic [ref=e1610]: Check the new range
+          - generic [ref=e1612]:
+            - link "Shop" [ref=e1613] [cursor=pointer]:
+              - /url: Moony-Mood-b551.php
+            - text: 
+      - generic [ref=e1614]:
+        - generic [ref=e1615]: Last viewed items - Clothes
+        - generic [ref=e1616]:
+          - generic [ref=e1617]:
+            - generic [ref=e1618]:
+              - link "Levi's SS ORIGINAL HM TEE" [ref=e1619] [cursor=pointer]:
+                - /url: Levi-s-SS-ORIGINAL-HM-TEE-x24250910.php
+                - img "Levi's SS ORIGINAL HM TEE" [ref=e1621]
+              - link "Levi's" [ref=e1622] [cursor=pointer]:
+                - /url: Levi-s-SS-ORIGINAL-HM-TEE-x24250910.php
+              - link "SS ORIGINAL HM TEE" [ref=e1623] [cursor=pointer]:
+                - /url: Levi-s-SS-ORIGINAL-HM-TEE-x24250910.php
+              - link "28,00 €" [ref=e1624] [cursor=pointer]:
+                - /url: Levi-s-SS-ORIGINAL-HM-TEE-x24250910.php
+            - generic [ref=e1625]:
+              - link "BOSS Passenger" [ref=e1626] [cursor=pointer]:
+                - /url: BOSS-Passenger-x29836693.php
+                - img "BOSS Passenger" [ref=e1628]
+              - link "BOSS" [ref=e1629] [cursor=pointer]:
+                - /url: BOSS-Passenger-x29836693.php
+              - link "Passenger" [ref=e1630] [cursor=pointer]:
+                - /url: BOSS-Passenger-x29836693.php
+              - link "88,00 €" [ref=e1631] [cursor=pointer]:
+                - /url: BOSS-Passenger-x29836693.php
+            - generic [ref=e1632]:
+              - link "Teddy Smith SYTRO" [ref=e1633] [cursor=pointer]:
+                - /url: Teddy-Smith-SYTRO-x4700380.php
+                - img "Teddy Smith SYTRO" [ref=e1635]
+              - link "Teddy Smith" [ref=e1636] [cursor=pointer]:
+                - /url: Teddy-Smith-SYTRO-x4700380.php
+              - link "SYTRO" [ref=e1637] [cursor=pointer]:
+                - /url: Teddy-Smith-SYTRO-x4700380.php
+              - link "44,00 €" [ref=e1638] [cursor=pointer]:
+                - /url: Teddy-Smith-SYTRO-x4700380.php
+            - generic [ref=e1639]:
+              - link "Fred Perry TWIN TIPPED T-SHIRT" [ref=e1640] [cursor=pointer]:
+                - /url: Fred-Perry-TWIN-TIPPED-T-SHIRT-x30693697.php
+                - img "Fred Perry TWIN TIPPED T-SHIRT" [ref=e1642]
+              - link "Fred Perry" [ref=e1643] [cursor=pointer]:
+                - /url: Fred-Perry-TWIN-TIPPED-T-SHIRT-x30693697.php
+              - link "TWIN TIPPED T-SHIRT" [ref=e1644] [cursor=pointer]:
+                - /url: Fred-Perry-TWIN-TIPPED-T-SHIRT-x30693697.php
+              - link "66,00 €" [ref=e1645] [cursor=pointer]:
+                - /url: Fred-Perry-TWIN-TIPPED-T-SHIRT-x30693697.php
+            - generic [ref=e1646]:
+              - link "K-Way LE VRAI PETIT CLAUDE 4.0 100 % NYLON RECYCLED" [ref=e1647] [cursor=pointer]:
+                - /url: K-Way-LE-VRAI-PETIT-CLAUDE-4.0-100-NYLON-RECYCLED-x28730412.php
+                - img "K-Way LE VRAI PETIT CLAUDE 4.0 100 % NYLON RECYCLED" [ref=e1649]
+              - link "K-Way" [ref=e1650] [cursor=pointer]:
+                - /url: K-Way-LE-VRAI-PETIT-CLAUDE-4.0-100-NYLON-RECYCLED-x28730412.php
+              - link "LE VRAI PETIT CLAUDE 4.0 100 % NYLON RECYCLED" [ref=e1651] [cursor=pointer]:
+                - /url: K-Way-LE-VRAI-PETIT-CLAUDE-4.0-100-NYLON-RECYCLED-x28730412.php
+              - link "110,00 €" [ref=e1652] [cursor=pointer]:
+                - /url: K-Way-LE-VRAI-PETIT-CLAUDE-4.0-100-NYLON-RECYCLED-x28730412.php
+            - generic [ref=e1653]:
+              - link "JOTT TOM" [ref=e1654] [cursor=pointer]:
+                - /url: JOTT-TOM-x16263072.php
+                - img "JOTT TOM" [ref=e1656]
+              - link "JOTT" [ref=e1657] [cursor=pointer]:
+                - /url: JOTT-TOM-x16263072.php
+              - link "TOM" [ref=e1658] [cursor=pointer]:
+                - /url: JOTT-TOM-x16263072.php
+              - link "154,00 €" [ref=e1659] [cursor=pointer]:
+                - /url: JOTT-TOM-x16263072.php
+            - generic [ref=e1660]:
+              - link "Only ONLNOVA LIFE STRAP MAXI DRESS" [ref=e1661] [cursor=pointer]:
+                - /url: Only-ONLNOVA-LIFE-STRAP-MAXI-DRESS-x23964027.php
+                - img "Only ONLNOVA LIFE STRAP MAXI DRESS" [ref=e1663]
+              - link "Only" [ref=e1664] [cursor=pointer]:
+                - /url: Only-ONLNOVA-LIFE-STRAP-MAXI-DRESS-x23964027.php
+              - link "ONLNOVA LIFE STRAP MAXI DRESS" [ref=e1665] [cursor=pointer]:
+                - /url: Only-ONLNOVA-LIFE-STRAP-MAXI-DRESS-x23964027.php
+              - link "38,00 € 30,40 €" [ref=e1666] [cursor=pointer]:
+                - /url: Only-ONLNOVA-LIFE-STRAP-MAXI-DRESS-x23964027.php
+            - generic [ref=e1667]:
+              - link "Jack & Jones JJEPAULOS POLO SS" [ref=e1668] [cursor=pointer]:
+                - /url: Jack-ET-Jones-JJEPAULOS-POLO-SS-x25286429.php
+                - img "Jack & Jones JJEPAULOS POLO SS" [ref=e1670]
+              - link "Jack & Jones" [ref=e1671] [cursor=pointer]:
+                - /url: Jack-ET-Jones-JJEPAULOS-POLO-SS-x25286429.php
+              - link "JJEPAULOS POLO SS" [ref=e1672] [cursor=pointer]:
+                - /url: Jack-ET-Jones-JJEPAULOS-POLO-SS-x25286429.php
+              - link "33,00 €" [ref=e1673] [cursor=pointer]:
+                - /url: Jack-ET-Jones-JJEPAULOS-POLO-SS-x25286429.php
+            - generic [ref=e1674]:
+              - link "Yurban CEIBO" [ref=e1675] [cursor=pointer]:
+                - /url: Yurban-CEIBO-x21535816.php
+                - img "Yurban CEIBO" [ref=e1677]
+              - link "Yurban" [ref=e1678] [cursor=pointer]:
+                - /url: Yurban-CEIBO-x21535816.php
+              - link "CEIBO" [ref=e1679] [cursor=pointer]:
+                - /url: Yurban-CEIBO-x21535816.php
+              - link "34,00 €" [ref=e1680] [cursor=pointer]:
+                - /url: Yurban-CEIBO-x21535816.php
+            - generic [ref=e1681]:
+              - link "Lacoste TH7318" [ref=e1682] [cursor=pointer]:
+                - /url: Lacoste-TH7318-x28231803.php
+                - img "Lacoste TH7318" [ref=e1684]
+              - link "Lacoste" [ref=e1685] [cursor=pointer]:
+                - /url: Lacoste-TH7318-x28231803.php
+              - link "TH7318" [ref=e1686] [cursor=pointer]:
+                - /url: Lacoste-TH7318-x28231803.php
+              - link "72,00 € 57,60 €" [ref=e1687] [cursor=pointer]:
+                - /url: Lacoste-TH7318-x28231803.php
+            - generic [ref=e1688]:
+              - link "Oxbow P0TASTA" [ref=e1689] [cursor=pointer]:
+                - /url: Oxbow-P0TASTA-x20798889.php
+                - img "Oxbow P0TASTA" [ref=e1691]
+              - link "Oxbow" [ref=e1692] [cursor=pointer]:
+                - /url: Oxbow-P0TASTA-x20798889.php
+              - link "P0TASTA" [ref=e1693] [cursor=pointer]:
+                - /url: Oxbow-P0TASTA-x20798889.php
+              - link "25,00 €" [ref=e1694] [cursor=pointer]:
+                - /url: Oxbow-P0TASTA-x20798889.php
+            - generic [ref=e1695]:
+              - link "Tommy Jeans OFLEKI" [ref=e1696] [cursor=pointer]:
+                - /url: Tommy-Jeans-OFLEKI-x3410049.php
+                - img "Tommy Jeans OFLEKI" [ref=e1698]
+              - link "Tommy Jeans" [ref=e1699] [cursor=pointer]:
+                - /url: Tommy-Jeans-OFLEKI-x3410049.php
+              - link "OFLEKI" [ref=e1700] [cursor=pointer]:
+                - /url: Tommy-Jeans-OFLEKI-x3410049.php
+              - link "33,00 €" [ref=e1701] [cursor=pointer]:
+                - /url: Tommy-Jeans-OFLEKI-x3410049.php
+            - generic [ref=e1702]:
+              - link "Quiksilver EVERYDAY DELUXE VOLLEY 15" [ref=e1703] [cursor=pointer]:
+                - /url: Quiksilver-EVERYDAY-DELUXE-VOLLEY-15-x28731322.php
+                - img "Quiksilver EVERYDAY DELUXE VOLLEY 15" [ref=e1705]
+              - link "Quiksilver" [ref=e1706] [cursor=pointer]:
+                - /url: Quiksilver-EVERYDAY-DELUXE-VOLLEY-15-x28731322.php
+              - link "EVERYDAY DELUXE VOLLEY 15" [ref=e1707] [cursor=pointer]:
+                - /url: Quiksilver-EVERYDAY-DELUXE-VOLLEY-15-x28731322.php
+              - link "39,00 €" [ref=e1708] [cursor=pointer]:
+                - /url: Quiksilver-EVERYDAY-DELUXE-VOLLEY-15-x28731322.php
+            - generic [ref=e1709]:
+              - link "Sundek SHORT DE BAIN" [ref=e1710] [cursor=pointer]:
+                - /url: Sundek-SHORT-DE-BAIN-x21948474.php
+                - img "Sundek SHORT DE BAIN" [ref=e1712]
+              - link "Sundek" [ref=e1713] [cursor=pointer]:
+                - /url: Sundek-SHORT-DE-BAIN-x21948474.php
+              - link "SHORT DE BAIN" [ref=e1714] [cursor=pointer]:
+                - /url: Sundek-SHORT-DE-BAIN-x21948474.php
+              - link "119,00 €" [ref=e1715] [cursor=pointer]:
+                - /url: Sundek-SHORT-DE-BAIN-x21948474.php
+            - generic [ref=e1716]:
+              - link "Tommy Hilfiger 1985 REGULAR POLO" [ref=e1717] [cursor=pointer]:
+                - /url: Tommy-Hilfiger-1985-REGULAR-POLO-x21104697.php
+                - img "Tommy Hilfiger 1985 REGULAR POLO" [ref=e1719]
+              - link "Tommy Hilfiger" [ref=e1720] [cursor=pointer]:
+                - /url: Tommy-Hilfiger-1985-REGULAR-POLO-x21104697.php
+              - link "1985 REGULAR POLO" [ref=e1721] [cursor=pointer]:
+                - /url: Tommy-Hilfiger-1985-REGULAR-POLO-x21104697.php
+              - link "88,00 €" [ref=e1722] [cursor=pointer]:
+                - /url: Tommy-Hilfiger-1985-REGULAR-POLO-x21104697.php
+            - generic [ref=e1723]:
+              - link "Morgan RANNA" [ref=e1724] [cursor=pointer]:
+                - /url: Morgan-RANNA-x30806688.php
+                - img "Morgan RANNA" [ref=e1726]
+              - link "Morgan" [ref=e1727] [cursor=pointer]:
+                - /url: Morgan-RANNA-x30806688.php
+              - link "RANNA" [ref=e1728] [cursor=pointer]:
+                - /url: Morgan-RANNA-x30806688.php
+              - link "83,00 €" [ref=e1729] [cursor=pointer]:
+                - /url: Morgan-RANNA-x30806688.php
+          - generic [ref=e1730] [cursor=pointer]: 
+          - generic [ref=e1731] [cursor=pointer]: 
+      - generic [ref=e1732]:
+        - generic [ref=e1733]:
+          - link "Home & Deco" [ref=e1734] [cursor=pointer]:
+            - /url: house.php
+            - img "Home & Deco" [ref=e1736]
+          - generic [ref=e1737]:
+            - generic [ref=e1738]: Home & Deco
+            - generic [ref=e1740]:
+              - link "Discover the selection" [ref=e1741] [cursor=pointer]:
+                - /url: house.php
+              - text: 
+        - generic [ref=e1742]:
+          - link [ref=e1743] [cursor=pointer]:
+            - /url: beauty.php
+            - img [ref=e1745]
+          - generic [ref=e1746]:
+            - generic [ref=e1747]: Beauty
+            - generic [ref=e1749]:
+              - link "Discover the selection" [ref=e1750] [cursor=pointer]:
+                - /url: beauty.php
+              - text: 
+  - generic [ref=e1751]:
+    - generic [ref=e1752] [cursor=pointer]:
+      - generic [ref=e1753]:
+        - generic [ref=e1754]: 
+        - generic [ref=e1755]: fast delivery*
+      - generic [ref=e1756]:
+        - generic [ref=e1757]: 
+        - generic [ref=e1758]:
+          - text: free returns*
+          - text: for up to 30 days
+      - generic [ref=e1759]:
+        - generic [ref=e1760]: 
+        - text: Need help
+    - generic [ref=e1761]:
+      - generic [ref=e1763]:
+        - generic [ref=e1764]: Newsletter
+        - generic [ref=e1765]: Receive a discount of 5€ and all our exclusive offers
+        - textbox "Email address" [ref=e1766]:
+          - /placeholder: "Email address "
+        - generic [ref=e1767]:
+          - generic [ref=e1768]: By signing up, you can benefit from all of our exclusive offers.
+          - generic [ref=e1769]:
+            - generic [ref=e1770]:
+              - generic [ref=e1771]:
+                - radio
+              - generic [ref=e1773]: Women's fashion
+            - generic [ref=e1774]:
+              - generic [ref=e1775]:
+                - radio
+              - generic [ref=e1777]: Men's fashion
+          - generic [ref=e1778] [cursor=pointer]: Register
+      - generic [ref=e1779]:
+        - generic [ref=e1780]:
+          - generic [ref=e1781]: Your opinion counts
+          - generic [ref=e1782]: Help us improve our site by answering our satisfaction survey and receive 10€
+          - link "Get started " [ref=e1783] [cursor=pointer]:
+            - /url: http://survey.spartoo.com/index.php?sid=48417&lang=en
+            - generic [ref=e1785]:
+              - text: Get started
+              - generic [ref=e1786]: 
+        - generic [ref=e1787]:
+          - text: For the chance to win 100 EUR if you join our panel
+          - link "Have a go" [ref=e1788] [cursor=pointer]:
+            - /url: https://eu.panelvp.com
+            - generic [ref=e1789]: Have a go
+    - generic [ref=e1790]:
+      - generic [ref=e1791]:
+        - generic [ref=e1792]: Win £10
+        - link "Sponsor your friends" [ref=e1793] [cursor=pointer]:
+          - /url: service_parrainage.php
+          - button "Sponsor your friends" [ref=e1794]
+      - generic [ref=e1795]:
+        - generic [ref=e1796]: 20% off for students
+        - link "Register" [ref=e1797] [cursor=pointer]:
+          - /url: student.php
+          - button "Register" [ref=e1798]
+    - generic [ref=e1799]:
+      - generic [ref=e1800]:
+        - generic [ref=e1801]: Universe
+        - generic [ref=e1802]:
+          - link "Brands" [ref=e1803] [cursor=pointer]:
+            - /url: brands.php
+          - link "Bags" [ref=e1804] [cursor=pointer]:
+            - /url: bags.php
+          - link "Bags & accessories" [ref=e1805] [cursor=pointer]:
+            - /url: accessories.php
+          - link "New arrivals" [ref=e1806] [cursor=pointer]:
+            - /url: new-arrivals.php
+          - link "Outlet" [ref=e1807] [cursor=pointer]:
+            - /url: clearance.php
+          - link "Large sizes" [ref=e1808] [cursor=pointer]:
+            - /url: large_sizes.php
+          - link "Trends" [ref=e1809] [cursor=pointer]:
+            - /url: trends-fashion.php?category=2
+      - generic [ref=e1810]:
+        - generic [ref=e1811]: Help & Contact
+        - generic [ref=e1812]:
+          - link "Contact" [ref=e1813] [cursor=pointer]:
+            - /url: help.php
+          - link "FAQ" [ref=e1814] [cursor=pointer]:
+            - /url: faq.php
+          - link "Terms & Conditions" [ref=e1815] [cursor=pointer]:
+            - /url: terms-and-conditions.php
+          - link "Legal Mentions" [ref=e1816] [cursor=pointer]:
+            - /url: mentions_legales.php
+          - link "*Conditions of our current promotional offers" [ref=e1817] [cursor=pointer]:
+            - /url: ""
+          - link "Referencing and listing criteria" [ref=e1818] [cursor=pointer]:
+            - /url: conditions_ref.php
+          - link "Data Protection Policy" [ref=e1819] [cursor=pointer]:
+            - /url: data_protection.php
+      - generic [ref=e1820]:
+        - generic [ref=e1821]: Services
+        - generic [ref=e1822]:
+          - link "Marketplace" [ref=e1823] [cursor=pointer]:
+            - /url: marketplace_mentions.php
+          - 'link "TOOBONErecrutement : fullfilment solutions" [ref=e1824] [cursor=pointer]':
+            - /url: toobone.php
+      - generic [ref=e1825]:
+        - generic [ref=e1826]: Spartoo
+        - generic [ref=e1827]:
+          - link "Who is SPARTOO?" [ref=e1828] [cursor=pointer]:
+            - /url: spartoo.php
+          - link "Join us" [ref=e1829] [cursor=pointer]:
+            - /url: https://spartoo.nous-recrutons.fr/
+          - link "Digital Service Act" [ref=e1830] [cursor=pointer]:
+            - /url: digital_service_act.php
+          - link "Download the application for iOS and Android" [ref=e1831] [cursor=pointer]:
+            - /url: applications_mobiles_tablettes.php
+          - link "Give a gift card, from €30 to €500" [ref=e1832] [cursor=pointer]:
+            - /url: gift_voucher.php
+    - generic [ref=e1833]:
+      - generic [ref=e1834]: Follow us on
+      - link "" [ref=e1835] [cursor=pointer]:
+        - /url: http://www.facebook.com/pages/SPARTOO-UK/245353950246
+        - generic [ref=e1836]: 
+      - link "" [ref=e1837] [cursor=pointer]:
+        - /url: https://twitter.com/spartoo
+        - generic [ref=e1838]: 
+      - link "" [ref=e1839] [cursor=pointer]:
+        - /url: https://instagram.com/spartoogram/
+        - generic [ref=e1840]: 
+    - generic [ref=e1842]:
+      - heading "Shoes and fashion accesories for sale on Spartoo.eu" [level=1] [ref=e1843]
+      - generic [ref=e1844]:
+        - paragraph
+        - heading "Shoes" [level=2] [ref=e1845] [cursor=pointer]:
+          - link "Shoes" [ref=e1846]:
+            - /url: shoes.php
+        - text: ": The fashion site Spartoo first launched in 2006; today it has more than"
+        - strong [ref=e1847]: 45,000 pairs of shoes
+        - text: available online, specially selected for you ! Trendy, comfortable, easy to wear, you'll find the model you are looking for among the
+        - strong [ref=e1848]: 743 leading brands on our shoe website
+        - text: . Whether you are looking for a look that is sophisticated, casual, sporty, rock or preppy, you'll find a totally trendy pair of shoes that meet your needs. Spartoo also has exclusive models, and you could find some very affordable shoes during our sales, promotions and
+        - link "exclusive sales" [ref=e1849] [cursor=pointer]:
+          - /url: private-sales.php
+        - text: ", with the guaranteed lowest price. Order a pair of shoes you love in just a few clicks, and get fast delivery and returns."
+        - paragraph
+        - paragraph
+        - heading "Women's Shoes" [level=3] [ref=e1850]:
+          - link "Women's Shoes" [ref=e1851] [cursor=pointer]:
+            - /url: shoes-women.php
+        - text: ": Spartoo.eu offers a wide range of women's shoes. Are you looking for"
+        - strong [ref=e1852]:
+          - text: new flat shoes, heel or
+          - link "sandals" [ref=e1853] [cursor=pointer]:
+            - /url: Sandals-women-st-10217-10148-0.php
+          - text: for summer
+        - text: "? As well as"
+        - link "boots" [ref=e1854] [cursor=pointer]:
+          - /url: Boots-women-st-10217-10124-0.php
+        - text: and ankle boots for next Autumn/Winter? You'll find the pair that you need on our page dedicated to
+        - strong [ref=e1855]: women's fashion
+        - text: . Browse the new collections, and we bet you'll find something you love that is very stylish, like trainers from
+        - link "New Balance" [ref=e1856] [cursor=pointer]:
+          - /url: New-Balance-b337.php
+        - text: and Nike, boots by Airstep / A.S.98 and Ash.
+        - paragraph
+        - paragraph
+        - heading "Men's Shoes" [level=3] [ref=e1857]:
+          - link "Men's Shoes" [ref=e1858] [cursor=pointer]:
+            - /url: shoes-men.php
+        - text: ": Are you looking for a new pair of shoes? Find thousands of models on our page dedicated to"
+        - strong [ref=e1859]: men's fashion
+        - text: ". At Spartoo, shoes must be fashioanble above all else: charasmatic at the office, relaxed at the weekend, or sophisticated at a dinner party. You can find all these styles on Spartoo! Browse our models of"
+        - strong [ref=e1860]: men's shoes
+        - text: "that are very popular:"
+        - link "Timberland" [ref=e1861] [cursor=pointer]:
+          - /url: Timberland-b103.php
+        - text: boots, Vans slip-ons, les
+        - link "trainers" [ref=e1862] [cursor=pointer]:
+          - /url: Trainers-men-st-10218-10157-0.php
+        - text: by
+        - link "Converse" [ref=e1863] [cursor=pointer]:
+          - /url: Converse-b5.php
+        - text: and Adidas, as well as Birkenstock sandals.
+        - paragraph
+        - paragraph
+        - heading "Children's Shoes" [level=3] [ref=e1864]:
+          - link "Children's Shoes" [ref=e1865] [cursor=pointer]:
+            - /url: shoes-children.php
+        - text: ": Specialists in online sales of stylish shoes, Spartoo also has thousands of pairs designed especially for children. Why are they so successful? So many"
+        - strong [ref=e1866]: super trendy girls and boys shoes
+        - text: ", with cool designs thatkids love as much as adults, with a comfort that is irreproachable. Find the essential shoes that you child needs on our website:"
+        - link "Geox" [ref=e1867] [cursor=pointer]:
+          - /url: Geox-b40.php
+        - text: velcro trainers, Les Tropéziennes par M Belarbi sandals as well as the famous
+        - link "Kickers" [ref=e1868] [cursor=pointer]:
+          - /url: Kickers-b65.php
+        - text: boots. Spartoo also has a line of
+        - strong [ref=e1869]: baby shoes
+        - text: for their first steps.
+        - paragraph
+        - paragraph
+        - heading "Clothing" [level=2] [ref=e1870] [cursor=pointer]:
+          - link "Clothing" [ref=e1871]:
+            - /url: clothing.php
+        - text: ": Spartoo.eu, European leader in online shoe sales, also has a very wide collection of"
+        - strong [ref=e1872]: women's clothing
+        - text: . To treat yourself to some new cool clothes for your wardrobe, you just have to click on our fashion boutique. You'll absolutely love our pages dedicated to dresses, skirts, tops and trousers. Spartoo also has
+        - strong [ref=e1873]: men's clothes
+        - text: ", choose the item that catches your eye from our selection of polo shirts, dress shirts, sweatshirts, trousers and jackets. The most trendy clothing brands are on Spartoo: Only, Naf Naf, Petit Bateau, Vila, Vero Moda, Le Temps des Cerises ainsi que Morgan ou encore Levi’s."
+        - paragraph
+        - paragraph
+        - heading "Bags" [level=2] [ref=e1874] [cursor=pointer]:
+          - link "Bags" [ref=e1875]:
+            - /url: bags.php
+        - text: ": Are you looking for a bag that combines fashion and practicality? Browse our pages dedicated to the world of bags and leather accessories. Spartoo has a complete range of"
+        - strong [ref=e1876]: women's bags
+        - text: as well as numerous
+        - strong [ref=e1877]: bags for men and even children
+        - text: . A bag accessorizes any outfit while carrying all your everyday personal items! A model by
+        - link "Desigual" [ref=e1878] [cursor=pointer]:
+          - /url: Desigual-b749.php
+        - text: ",a Nat & Nin or Mac Douglas handbagin the luxury collection dans le rayon luxe, a Samsonite suitcase, a Redskins messenger bag, an IKKS wallet, an Eastpak rucksack, a Tann’s satchel… there is something for everyone!"
+        - paragraph [ref=e1879]
+    - generic [ref=e1880]:
+      - generic [ref=e1881]: Our brands
+      - link "adidas" [ref=e1882] [cursor=pointer]:
+        - /url: adidas.php
+      - link "Airstep / A.S.98" [ref=e1883] [cursor=pointer]:
+        - /url: Airstep-b511.php
+      - link "Allrounder by Mephisto" [ref=e1884] [cursor=pointer]:
+        - /url: Allrounder-by-Mephisto-b2421.php
+      - link "Asics" [ref=e1885] [cursor=pointer]:
+        - /url: Asics-b63.php
+      - link "BIRKENSTOCK" [ref=e1886] [cursor=pointer]:
+        - /url: birkenstock.php
+      - link "BOTD" [ref=e1887] [cursor=pointer]:
+        - /url: BOTD-b29549.php
+      - link "Betty London" [ref=e1888] [cursor=pointer]:
+        - /url: Betty-London-b939.php
+      - link "Bullboxer" [ref=e1889] [cursor=pointer]:
+        - /url: Bullboxer-b817.php
+      - link "Cacatoès" [ref=e1890] [cursor=pointer]:
+        - /url: Cacatoes-b86127.php
+      - link "CallagHan" [ref=e1891] [cursor=pointer]:
+        - /url: CallagHan-b1057.php
+      - link "Calvin Klein Jeans" [ref=e1892] [cursor=pointer]:
+        - /url: Calvin-Klein-Jeans-b403.php
+      - link "Carlington" [ref=e1893] [cursor=pointer]:
+        - /url: Carlington-b472.php
+      - link "Casual Attitude" [ref=e1894] [cursor=pointer]:
+        - /url: Casual-Attitude-b985.php
+      - link "Citrouille et Compagnie" [ref=e1895] [cursor=pointer]:
+        - /url: Citrouille-et-Compagnie-b1154.php
+      - link "Converse" [ref=e1896] [cursor=pointer]:
+        - /url: Converse-b5.php
+      - link "Cool shoe" [ref=e1897] [cursor=pointer]:
+        - /url: Cool-shoe-b803.php
+      - link "Crocs" [ref=e1898] [cursor=pointer]:
+        - /url: Crocs-b508.php
+      - link "DVS" [ref=e1899] [cursor=pointer]:
+        - /url: DVS-b20.php
+      - link "Dream in Green" [ref=e1900] [cursor=pointer]:
+        - /url: Dream-in-Green-b940.php
+      - link "Easy Peasy" [ref=e1901] [cursor=pointer]:
+        - /url: Easy-Peasy-b7936.php
+      - link "El Naturalista" [ref=e1902] [cursor=pointer]:
+        - /url: El-Naturalista-b43.php
+      - link "Eva Frutos" [ref=e1903] [cursor=pointer]:
+        - /url: Eva-Frutos-b89221.php
+      - link "Exé Shoes" [ref=e1904] [cursor=pointer]:
+        - /url: Exe-Shoes-b88190.php
+      - link "Fashion brands" [ref=e1905] [cursor=pointer]:
+        - /url: Fashion-brands-b68758.php
+      - link "Feiyue" [ref=e1906] [cursor=pointer]:
+        - /url: Feiyue-b914.php
+      - link "Felmini" [ref=e1907] [cursor=pointer]:
+        - /url: Felmini-b2071.php
+      - link "Fericelli" [ref=e1908] [cursor=pointer]:
+        - /url: Fericelli-b984.php
+      - link "GBB" [ref=e1909] [cursor=pointer]:
+        - /url: GBB-b487.php
+      - link "Geox" [ref=e1910] [cursor=pointer]:
+        - /url: Geox-b40.php
+      - link "Gioseppo" [ref=e1911] [cursor=pointer]:
+        - /url: Gioseppo-b1009.php
+      - link "Globe" [ref=e1912] [cursor=pointer]:
+        - /url: Globe-b31.php
+      - link "HUGO" [ref=e1913] [cursor=pointer]:
+        - /url: hugo-boss.php
+      - link "Havaianas" [ref=e1914] [cursor=pointer]:
+        - /url: Havaianas-b333.php
+      - link "Hispanitas" [ref=e1915] [cursor=pointer]:
+        - /url: Hispanitas-b691.php
+      - link "hummel" [ref=e1916] [cursor=pointer]:
+        - /url: hummel-b957.php
+      - link "Ipanema" [ref=e1917] [cursor=pointer]:
+        - /url: Ipanema-b1514.php
+      - link "Irregular Choice" [ref=e1918] [cursor=pointer]:
+        - /url: Irregular-Choice-b69.php
+      - link "JB Martin" [ref=e1919] [cursor=pointer]:
+        - /url: JB-Martin-b108.php
+      - link "Jack & Jones" [ref=e1920] [cursor=pointer]:
+        - /url: Jack-ET-Jones-b1483.php
+      - link "Josef Seibel" [ref=e1921] [cursor=pointer]:
+        - /url: Josef-Seibel-b1925.php
+      - link "K-Way" [ref=e1922] [cursor=pointer]:
+        - /url: K-Way-b2430.php
+      - link "Kappa" [ref=e1923] [cursor=pointer]:
+        - /url: Kappa-b345.php
+      - link "Karl Lagerfeld" [ref=e1924] [cursor=pointer]:
+        - /url: Karl-Lagerfeld-b44199.php
+      - link "Lady's Secret" [ref=e1925] [cursor=pointer]:
+        - /url: Lady-s-Secret-b888.php
+      - link "Little Mary" [ref=e1926] [cursor=pointer]:
+        - /url: Little-Mary-b806.php
+      - link "MTNG" [ref=e1927] [cursor=pointer]:
+        - /url: MTNG-b1371.php
+      - link "Melvin & Hamilton" [ref=e1928] [cursor=pointer]:
+        - /url: Melvin-ET-Hamilton-b1932.php
+      - link "Moony Mood" [ref=e1929] [cursor=pointer]:
+        - /url: Moony-Mood-b551.php
+      - link "New Balance" [ref=e1930] [cursor=pointer]:
+        - /url: New-Balance-b337.php
+      - link "Pellet" [ref=e1931] [cursor=pointer]:
+        - /url: Pellet-b1526.php
+      - link "Primigi" [ref=e1932] [cursor=pointer]:
+        - /url: Primigi-b1163.php
+      - link "So Size" [ref=e1933] [cursor=pointer]:
+        - /url: So-Size-b1542.php
+      - link "Teddy Smith" [ref=e1934] [cursor=pointer]:
+        - /url: Teddy-Smith-b1880.php
+      - link "Teva" [ref=e1935] [cursor=pointer]:
+        - /url: Teva-b1153.php
+      - link "Timberland" [ref=e1936] [cursor=pointer]:
+        - /url: Timberland-b103.php
+      - link "Tommy Jeans" [ref=e1937] [cursor=pointer]:
+        - /url: Tommy-Jeans-st-11221-0.php
+      - link "UGG" [ref=e1938] [cursor=pointer]:
+        - /url: UGG-b409.php
+      - link "Ulanka" [ref=e1939] [cursor=pointer]:
+        - /url: Ulanka-b69730.php
+      - link "Vans" [ref=e1940] [cursor=pointer]:
+        - /url: Vans-b52.php
+      - link "Victoria" [ref=e1941] [cursor=pointer]:
+        - /url: Victoria-b485.php
+      - link "YOKONO" [ref=e1942] [cursor=pointer]:
+        - /url: YOKONO-b71899.php
+      - link "Yurban" [ref=e1943] [cursor=pointer]:
+        - /url: Yurban-b1893.php
+    - generic [ref=e1944]:
+      - link "Mobile" [ref=e1945] [cursor=pointer]:
+        - /url: https://www.spartoo.eu/mobile/
+      - text: "|"
+      - generic [ref=e1946]: Classic
+    - generic [ref=e1947]:
+      - link "Spartoo FR" [ref=e1948] [cursor=pointer]:
+        - /url: https://www.spartoo.com?country_id=73
+        - img "Spartoo FR" [ref=e1949]
+      - link "Spartoo UK" [ref=e1950] [cursor=pointer]:
+        - /url: https://www.spartoo.co.uk
+        - img "Spartoo UK" [ref=e1951]
+      - link "Spartoo IT" [ref=e1952] [cursor=pointer]:
+        - /url: https://www.spartoo.it
+        - img "Spartoo IT" [ref=e1953]
+      - link "Spartoo ES" [ref=e1954] [cursor=pointer]:
+        - /url: https://www.spartoo.es
+        - img "Spartoo ES" [ref=e1955]
+      - link "Spartoo DE" [ref=e1956] [cursor=pointer]:
+        - /url: https://www.spartoo.de
+        - img "Spartoo DE" [ref=e1957]
+      - link "Spartoo BE2 Spartoo BE2" [ref=e1958] [cursor=pointer]:
+        - /url: https://www.spartoo.com?country_id=21
+        - generic [ref=e1959]:
+          - img "Spartoo BE2" [ref=e1960]
+          - img "Spartoo BE2" [ref=e1961]
+      - link "Spartoo BE Spartoo BE" [ref=e1962] [cursor=pointer]:
+        - /url: https://www.spartoo.be
+        - generic [ref=e1963]:
+          - img "Spartoo BE" [ref=e1964]
+          - img "Spartoo BE" [ref=e1965]
+      - link "Spartoo LU" [ref=e1966] [cursor=pointer]:
+        - /url: https://www.spartoo.com?country_id=124
+        - img "Spartoo LU" [ref=e1967]
+      - link "Spartoo CH DE Spartoo CH DE" [ref=e1968] [cursor=pointer]:
+        - /url: https://de.spartoo.ch
+        - generic [ref=e1969]:
+          - img "Spartoo CH DE" [ref=e1970]
+          - img "Spartoo CH DE" [ref=e1971]
+      - link "Spartoo CH FR Spartoo CH FR" [ref=e1972] [cursor=pointer]:
+        - /url: https://fr.spartoo.ch
+        - generic [ref=e1973]:
+          - img "Spartoo CH FR" [ref=e1974]
+          - img "Spartoo CH FR" [ref=e1975]
+      - link "Spartoo CH IT Spartoo CH IT" [ref=e1976] [cursor=pointer]:
+        - /url: https://it.spartoo.ch
+        - generic [ref=e1977]:
+          - img "Spartoo CH IT" [ref=e1978]
+          - img "Spartoo CH IT" [ref=e1979]
+      - link "Spartoo AT" [ref=e1980] [cursor=pointer]:
+        - /url: https://www.spartoo.de
+        - img "Spartoo AT" [ref=e1981]
+      - link "Spartoo GR" [ref=e1982] [cursor=pointer]:
+        - /url: https://www.spartoo.gr
+        - img "Spartoo GR" [ref=e1983]
+      - link "Spartoo CY" [ref=e1984] [cursor=pointer]:
+        - /url: https://www.spartoo.gr
+        - img "Spartoo CY" [ref=e1985]
+      - link "Spartoo CZ" [ref=e1986] [cursor=pointer]:
+        - /url: https://www.spartoo.cz
+        - img "Spartoo CZ" [ref=e1987]
+      - link "Spartoo DK" [ref=e1988] [cursor=pointer]:
+        - /url: https://www.spartoo.dk
+        - img "Spartoo DK" [ref=e1989]
+      - link "Spartoo EE" [ref=e1990] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo EE" [ref=e1991]
+      - link "Spartoo FI" [ref=e1992] [cursor=pointer]:
+        - /url: https://www.spartoo.fi
+        - img "Spartoo FI" [ref=e1993]
+      - link "Spartoo HU" [ref=e1994] [cursor=pointer]:
+        - /url: https://www.spartoo.hu
+        - img "Spartoo HU" [ref=e1995]
+      - link "Spartoo IE" [ref=e1996] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo IE" [ref=e1997]
+      - link "Spartoo LV" [ref=e1998] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo LV" [ref=e1999]
+      - link "Spartoo LT" [ref=e2000] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo LT" [ref=e2001]
+      - link "Spartoo MT" [ref=e2002] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo MT" [ref=e2003]
+      - link "Spartoo HR" [ref=e2004] [cursor=pointer]:
+        - /url: https://www.spartoo.com.hr
+        - img "Spartoo HR" [ref=e2005]
+      - link "Spartoo NL" [ref=e2006] [cursor=pointer]:
+        - /url: https://www.spartoo.nl
+        - img "Spartoo NL" [ref=e2007]
+      - link "Spartoo PL" [ref=e2008] [cursor=pointer]:
+        - /url: https://www.spartoo.pl
+        - img "Spartoo PL" [ref=e2009]
+      - link "Spartoo PT" [ref=e2010] [cursor=pointer]:
+        - /url: https://www.spartoo.pt
+        - img "Spartoo PT" [ref=e2011]
+      - link "Spartoo RO" [ref=e2012] [cursor=pointer]:
+        - /url: https://www.spartoo.ro
+        - img "Spartoo RO" [ref=e2013]
+      - link "Spartoo SK" [ref=e2014] [cursor=pointer]:
+        - /url: https://www.spartoo.sk
+        - img "Spartoo SK" [ref=e2015]
+      - link "Spartoo SI" [ref=e2016] [cursor=pointer]:
+        - /url: https://www.spartoo.si
+        - img "Spartoo SI" [ref=e2017]
+      - link "Spartoo SE" [ref=e2018] [cursor=pointer]:
+        - /url: https://www.spartoo.se
+        - img "Spartoo SE" [ref=e2019]
+      - link "Spartoo BG" [ref=e2020] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo BG" [ref=e2021]
+      - link "Spartoo CN" [ref=e2022] [cursor=pointer]:
+        - /url: https://www.spartoo.cn
+        - img "Spartoo CN" [ref=e2023]
+    - generic [ref=e2024]:
+      - img "visa" [ref=e2025]
+      - img "visa electron" [ref=e2026]
+      - img "mastercard" [ref=e2027]
+      - img "maestro" [ref=e2028]
+      - img "paypal" [ref=e2029]
+      - img "ups" [ref=e2030]
+      - img "bpost" [ref=e2031]
+    - link "TOOPOST" [ref=e2033] [cursor=pointer]:
+      - /url: http://www.toopost.net
+      - img "TOOPOST" [ref=e2034]
+  - text: 

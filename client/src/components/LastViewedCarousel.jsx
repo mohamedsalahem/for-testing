@@ -5,7 +5,7 @@ import { getRecentlyViewed } from '../api/products'
 import { useCarousel } from '../hooks/useCarousel'
 import LazyImage from './LazyImage'
 
-function LastViewedCarousel() {
+function LastViewedCarousel({ title = 'Last viewed items' }) {
   const { user } = useApp()
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(false)
@@ -33,7 +33,7 @@ function LastViewedCarousel() {
 
   return (
     <div className="home_op_bg">
-      <div className="home_title">Last viewed items</div>
+      <div className="home_title">{title}</div>
       <div className="home_carousel">
         <div className="carousel" ref={carouselRef}>
           {products.map((p) => (

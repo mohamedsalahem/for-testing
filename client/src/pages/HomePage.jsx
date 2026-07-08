@@ -3,27 +3,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import { getHomeCarousels, getHomeBrands } from '../api/home'
 import { useCarousel } from '../hooks/useCarousel'
 import LazyImage from '../components/LazyImage'
-import ProductCard from '../components/ProductCard'
+
 import LastViewedCarousel from '../components/LastViewedCarousel'
 import { SEOHead } from '../components/SEOHead'
 import { optimizeCloudinaryUrl } from '../utils/cloudinary'
-
-function HomeSection({ title, children, id, className }) {
-  const { carouselRef, scroll } = useCarousel()
-
-  return (
-    <div className={`home_op_bg${className ? ' ' + className : ''}`}>
-      {title && <div className="home_title">{title}</div>}
-      <div className="home_carousel">
-        <div className="carousel" ref={carouselRef} id={id}>
-          {children}
-        </div>
-        <i className="icon-flecheDroite suiv" onClick={() => scroll('next')}></i>
-        <i className="icon-flecheGauche preced" onClick={() => scroll('prev')}></i>
-      </div>
-    </div>
-  )
-}
 
 function CarouselWrapper({ children }) {
   const { carouselRef, scroll } = useCarousel()
@@ -75,10 +58,15 @@ function TrendCard({ trend }) {
   }
 
 function BrandCard({ brand }) {
+  const imgSrc = brand.image || brand.logoUrl || brand.heroImage || null
   return (
     <div className="marques">
       <a href={brand.link || `#`}>
-        <LazyImage src={brand.image} alt={brand.name} width="640" height="310" />
+        {imgSrc ? (
+          <LazyImage src={imgSrc} alt={brand.name} width="640" height="310" />
+        ) : (
+          <div style={{ width: '640px', height: '310px', backgroundColor: '#f5f5f5', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', color: '#666' }}>{brand.name}</div>
+        )}
         <div>{brand.name}</div>
       </a>
     </div>
@@ -135,7 +123,7 @@ function HomePage() {
   if (error) return <div className="error">Failed to load content. Please try again.</div>
   if (!carousels) return null
 
-  const { influencers, trends, products: carouselProducts, clothes: carouselClothes } = carousels
+  const { influencers, trends } = carousels
   const { brands, brands2 } = brandsData || { brands: [], brands2: [] }
 
   return (
@@ -170,8 +158,6 @@ function HomePage() {
         </CarouselWrapper>
       </div>}
 
-      <LastViewedCarousel />
-
       <HeroBanner banner={{
         image: '/images/home_sacs.webp',
         imageMobile: '/images/home_sacs_m.webp',
@@ -182,21 +168,7 @@ function HomePage() {
         link: '/bags',
       }} />
 
-      {carouselProducts.length > 0 && <HomeSection title="New Products - Shoes" id="carousel_8">
-        {carouselProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </HomeSection>}
-
-      <HeroBanner banner={{
-        image: '/images/home_brand_940.webp',
-        imageMobile: '/images/home_brand_940_m.webp',
-        title: 'Dream in Green',
-        subtitle: "some items that you can't resist",
-        buttonText: 'Shop',
-        buttonColor: '#00d29f',
-        link: '/brands/dream-in-green',
-      }} />
+      <LastViewedCarousel title="Last viewed items - Shoes" />
 
       {brands.length > 0 && <div className="home_op_bg_carousel_marques">
         <div className="home_title">Latest Brands</div>
@@ -207,24 +179,15 @@ function HomePage() {
         </CarouselWrapper>
       </div>}
 
+      <div className="home_title">Our Recommendations</div>
       <HeroBanner banner={{
-        image: '/images/home_brand_58890.webp',
-        imageMobile: '/images/home_brand_58890_m.webp',
-        title: 'EMINENCE',
-        subtitle: "this season's must-have items",
-        buttonText: 'Shop',
-        buttonColor: '#224f51',
-        link: '/brands/eminence',
-      }} />
-
-      <HeroBanner banner={{
-        image: null,
-        imageMobile: null,
-        title: 'Moony Mood',
+        image: '/images/home_brand_985.webp',
+        imageMobile: '/images/home_brand_985_m.webp',
+        title: 'Casual Attitude',
         subtitle: 'The new collection has arrived!',
-        buttonText: 'Shop',
-        buttonColor: '#ff6255',
-        link: '/brands/moony-mood',
+        buttonText: 'See models',
+        buttonColor: '#17386e',
+        link: '/brands/casual-attitude',
       }} />
 
       {brands2.length > 0 && <div className="home_op_bg_carousel_marques">
@@ -237,21 +200,51 @@ function HomePage() {
       </div>}
 
       <HeroBanner banner={{
-        image: null,
-        imageMobile: null,
-        title: 'Carlington',
-        subtitle: 'to be completely on-trend',
-        buttonText: 'Shop',
-        buttonColor: '#17386e',
-        link: '/brands/carlington',
+        image: '/images/home_brand_551.webp',
+        imageMobile: '/images/home_brand_551_m.webp',
+        title: 'Moony Mood',
+        subtitle: "Don't miss out on these new items",
+        buttonText: "I've been won over",
+        buttonColor: '#ff6255',
+        link: '/brands/moony-mood',
       }} />
 
-      {carouselClothes.length > 0 && <HomeSection title="New Products - Clothes" className="9" id="carousel_9">
-        {carouselClothes.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </HomeSection>}
+      <LastViewedCarousel title="Last viewed items - Clothes" />
 
+      <div className="home_types" style={{ maxWidth: '1200px', margin: '2em auto' }}>
+        <div className="home_type">
+          <Link to="/house">
+            <picture>
+              <source media="(max-width:699px)" srcSet="/images/home_deco_m.webp" />
+              <LazyImage src="/images/home_deco.webp" alt="Home & Deco" width="960" height="400" />
+            </picture>
+          </Link>
+          <div className="home_type-text" style={{ backgroundColor: '#fff' }}>
+            <div className="home_type-text-title">Home & Deco</div>
+            <div className="home_op_text_buttons">
+              <div>
+                <Link to="/house">Discover the selection <i className="icon-flecheDroite"></i></Link>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="home_type">
+          <Link to="/beauty">
+            <picture>
+              <source media="(max-width:699px)" srcSet="/images/home_beaute_m.webp" />
+              <LazyImage src="/images/home_beaute.webp" alt="Beauty" width="960" height="400" />
+            </picture>
+          </Link>
+          <div className="home_type-text" style={{ backgroundColor: '#fff' }}>
+            <div className="home_type-text-title">Beauty</div>
+            <div className="home_op_text_buttons">
+              <div>
+                <Link to="/beauty">Discover the selection <i className="icon-flecheDroite"></i></Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
     </div>
     </>

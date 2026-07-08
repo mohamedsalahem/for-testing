@@ -1,0 +1,1107 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#skip-link-anchor"
+  - generic [ref=e4]:
+    - generic [ref=e6] [cursor=pointer]: 
+    - img "Spartoo" [ref=e7]
+    - generic [ref=e8]: Do you reside in the United Kingdom?
+    - generic [ref=e9]: Receive your delivery in the United Kingdom by clicking below.
+    - link "visit www.spartoo.co.uk" [ref=e11] [cursor=pointer]:
+      - /url: https://www.spartoo.co.uk/index.php?
+      - img "visit www.spartoo.co.uk" [ref=e12]
+    - generic [ref=e13]: If not, choose another option below
+    - combobox [ref=e14]:
+      - option "Delivery country - Language - Currency" [selected]
+      - option "Afghanistan - English - USD"
+      - option "Albania - English - EUR"
+      - option "Albania - English - USD"
+      - option "Algeria - English - USD"
+      - option "Algérie - Français - EUR"
+      - option "American Samoa - English - USD"
+      - option "Andorra - Français - EUR"
+      - option "Andorra - Español - EUR"
+      - option "Andorra - English - EUR"
+      - option "Angola - Português - EUR"
+      - option "Angola - English - USD"
+      - option "Anguilla - English - USD"
+      - option "Antigua and Barbuda - English - USD"
+      - option "Argentina - Español - EUR"
+      - option "Argentina - English - USD"
+      - option "Armenia - English - USD"
+      - option "Aruba - Nederlands - EUR"
+      - option "Aruba - English - USD"
+      - option "Australia - English - USD"
+      - option "Azerbaijan - English - USD"
+      - option "Bahamas - English - USD"
+      - option "Bahrain - English - USD"
+      - option "Bangladesh - English - USD"
+      - option "Barbados - English - USD"
+      - option "Belarus - English - EUR"
+      - option "Belarus - English - USD"
+      - option "België - Nederlands - EUR"
+      - option "België - Nederlands - EUR"
+      - option "Belgique - Français - EUR"
+      - option "Belize - English - USD"
+      - option "Benin - Français - EUR"
+      - option "Benin - English - USD"
+      - option "Bermuda - English - USD"
+      - option "Bhutan - English - USD"
+      - option "Bolivia - Español - EUR"
+      - option "Bolivia - English - USD"
+      - option "Bonaire - Nederlands - EUR"
+      - option "Bonaire - English - USD"
+      - option "Bosna i Hercegovina - English - EUR"
+      - option "Bosna i Hercegovina - English - USD"
+      - option "Botswana - English - USD"
+      - option "Brasil - Português - EUR"
+      - option "Brazil - English - USD"
+      - option "Brunei Darussalam - English - USD"
+      - option "Bulgaria - English - EUR"
+      - option "Burkina Faso - Français - EUR"
+      - option "Burkina Faso - English - USD"
+      - option "Burundi - Français - EUR"
+      - option "Burundi - English - USD"
+      - option "Cabo Verde - Português - EUR"
+      - option "Cambodia - English - USD"
+      - option "Cameroon - English - USD"
+      - option "Cameroun - Français - EUR"
+      - option "Canada - Français - EUR"
+      - option "Canada - English - USD"
+      - option "Cape Verde - English - USD"
+      - option "Cayman Islands - English - USD"
+      - option "Central African Republic - English - USD"
+      - option "Česká Republika - České - CZK"
+      - option "Ceuta y Melilla - Español - EUR"
+      - option "Chad - English - USD"
+      - option "Chile - Español - EUR"
+      - option "Chile - English - USD"
+      - option "Colombia - Español - EUR"
+      - option "Colombia - English - USD"
+      - option "Comores - Français - EUR"
+      - option "Comoros - English - USD"
+      - option "Congo - Français - EUR"
+      - option "Congo - English - USD"
+      - option "Congo the democratic republic of the - English - USD"
+      - option "Cook Islands - English - USD"
+      - option "Costa Rica - Español - EUR"
+      - option "Costa Rica - English - USD"
+      - option "Cote D'Ivoire - Français - EUR"
+      - option "Cote D'Ivoire - English - USD"
+      - option "Croatia - Hrvatski - EUR"
+      - option "Cuba - Español - EUR"
+      - option "Cuba - English - USD"
+      - option "Curaçao - Nederlands - EUR"
+      - option "Curaçao - English - USD"
+      - option "Cyprus - English - EUR"
+      - option "Denmark - Dansk - DKK"
+      - option "Deutschland - Deutsch - EUR"
+      - option "Djibouti - Français - EUR"
+      - option "Djibouti - English - USD"
+      - option "Dominica - English - USD"
+      - option "Dominican Republic - English - USD"
+      - option "Ecuador - Español - EUR"
+      - option "Ecuador - English - USD"
+      - option "Egypt - English - USD"
+      - option "El Salvador - Español - EUR"
+      - option "El Salvador - English - USD"
+      - option "Equatorial Guinea - English - USD"
+      - option "Eritrea - English - USD"
+      - option "España - Español - EUR"
+      - option "Estonia - English - EUR"
+      - option "Ethiopia - English - USD"
+      - option "Faroe Islands - English - USD"
+      - option "Færøerne - Dansk - DKK"
+      - option "Fiji - English - USD"
+      - option "France - Français - EUR"
+      - option "Gabon - Français - EUR"
+      - option "Gabon - English - USD"
+      - option "Gambia - English - USD"
+      - option "Georgia - English - USD"
+      - option "Ghana - English - USD"
+      - option "Gibraltar - English - USD"
+      - option "Greenland - English - USD"
+      - option "Grenada - English - USD"
+      - option "Grønland - Dansk - DKK"
+      - option "Guadeloupe - Français - EUR"
+      - option "Guatemala - Español - EUR"
+      - option "Guatemala - English - USD"
+      - option "Guiné Equatorial - Português - EUR"
+      - option "Guiné-Bissau - Português - EUR"
+      - option "Guinea - English - USD"
+      - option "Guinea Ecuatorial - Español - EUR"
+      - option "Guinea-bissau - English - USD"
+      - option "Guinée - Français - EUR"
+      - option "Guinée équatoriale - Français - EUR"
+      - option "Guyana - English - USD"
+      - option "Guyane - Français - EUR"
+      - option "Haïti - Français - EUR"
+      - option "Haiti - English - USD"
+      - option "Honduras - Español - EUR"
+      - option "Honduras - English - USD"
+      - option "Hong Kong - English - USD"
+      - option "Hungary - Magyar - HUF"
+      - option "Iceland - English - EUR"
+      - option "Iceland - English - USD"
+      - option "India - English - USD"
+      - option "Indonesia - English - USD"
+      - option "Iraq - English - USD"
+      - option "Ireland - English - EUR"
+      - option "Islas Canarias - Español - EUR"
+      - option "Italia - Italiano - EUR"
+      - option "Jamaica - English - USD"
+      - option "Japan - English - USD"
+      - option "Jordan - English - USD"
+      - option "Kazakhstan - English - USD"
+      - option "Kenya - English - USD"
+      - option "Kiribati - English - USD"
+      - option "Korea, Republic of - English - USD"
+      - option "Kosovo - English - EUR"
+      - option "Kosovo - English - USD"
+      - option "Kuwait - English - USD"
+      - option "Kyrgyzstan - English - USD"
+      - option "Lao People's Democratic Republic - English - USD"
+      - option "Latvia - English - EUR"
+      - option "Lebanon - English - USD"
+      - option "Les Iles Wallis et Futuna - Français - EUR"
+      - option "Lesotho - English - USD"
+      - option "Liban - Français - EUR"
+      - option "Liberia - English - USD"
+      - option "Libyan Arab Jamahiriya - English - USD"
+      - option "Liechtenstein - Deutsch - EUR"
+      - option "Lithuania - English - EUR"
+      - option "Luxembourg - Français - EUR"
+      - option "Macau - Português - EUR"
+      - option "Macau - English - USD"
+      - option "Macedonia - English - EUR"
+      - option "Macedonia - English - USD"
+      - option "Madagascar - Français - EUR"
+      - option "Madagascar - English - USD"
+      - option "Malawi - English - USD"
+      - option "Malaysia - English - USD"
+      - option "Maldives - English - USD"
+      - option "Mali - Français - EUR"
+      - option "Mali - English - USD"
+      - option "Malta - English - EUR"
+      - option "Maroc - Français - EUR"
+      - option "Martinique - Français - EUR"
+      - option "Maurice - Français - EUR"
+      - option "Mauritania - English - USD"
+      - option "Mauritanie - Français - EUR"
+      - option "Mayotte - Français - EUR"
+      - option "Mexico - Español - EUR"
+      - option "Mexico - English - USD"
+      - option "Moldova - English - EUR"
+      - option "Moldova - English - USD"
+      - option "Mongolia - English - USD"
+      - option "Montenegro - English - EUR"
+      - option "Montenegro - English - USD"
+      - option "Morocco - English - USD"
+      - option "Myanmar - English - USD"
+      - option "Namibia - English - USD"
+      - option "Nederland - Nederlands - EUR"
+      - option "Nepal - English - USD"
+      - option "New Zealand - English - USD"
+      - option "Nicaragua - Español - EUR"
+      - option "Nicaragua - English - USD"
+      - option "Niger - Français - EUR"
+      - option "Niger - English - USD"
+      - option "Nigeria - English - USD"
+      - option "Norge - Svenska - SEK"
+      - option "Norway - English - EUR"
+      - option "Norway - English - USD"
+      - option "Nouvelle Calédonie - Français - EUR"
+      - option "Oman - English - USD"
+      - option "Österreich - Deutsch - EUR"
+      - option "Pakistan - English - USD"
+      - option "Panamá - Español - EUR"
+      - option "Panama - English - USD"
+      - option "Papua New Guinea - English - USD"
+      - option "Paraguay - Español - EUR"
+      - option "Paraguay - English - USD"
+      - option "Perú - Español - EUR"
+      - option "Peru - English - USD"
+      - option "Philippines - English - USD"
+      - option "Polska - polski - PLN"
+      - option "Polynésie Française - Français - EUR"
+      - option "Portugal - Português - EUR"
+      - option "Puerto Rico - Español - EUR"
+      - option "Puerto Rico - English - USD"
+      - option "Qatar - English - USD"
+      - option "República Dominicana - Español - EUR"
+      - option "République centrafricaine - Français - EUR"
+      - option "République démocratique du Congo - Français - EUR"
+      - option "Réunion - Français - EUR"
+      - option "Romania - Romana - RON"
+      - option "Russian Federation - English - EUR"
+      - option "Russian Federation - English - USD"
+      - option "Rwanda - Français - EUR"
+      - option "Rwanda - English - USD"
+      - option "Saint Kitts and Nevis - English - USD"
+      - option "Saint Lucia - English - USD"
+      - option "Saint Vincent and the Grenadines - English - USD"
+      - option "Saint-Barthélemy - Français - EUR"
+      - option "Saint-Martin - Français - EUR"
+      - option "San Marino - Italiano - EUR"
+      - option "Sao Tome and Principe - English - USD"
+      - option "São Tomé e Príncipe - Português - EUR"
+      - option "Saudi Arabia - English - USD"
+      - option "Schweiz - Deutsch - CHF"
+      - option "Sénégal - Français - EUR"
+      - option "Senegal - English - USD"
+      - option "Serbia - English - EUR"
+      - option "Serbia - English - USD"
+      - option "Seychelles - Français - EUR"
+      - option "Seychelles - English - USD"
+      - option "Sierra Leone - English - USD"
+      - option "Singapore - English - USD"
+      - option "Sint Maarten - Nederlands - EUR"
+      - option "Slovenia - Slovenski - EUR"
+      - option "Slovensko - Slovenčina - EUR"
+      - option "Solomon Islands - English - USD"
+      - option "South Africa - English - USD"
+      - option "Sri Lanka - English - USD"
+      - option "St. Pierre et Miquelon - Français - EUR"
+      - option "Sudan - English - USD"
+      - option "Suisse - Français - CHF"
+      - option "Suomi - Suomi - EUR"
+      - option "Suriname - Nederlands - EUR"
+      - option "Suriname - English - USD"
+      - option "Sverige - Svenska - SEK"
+      - option "Svizzera - Italiano - CHF"
+      - option "Swaziland - English - USD"
+      - option "Taiwan - English - USD"
+      - option "Tajikistan - English - USD"
+      - option "Tanzania, United Republic of - English - USD"
+      - option "Tchad - Français - EUR"
+      - option "Terres australes françaises - Français - EUR"
+      - option "Thailand - English - USD"
+      - option "Togo - Français - EUR"
+      - option "Togo - English - USD"
+      - option "Tonga - English - USD"
+      - option "Trinidad and Tobago - English - USD"
+      - option "Tunisia - English - USD"
+      - option "Tunisie - Français - EUR"
+      - option "Turkey - English - EUR"
+      - option "Turkmenistan - English - USD"
+      - option "Uganda - English - USD"
+      - option "Ukraine - English - EUR"
+      - option "Ukraine - English - USD"
+      - option "United Arab Emirates - English - USD"
+      - option "United Kingdom - English - GBP"
+      - option "United States - English - USD"
+      - option "Uruguay - Español - EUR"
+      - option "Uruguay - English - USD"
+      - option "Uzbekistan - English - USD"
+      - option "Vanuatu - Français - EUR"
+      - option "Vanuatu - English - USD"
+      - option "Vaticano - Italiano - EUR"
+      - option "Venezuela - Español - EUR"
+      - option "Venezuela - English - USD"
+      - option "Vietnam - English - USD"
+      - option "Virgin Islands (British) - English - USD"
+      - option "Yemen - English - USD"
+      - option "Zambia - English - USD"
+      - option "Zhong Guo - 中文 - CNY"
+      - option "Zimbabwe - English - USD"
+      - option "Ελλάδα - Ελληνικά - EUR"
+      - option "Κύπρος - Ελληνικά - EUR"
+    - button "Ok" [ref=e15] [cursor=pointer]
+    - generic [ref=e16]: If you have any questions about an order, return or email, please contact our customer service at 02033 182709 or send us an e-mail to contact@[SITE_NAME]
+  - generic [ref=e18]:
+    - generic [ref=e19]: Manage your cookies preferences
+    - generic [ref=e20]: Spartoo uses cookies that are strictly necessary for the operation of the website, as well as for the personalization of content and traffic analysis. Our partners use cookies to display personalized advertising based on your browsing and profile. If you click on "Accept all and close" below, you can change your preferences at any time through your customer account. If you click on "refuse all", only cookies strictly necessary for the operation of the site will be used.
+    - generic [ref=e21]:
+      - button "Refuse all" [ref=e22] [cursor=pointer]
+      - button "Accept all and close" [ref=e23] [cursor=pointer]
+  - generic [ref=e24]:
+    - banner [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - text: Customer service
+          - link "0044 203 318 3120" [ref=e28]:
+            - /url: tel:0044 203 318 3120
+        - link "Order tracking" [ref=e29] [cursor=pointer]:
+          - /url: https://www.spartoo.eu/account?commande=1
+        - link "Returns" [ref=e30] [cursor=pointer]:
+          - /url: javascript:faq_popup('retour');
+        - link "Help & Contact" [ref=e31] [cursor=pointer]:
+          - /url: help.php
+      - generic [ref=e32]:
+        - link "Spartoo" [ref=e33] [cursor=pointer]:
+          - /url: /
+          - img "Spartoo" [ref=e34]
+        - generic [ref=e35]:
+          - textbox "Search for a product, brand, reference" [ref=e36]
+          - button "Search" [ref=e37]:
+            - generic [ref=e38]: 
+        - generic [ref=e39]:
+          - link " My account" [ref=e41] [cursor=pointer]:
+            - /url: https://www.spartoo.eu/account
+            - generic [ref=e42]: 
+            - text: My account
+          - link " My Favourites" [ref=e44] [cursor=pointer]:
+            - /url: https://www.spartoo.eu/wishList_sp.php
+            - generic [ref=e45]: 
+            - text: My Favourites
+          - link " Shopping bag" [ref=e47] [cursor=pointer]:
+            - /url: shoppingbag.php
+            - generic [ref=e48]: 
+            - text: Shopping bag
+    - navigation [ref=e49]:
+      - list [ref=e50]:
+        - listitem [ref=e51]:
+          - link "New arrivals" [ref=e52] [cursor=pointer]:
+            - /url: new-arrivals.php
+          - generic:
+            - generic [ref=e53]
+            - generic [ref=e67]
+            - generic [ref=e81]
+            - generic [ref=e95]
+            - generic [ref=e107]
+        - listitem [ref=e122]:
+          - link "Women" [ref=e123] [cursor=pointer]:
+            - /url: women.php
+          - generic:
+            - generic [ref=e124]
+            - generic [ref=e154]
+            - generic [ref=e184]
+            - generic [ref=e212]
+            - generic [ref=e239]
+        - listitem [ref=e258]:
+          - link "Men" [ref=e259] [cursor=pointer]:
+            - /url: men.php
+          - generic:
+            - generic [ref=e260]
+            - generic [ref=e290]
+            - generic [ref=e320]
+            - generic [ref=e348]
+            - generic [ref=e374]
+        - listitem [ref=e393]:
+          - link "Children" [ref=e394] [cursor=pointer]:
+            - /url: child.php
+          - generic:
+            - generic [ref=e395]
+            - generic [ref=e422]
+            - generic [ref=e454]
+            - generic [ref=e486]
+            - generic [ref=e505]
+        - listitem [ref=e511]:
+          - link "559 Brands" [ref=e512] [cursor=pointer]:
+            - /url: brands.php
+          - list [ref=e513]:
+            - listitem [ref=e514]
+            - listitem [ref=e603]
+            - listitem [ref=e605]
+            - listitem [ref=e607]
+            - listitem [ref=e609]
+            - listitem [ref=e611]
+        - listitem [ref=e613]:
+          - link "Ecofriendly fashion" [ref=e614] [cursor=pointer]:
+            - /url: operation-autrement.php
+          - generic:
+            - generic [ref=e615]
+            - generic [ref=e644]
+            - generic [ref=e673]
+        - listitem [ref=e678]:
+          - link "SNEAKERS" [ref=e679] [cursor=pointer]:
+            - /url: sneakers.php#rst
+          - generic:
+            - generic
+            - generic
+            - generic
+            - generic
+        - listitem [ref=e720]:
+          - link "Sport" [ref=e721] [cursor=pointer]:
+            - /url: shoes-sport.php
+          - generic:
+            - generic [ref=e722]
+            - generic [ref=e754]
+        - listitem [ref=e785]:
+          - link "Outlet %" [ref=e786] [cursor=pointer]:
+            - /url: clearance.php
+          - generic:
+            - generic [ref=e787]
+            - generic [ref=e821]
+            - generic [ref=e855]
+            - generic
+        - listitem [ref=e1077]:
+          - link "Exclusives" [ref=e1078] [cursor=pointer]:
+            - /url: exclusives.php
+          - generic:
+            - generic [ref=e1079]
+            - generic [ref=e1086]
+            - generic [ref=e1093]
+            - generic [ref=e1100]
+            - generic [ref=e1107]
+            - link "Our Exclusive Offers " [ref=e1115] [cursor=pointer]:
+              - /url: exclusives.php
+        - listitem [ref=e1117]:
+          - link "Luxury" [ref=e1118] [cursor=pointer]:
+            - /url: luxury.php
+          - generic:
+            - generic [ref=e1119]
+            - generic [ref=e1138]
+            - generic [ref=e1171]
+    - text: 
+    - generic [ref=e1200]:
+      - generic [ref=e1201]:
+        - generic [ref=e1202]: Fashion as seen by
+        - generic [ref=e1203]:
+          - generic [ref=e1204]:
+            - link "@alexandra.lauclair | Moony Mood" [ref=e1206] [cursor=pointer]:
+              - /url: Moony-Mood-EDEN-x30726250.php
+            - link "@laurine__br | adidas" [ref=e1209] [cursor=pointer]:
+              - /url: adidas-adizero-Evo-SL-W-x29991981.php
+            - link "@rodrigocnj | Casual Attitude" [ref=e1212] [cursor=pointer]:
+              - /url: "#"
+            - link "@urbanblueville | Vivienne Westwood" [ref=e1215] [cursor=pointer]:
+              - /url: Vivienne-Westwood-BELLE-HEART-FRAME-PURSE-x30931076.php
+            - link "@thuvnn | Vagabond Shoemakers" [ref=e1218] [cursor=pointer]:
+              - /url: "#"
+            - link "@alinaal.jpg | adidas" [ref=e1221] [cursor=pointer]:
+              - /url: adidas-BARREDA-MARY-JANE-x31020216.php
+            - link "@its.finnii | Havaianas" [ref=e1224] [cursor=pointer]:
+              - /url: "#"
+            - link "@agulax | New Balance" [ref=e1227] [cursor=pointer]:
+              - /url: New-Balance-530-x31112301.php
+          - generic [ref=e1229] [cursor=pointer]: 
+          - generic [ref=e1230] [cursor=pointer]: 
+      - generic [ref=e1231]:
+        - generic [ref=e1232]: Inspirations
+        - generic [ref=e1233]:
+          - generic [ref=e1234]:
+            - generic [ref=e1235]
+            - generic [ref=e1245]
+            - generic [ref=e1255]
+            - generic [ref=e1265]
+            - generic [ref=e1275]
+            - generic [ref=e1285]
+            - generic [ref=e1295]
+            - generic [ref=e1305]
+            - generic [ref=e1315]
+            - generic [ref=e1325]
+            - link "See all trends " [ref=e1339] [cursor=pointer]:
+              - /url: tendances_hebdo.php
+          - generic [ref=e1341] [cursor=pointer]: 
+          - generic [ref=e1342] [cursor=pointer]: 
+      - generic [ref=e1343]:
+        - link "Bags" [ref=e1344] [cursor=pointer]:
+          - /url: bags.php
+          - img "Bags" [ref=e1346]
+        - generic [ref=e1347]:
+          - generic [ref=e1348]: Bags
+          - generic [ref=e1349]: Hand bags, Messenger bags, Rucksacks...
+          - generic [ref=e1351]:
+            - link "See all" [ref=e1352] [cursor=pointer]:
+              - /url: bags.php
+            - text: 
+      - generic [ref=e1353]:
+        - generic [ref=e1354]: Last viewed items - Shoes
+        - generic [ref=e1355]:
+          - generic [ref=e1356]:
+            - generic [ref=e1357]
+            - generic [ref=e1364]
+            - generic [ref=e1371]
+            - generic [ref=e1378]
+            - generic [ref=e1385]
+            - generic [ref=e1392]
+            - generic [ref=e1399]
+            - generic [ref=e1406]
+            - generic [ref=e1413]
+            - generic [ref=e1420]
+            - generic [ref=e1427]
+            - generic [ref=e1434]
+            - generic [ref=e1441]
+            - generic [ref=e1448]
+            - generic [ref=e1455]
+            - generic [ref=e1462]
+          - generic [ref=e1469] [cursor=pointer]: 
+          - generic [ref=e1470] [cursor=pointer]: 
+      - generic [ref=e1471]:
+        - generic [ref=e1472]: Latest Brands
+        - generic [ref=e1473]:
+          - generic [ref=e1474]:
+            - link "LANCASTER LANCASTER" [ref=e1476] [cursor=pointer]:
+              - /url: LANCASTER-b59834.php#rst
+            - link "Patagonia Patagonia" [ref=e1480] [cursor=pointer]:
+              - /url: Patagonia-b671.php#rst
+            - link "Levi's Levi's" [ref=e1484] [cursor=pointer]:
+              - /url: Levi-s-b95.php#rst
+            - link "K-Way K-Way" [ref=e1488] [cursor=pointer]:
+              - /url: K-Way-b2430.php#rst
+            - link "Guess Guess" [ref=e1492] [cursor=pointer]:
+              - /url: Guess-b775.php#rst
+            - link "Coach Coach" [ref=e1496] [cursor=pointer]:
+              - /url: Coach-b59002.php#rst
+            - link "Lauren Ralph Lauren Lauren Ralph Lauren" [ref=e1500] [cursor=pointer]:
+              - /url: Ralph-Lauren-st-11220-0.php#rst
+            - link "Jack & Jones Jack & Jones" [ref=e1504] [cursor=pointer]:
+              - /url: Jack-ET-Jones-b1483.php#rst
+            - link "Only Only" [ref=e1508] [cursor=pointer]:
+              - /url: Only-b1500.php#rst
+            - link "Polo Ralph Lauren Polo Ralph Lauren" [ref=e1512] [cursor=pointer]:
+              - /url: Ralph-Lauren-st-11220-0.php#rst
+            - link "The North Face The North Face" [ref=e1516] [cursor=pointer]:
+              - /url: The-North-Face-b627.php#rst
+            - link "Nat et Nin Nat et Nin" [ref=e1520] [cursor=pointer]:
+              - /url: Nat-et-Nin-b579.php#rst
+          - generic [ref=e1523] [cursor=pointer]: 
+          - generic [ref=e1524] [cursor=pointer]: 
+      - generic [ref=e1525]:
+        - link "Carlington" [ref=e1526] [cursor=pointer]:
+          - /url: Carlington-b472.php
+          - img "Carlington" [ref=e1528]
+        - generic [ref=e1529]:
+          - generic [ref=e1530]: Carlington
+          - generic [ref=e1531]: Don't miss out on these new items
+          - generic [ref=e1533]:
+            - link "Shop" [ref=e1534] [cursor=pointer]:
+              - /url: Carlington-b472.php
+            - text: 
+      - generic [ref=e1535]:
+        - generic [ref=e1536]: Latest Brands
+        - generic [ref=e1537]:
+          - generic [ref=e1538]:
+            - link "New Balance New Balance" [ref=e1540] [cursor=pointer]:
+              - /url: New-Balance-b337.php#rst
+            - link "Aigle Aigle" [ref=e1544] [cursor=pointer]:
+              - /url: Aigle-b16.php#rst
+            - link "Skechers Skechers" [ref=e1548] [cursor=pointer]:
+              - /url: skechers.php#rst
+            - link "Les Tropeziennes par M.Belarbi Les Tropeziennes par M.Belarbi" [ref=e1552] [cursor=pointer]:
+              - /url: Les-Tropeziennes-par-M.Belarbi-b118.php#rst
+            - link "Crocs Crocs" [ref=e1556] [cursor=pointer]:
+              - /url: Crocs-b508.php#rst
+            - link "Converse Converse" [ref=e1560] [cursor=pointer]:
+              - /url: Converse-b5.php#rst
+            - link "Vans Vans" [ref=e1564] [cursor=pointer]:
+              - /url: Vans-b52.php#rst
+            - link "Semerdjian Semerdjian" [ref=e1568] [cursor=pointer]:
+              - /url: Semerdjian-b61485.php#rst
+            - link "Dr. Martens Dr. Martens" [ref=e1572] [cursor=pointer]:
+              - /url: Dr.-Martens-b76.php#rst
+            - link "Asics Asics" [ref=e1576] [cursor=pointer]:
+              - /url: Asics-b63.php#rst
+            - link "adidas adidas" [ref=e1580] [cursor=pointer]:
+              - /url: adidas.php#rst
+            - link "ALOHAS ALOHAS" [ref=e1584] [cursor=pointer]:
+              - /url: ALOHAS-b88139.php#rst
+            - link "Clarks Clarks" [ref=e1588] [cursor=pointer]:
+              - /url: Clarks-b21.php#rst
+            - link "Timberland Timberland" [ref=e1592] [cursor=pointer]:
+              - /url: Timberland-b103.php#rst
+            - link "UGG UGG" [ref=e1596] [cursor=pointer]:
+              - /url: UGG-b409.php#rst
+            - link "BIRKENSTOCK" [ref=e1600] [cursor=pointer]:
+              - /url: birkenstock.php
+          - generic [ref=e1602] [cursor=pointer]: 
+          - generic [ref=e1603] [cursor=pointer]: 
+      - generic [ref=e1604]:
+        - link "Moony Mood" [ref=e1605] [cursor=pointer]:
+          - /url: Moony-Mood-b551.php
+          - img "Moony Mood" [ref=e1607]
+        - generic [ref=e1608]:
+          - generic [ref=e1609]: Moony Mood
+          - generic [ref=e1610]: Check the new range
+          - generic [ref=e1612]:
+            - link "Shop" [ref=e1613] [cursor=pointer]:
+              - /url: Moony-Mood-b551.php
+            - text: 
+      - generic [ref=e1614]:
+        - generic [ref=e1615]: Last viewed items - Clothes
+        - generic [ref=e1616]:
+          - generic [ref=e1617]:
+            - generic [ref=e1618]
+            - generic [ref=e1625]
+            - generic [ref=e1632]
+            - generic [ref=e1639]
+            - generic [ref=e1646]
+            - generic [ref=e1653]
+            - generic [ref=e1660]
+            - generic [ref=e1667]
+            - generic [ref=e1674]
+            - generic [ref=e1681]
+            - generic [ref=e1688]
+            - generic [ref=e1695]
+            - generic [ref=e1702]
+            - generic [ref=e1709]
+            - generic [ref=e1716]
+            - generic [ref=e1723]
+          - generic [ref=e1730] [cursor=pointer]: 
+          - generic [ref=e1731] [cursor=pointer]: 
+      - generic [ref=e1732]:
+        - generic [ref=e1733]:
+          - link "Home & Deco" [ref=e1734] [cursor=pointer]:
+            - /url: house.php
+            - img "Home & Deco" [ref=e1736]
+          - generic [ref=e1737]:
+            - generic [ref=e1738]: Home & Deco
+            - generic [ref=e1740]
+        - generic [ref=e1742]:
+          - link [ref=e1743] [cursor=pointer]:
+            - /url: beauty.php
+            - img [ref=e1745]
+          - generic [ref=e1746]:
+            - generic [ref=e1747]: Beauty
+            - generic [ref=e1749]
+  - generic [ref=e1751]:
+    - generic [ref=e1752] [cursor=pointer]:
+      - generic [ref=e1753]:
+        - generic [ref=e1754]: 
+        - generic [ref=e1755]: fast delivery*
+      - generic [ref=e1756]:
+        - generic [ref=e1757]: 
+        - generic [ref=e1758]:
+          - text: free returns*
+          - text: for up to 30 days
+      - generic [ref=e1759]:
+        - generic [ref=e1760]: 
+        - text: Need help
+    - generic [ref=e1761]:
+      - generic [ref=e1763]:
+        - generic [ref=e1764]: Newsletter
+        - generic [ref=e1765]: Receive a discount of 5€ and all our exclusive offers
+        - textbox "Email address" [ref=e1766]:
+          - /placeholder: "Email address "
+        - generic [ref=e1767]:
+          - generic [ref=e1768]: By signing up, you can benefit from all of our exclusive offers.
+          - generic [ref=e1769]:
+            - generic [ref=e1770]
+            - generic [ref=e1774]
+          - generic [ref=e1778] [cursor=pointer]: Register
+      - generic [ref=e1779]:
+        - generic [ref=e1780]:
+          - generic [ref=e1781]: Your opinion counts
+          - generic [ref=e1782]: Help us improve our site by answering our satisfaction survey and receive 10€
+          - link "Get started " [ref=e1783] [cursor=pointer]:
+            - /url: http://survey.spartoo.com/index.php?sid=48417&lang=en
+            - generic [ref=e1785]
+        - generic [ref=e1787]:
+          - text: For the chance to win 100 EUR if you join our panel
+          - link "Have a go" [ref=e1788] [cursor=pointer]:
+            - /url: https://eu.panelvp.com
+            - generic [ref=e1789]: Have a go
+    - generic [ref=e1790]:
+      - generic [ref=e1791]:
+        - generic [ref=e1792]: Win £10
+        - link "Sponsor your friends" [ref=e1793] [cursor=pointer]:
+          - /url: service_parrainage.php
+          - button "Sponsor your friends" [ref=e1794]
+      - generic [ref=e1795]:
+        - generic [ref=e1796]: 20% off for students
+        - link "Register" [ref=e1797] [cursor=pointer]:
+          - /url: student.php
+          - button "Register" [ref=e1798]
+    - generic [ref=e1799]:
+      - generic [ref=e1800]:
+        - generic [ref=e1801]: Universe
+        - generic [ref=e1802]:
+          - link "Brands" [ref=e1803] [cursor=pointer]:
+            - /url: brands.php
+          - link "Bags" [ref=e1804] [cursor=pointer]:
+            - /url: bags.php
+          - link "Bags & accessories" [ref=e1805] [cursor=pointer]:
+            - /url: accessories.php
+          - link "New arrivals" [ref=e1806] [cursor=pointer]:
+            - /url: new-arrivals.php
+          - link "Outlet" [ref=e1807] [cursor=pointer]:
+            - /url: clearance.php
+          - link "Large sizes" [ref=e1808] [cursor=pointer]:
+            - /url: large_sizes.php
+          - link "Trends" [ref=e1809] [cursor=pointer]:
+            - /url: trends-fashion.php?category=2
+      - generic [ref=e1810]:
+        - generic [ref=e1811]: Help & Contact
+        - generic [ref=e1812]:
+          - link "Contact" [ref=e1813] [cursor=pointer]:
+            - /url: help.php
+          - link "FAQ" [ref=e1814] [cursor=pointer]:
+            - /url: faq.php
+          - link "Terms & Conditions" [ref=e1815] [cursor=pointer]:
+            - /url: terms-and-conditions.php
+          - link "Legal Mentions" [ref=e1816] [cursor=pointer]:
+            - /url: mentions_legales.php
+          - link "*Conditions of our current promotional offers" [ref=e1817] [cursor=pointer]:
+            - /url: ""
+          - link "Referencing and listing criteria" [ref=e1818] [cursor=pointer]:
+            - /url: conditions_ref.php
+          - link "Data Protection Policy" [ref=e1819] [cursor=pointer]:
+            - /url: data_protection.php
+      - generic [ref=e1820]:
+        - generic [ref=e1821]: Services
+        - generic [ref=e1822]:
+          - link "Marketplace" [ref=e1823] [cursor=pointer]:
+            - /url: marketplace_mentions.php
+          - 'link "TOOBONErecrutement : fullfilment solutions" [ref=e1824] [cursor=pointer]':
+            - /url: toobone.php
+      - generic [ref=e1825]:
+        - generic [ref=e1826]: Spartoo
+        - generic [ref=e1827]:
+          - link "Who is SPARTOO?" [ref=e1828] [cursor=pointer]:
+            - /url: spartoo.php
+          - link "Join us" [ref=e1829] [cursor=pointer]:
+            - /url: https://spartoo.nous-recrutons.fr/
+          - link "Digital Service Act" [ref=e1830] [cursor=pointer]:
+            - /url: digital_service_act.php
+          - link "Download the application for iOS and Android" [ref=e1831] [cursor=pointer]:
+            - /url: applications_mobiles_tablettes.php
+          - link "Give a gift card, from €30 to €500" [ref=e1832] [cursor=pointer]:
+            - /url: gift_voucher.php
+    - generic [ref=e1833]:
+      - generic [ref=e1834]: Follow us on
+      - link "" [ref=e1835] [cursor=pointer]:
+        - /url: http://www.facebook.com/pages/SPARTOO-UK/245353950246
+        - generic [ref=e1836]: 
+      - link "" [ref=e1837] [cursor=pointer]:
+        - /url: https://twitter.com/spartoo
+        - generic [ref=e1838]: 
+      - link "" [ref=e1839] [cursor=pointer]:
+        - /url: https://instagram.com/spartoogram/
+        - generic [ref=e1840]: 
+    - generic [ref=e1842]:
+      - heading "Shoes and fashion accesories for sale on Spartoo.eu" [level=1] [ref=e1843]
+      - generic [ref=e1844]:
+        - paragraph
+        - heading "Shoes" [level=2] [ref=e1845] [cursor=pointer]:
+          - link "Shoes" [ref=e1846]:
+            - /url: shoes.php
+        - text: ": The fashion site Spartoo first launched in 2006; today it has more than"
+        - strong [ref=e1847]: 45,000 pairs of shoes
+        - text: available online, specially selected for you ! Trendy, comfortable, easy to wear, you'll find the model you are looking for among the
+        - strong [ref=e1848]: 743 leading brands on our shoe website
+        - text: . Whether you are looking for a look that is sophisticated, casual, sporty, rock or preppy, you'll find a totally trendy pair of shoes that meet your needs. Spartoo also has exclusive models, and you could find some very affordable shoes during our sales, promotions and
+        - link "exclusive sales" [ref=e1849] [cursor=pointer]:
+          - /url: private-sales.php
+        - text: ", with the guaranteed lowest price. Order a pair of shoes you love in just a few clicks, and get fast delivery and returns."
+        - paragraph
+        - paragraph
+        - heading "Women's Shoes" [level=3] [ref=e1850]:
+          - link "Women's Shoes" [ref=e1851] [cursor=pointer]:
+            - /url: shoes-women.php
+        - text: ": Spartoo.eu offers a wide range of women's shoes. Are you looking for"
+        - strong [ref=e1852]:
+          - text: new flat shoes, heel or
+          - link "sandals" [ref=e1853] [cursor=pointer]:
+            - /url: Sandals-women-st-10217-10148-0.php
+          - text: for summer
+        - text: "? As well as"
+        - link "boots" [ref=e1854] [cursor=pointer]:
+          - /url: Boots-women-st-10217-10124-0.php
+        - text: and ankle boots for next Autumn/Winter? You'll find the pair that you need on our page dedicated to
+        - strong [ref=e1855]: women's fashion
+        - text: . Browse the new collections, and we bet you'll find something you love that is very stylish, like trainers from
+        - link "New Balance" [ref=e1856] [cursor=pointer]:
+          - /url: New-Balance-b337.php
+        - text: and Nike, boots by Airstep / A.S.98 and Ash.
+        - paragraph
+        - paragraph
+        - heading "Men's Shoes" [level=3] [ref=e1857]:
+          - link "Men's Shoes" [ref=e1858] [cursor=pointer]:
+            - /url: shoes-men.php
+        - text: ": Are you looking for a new pair of shoes? Find thousands of models on our page dedicated to"
+        - strong [ref=e1859]: men's fashion
+        - text: ". At Spartoo, shoes must be fashioanble above all else: charasmatic at the office, relaxed at the weekend, or sophisticated at a dinner party. You can find all these styles on Spartoo! Browse our models of"
+        - strong [ref=e1860]: men's shoes
+        - text: "that are very popular:"
+        - link "Timberland" [ref=e1861] [cursor=pointer]:
+          - /url: Timberland-b103.php
+        - text: boots, Vans slip-ons, les
+        - link "trainers" [ref=e1862] [cursor=pointer]:
+          - /url: Trainers-men-st-10218-10157-0.php
+        - text: by
+        - link "Converse" [ref=e1863] [cursor=pointer]:
+          - /url: Converse-b5.php
+        - text: and Adidas, as well as Birkenstock sandals.
+        - paragraph
+        - paragraph
+        - heading "Children's Shoes" [level=3] [ref=e1864]:
+          - link "Children's Shoes" [ref=e1865] [cursor=pointer]:
+            - /url: shoes-children.php
+        - text: ": Specialists in online sales of stylish shoes, Spartoo also has thousands of pairs designed especially for children. Why are they so successful? So many"
+        - strong [ref=e1866]: super trendy girls and boys shoes
+        - text: ", with cool designs thatkids love as much as adults, with a comfort that is irreproachable. Find the essential shoes that you child needs on our website:"
+        - link "Geox" [ref=e1867] [cursor=pointer]:
+          - /url: Geox-b40.php
+        - text: velcro trainers, Les Tropéziennes par M Belarbi sandals as well as the famous
+        - link "Kickers" [ref=e1868] [cursor=pointer]:
+          - /url: Kickers-b65.php
+        - text: boots. Spartoo also has a line of
+        - strong [ref=e1869]: baby shoes
+        - text: for their first steps.
+        - paragraph
+        - paragraph
+        - heading "Clothing" [level=2] [ref=e1870] [cursor=pointer]:
+          - link "Clothing" [ref=e1871]:
+            - /url: clothing.php
+        - text: ": Spartoo.eu, European leader in online shoe sales, also has a very wide collection of"
+        - strong [ref=e1872]: women's clothing
+        - text: . To treat yourself to some new cool clothes for your wardrobe, you just have to click on our fashion boutique. You'll absolutely love our pages dedicated to dresses, skirts, tops and trousers. Spartoo also has
+        - strong [ref=e1873]: men's clothes
+        - text: ", choose the item that catches your eye from our selection of polo shirts, dress shirts, sweatshirts, trousers and jackets. The most trendy clothing brands are on Spartoo: Only, Naf Naf, Petit Bateau, Vila, Vero Moda, Le Temps des Cerises ainsi que Morgan ou encore Levi’s."
+        - paragraph
+        - paragraph
+        - heading "Bags" [level=2] [ref=e1874] [cursor=pointer]:
+          - link "Bags" [ref=e1875]:
+            - /url: bags.php
+        - text: ": Are you looking for a bag that combines fashion and practicality? Browse our pages dedicated to the world of bags and leather accessories. Spartoo has a complete range of"
+        - strong [ref=e1876]: women's bags
+        - text: as well as numerous
+        - strong [ref=e1877]: bags for men and even children
+        - text: . A bag accessorizes any outfit while carrying all your everyday personal items! A model by
+        - link "Desigual" [ref=e1878] [cursor=pointer]:
+          - /url: Desigual-b749.php
+        - text: ",a Nat & Nin or Mac Douglas handbagin the luxury collection dans le rayon luxe, a Samsonite suitcase, a Redskins messenger bag, an IKKS wallet, an Eastpak rucksack, a Tann’s satchel… there is something for everyone!"
+        - paragraph [ref=e1879]
+    - generic [ref=e1880]:
+      - generic [ref=e1881]: Our brands
+      - link "adidas" [ref=e1882] [cursor=pointer]:
+        - /url: adidas.php
+      - link "Airstep / A.S.98" [ref=e1883] [cursor=pointer]:
+        - /url: Airstep-b511.php
+      - link "Allrounder by Mephisto" [ref=e1884] [cursor=pointer]:
+        - /url: Allrounder-by-Mephisto-b2421.php
+      - link "Asics" [ref=e1885] [cursor=pointer]:
+        - /url: Asics-b63.php
+      - link "BIRKENSTOCK" [ref=e1886] [cursor=pointer]:
+        - /url: birkenstock.php
+      - link "BOTD" [ref=e1887] [cursor=pointer]:
+        - /url: BOTD-b29549.php
+      - link "Betty London" [ref=e1888] [cursor=pointer]:
+        - /url: Betty-London-b939.php
+      - link "Bullboxer" [ref=e1889] [cursor=pointer]:
+        - /url: Bullboxer-b817.php
+      - link "Cacatoès" [ref=e1890] [cursor=pointer]:
+        - /url: Cacatoes-b86127.php
+      - link "CallagHan" [ref=e1891] [cursor=pointer]:
+        - /url: CallagHan-b1057.php
+      - link "Calvin Klein Jeans" [ref=e1892] [cursor=pointer]:
+        - /url: Calvin-Klein-Jeans-b403.php
+      - link "Carlington" [ref=e1893] [cursor=pointer]:
+        - /url: Carlington-b472.php
+      - link "Casual Attitude" [ref=e1894] [cursor=pointer]:
+        - /url: Casual-Attitude-b985.php
+      - link "Citrouille et Compagnie" [ref=e1895] [cursor=pointer]:
+        - /url: Citrouille-et-Compagnie-b1154.php
+      - link "Converse" [ref=e1896] [cursor=pointer]:
+        - /url: Converse-b5.php
+      - link "Cool shoe" [ref=e1897] [cursor=pointer]:
+        - /url: Cool-shoe-b803.php
+      - link "Crocs" [ref=e1898] [cursor=pointer]:
+        - /url: Crocs-b508.php
+      - link "DVS" [ref=e1899] [cursor=pointer]:
+        - /url: DVS-b20.php
+      - link "Dream in Green" [ref=e1900] [cursor=pointer]:
+        - /url: Dream-in-Green-b940.php
+      - link "Easy Peasy" [ref=e1901] [cursor=pointer]:
+        - /url: Easy-Peasy-b7936.php
+      - link "El Naturalista" [ref=e1902] [cursor=pointer]:
+        - /url: El-Naturalista-b43.php
+      - link "Eva Frutos" [ref=e1903] [cursor=pointer]:
+        - /url: Eva-Frutos-b89221.php
+      - link "Exé Shoes" [ref=e1904] [cursor=pointer]:
+        - /url: Exe-Shoes-b88190.php
+      - link "Fashion brands" [ref=e1905] [cursor=pointer]:
+        - /url: Fashion-brands-b68758.php
+      - link "Feiyue" [ref=e1906] [cursor=pointer]:
+        - /url: Feiyue-b914.php
+      - link "Felmini" [ref=e1907] [cursor=pointer]:
+        - /url: Felmini-b2071.php
+      - link "Fericelli" [ref=e1908] [cursor=pointer]:
+        - /url: Fericelli-b984.php
+      - link "GBB" [ref=e1909] [cursor=pointer]:
+        - /url: GBB-b487.php
+      - link "Geox" [ref=e1910] [cursor=pointer]:
+        - /url: Geox-b40.php
+      - link "Gioseppo" [ref=e1911] [cursor=pointer]:
+        - /url: Gioseppo-b1009.php
+      - link "Globe" [ref=e1912] [cursor=pointer]:
+        - /url: Globe-b31.php
+      - link "HUGO" [ref=e1913] [cursor=pointer]:
+        - /url: hugo-boss.php
+      - link "Havaianas" [ref=e1914] [cursor=pointer]:
+        - /url: Havaianas-b333.php
+      - link "Hispanitas" [ref=e1915] [cursor=pointer]:
+        - /url: Hispanitas-b691.php
+      - link "hummel" [ref=e1916] [cursor=pointer]:
+        - /url: hummel-b957.php
+      - link "Ipanema" [ref=e1917] [cursor=pointer]:
+        - /url: Ipanema-b1514.php
+      - link "Irregular Choice" [ref=e1918] [cursor=pointer]:
+        - /url: Irregular-Choice-b69.php
+      - link "JB Martin" [ref=e1919] [cursor=pointer]:
+        - /url: JB-Martin-b108.php
+      - link "Jack & Jones" [ref=e1920] [cursor=pointer]:
+        - /url: Jack-ET-Jones-b1483.php
+      - link "Josef Seibel" [ref=e1921] [cursor=pointer]:
+        - /url: Josef-Seibel-b1925.php
+      - link "K-Way" [ref=e1922] [cursor=pointer]:
+        - /url: K-Way-b2430.php
+      - link "Kappa" [ref=e1923] [cursor=pointer]:
+        - /url: Kappa-b345.php
+      - link "Karl Lagerfeld" [ref=e1924] [cursor=pointer]:
+        - /url: Karl-Lagerfeld-b44199.php
+      - link "Lady's Secret" [ref=e1925] [cursor=pointer]:
+        - /url: Lady-s-Secret-b888.php
+      - link "Little Mary" [ref=e1926] [cursor=pointer]:
+        - /url: Little-Mary-b806.php
+      - link "MTNG" [ref=e1927] [cursor=pointer]:
+        - /url: MTNG-b1371.php
+      - link "Melvin & Hamilton" [ref=e1928] [cursor=pointer]:
+        - /url: Melvin-ET-Hamilton-b1932.php
+      - link "Moony Mood" [ref=e1929] [cursor=pointer]:
+        - /url: Moony-Mood-b551.php
+      - link "New Balance" [ref=e1930] [cursor=pointer]:
+        - /url: New-Balance-b337.php
+      - link "Pellet" [ref=e1931] [cursor=pointer]:
+        - /url: Pellet-b1526.php
+      - link "Primigi" [ref=e1932] [cursor=pointer]:
+        - /url: Primigi-b1163.php
+      - link "So Size" [ref=e1933] [cursor=pointer]:
+        - /url: So-Size-b1542.php
+      - link "Teddy Smith" [ref=e1934] [cursor=pointer]:
+        - /url: Teddy-Smith-b1880.php
+      - link "Teva" [ref=e1935] [cursor=pointer]:
+        - /url: Teva-b1153.php
+      - link "Timberland" [ref=e1936] [cursor=pointer]:
+        - /url: Timberland-b103.php
+      - link "Tommy Jeans" [ref=e1937] [cursor=pointer]:
+        - /url: Tommy-Jeans-st-11221-0.php
+      - link "UGG" [ref=e1938] [cursor=pointer]:
+        - /url: UGG-b409.php
+      - link "Ulanka" [ref=e1939] [cursor=pointer]:
+        - /url: Ulanka-b69730.php
+      - link "Vans" [ref=e1940] [cursor=pointer]:
+        - /url: Vans-b52.php
+      - link "Victoria" [ref=e1941] [cursor=pointer]:
+        - /url: Victoria-b485.php
+      - link "YOKONO" [ref=e1942] [cursor=pointer]:
+        - /url: YOKONO-b71899.php
+      - link "Yurban" [ref=e1943] [cursor=pointer]:
+        - /url: Yurban-b1893.php
+    - generic [ref=e1944]:
+      - link "Mobile" [ref=e1945] [cursor=pointer]:
+        - /url: https://www.spartoo.eu/mobile/
+      - text: "|"
+      - generic [ref=e1946]: Classic
+    - generic [ref=e1947]:
+      - link "Spartoo FR" [ref=e1948] [cursor=pointer]:
+        - /url: https://www.spartoo.com?country_id=73
+        - img "Spartoo FR" [ref=e1949]
+      - link "Spartoo UK" [ref=e1950] [cursor=pointer]:
+        - /url: https://www.spartoo.co.uk
+        - img "Spartoo UK" [ref=e1951]
+      - link "Spartoo IT" [ref=e1952] [cursor=pointer]:
+        - /url: https://www.spartoo.it
+        - img "Spartoo IT" [ref=e1953]
+      - link "Spartoo ES" [ref=e1954] [cursor=pointer]:
+        - /url: https://www.spartoo.es
+        - img "Spartoo ES" [ref=e1955]
+      - link "Spartoo DE" [ref=e1956] [cursor=pointer]:
+        - /url: https://www.spartoo.de
+        - img "Spartoo DE" [ref=e1957]
+      - link "Spartoo BE2 Spartoo BE2" [ref=e1958] [cursor=pointer]:
+        - /url: https://www.spartoo.com?country_id=21
+        - generic [ref=e1959]:
+          - img "Spartoo BE2" [ref=e1960]
+          - img "Spartoo BE2" [ref=e1961]
+      - link "Spartoo BE Spartoo BE" [ref=e1962] [cursor=pointer]:
+        - /url: https://www.spartoo.be
+        - generic [ref=e1963]:
+          - img "Spartoo BE" [ref=e1964]
+          - img "Spartoo BE" [ref=e1965]
+      - link "Spartoo LU" [ref=e1966] [cursor=pointer]:
+        - /url: https://www.spartoo.com?country_id=124
+        - img "Spartoo LU" [ref=e1967]
+      - link "Spartoo CH DE Spartoo CH DE" [ref=e1968] [cursor=pointer]:
+        - /url: https://de.spartoo.ch
+        - generic [ref=e1969]:
+          - img "Spartoo CH DE" [ref=e1970]
+          - img "Spartoo CH DE" [ref=e1971]
+      - link "Spartoo CH FR Spartoo CH FR" [ref=e1972] [cursor=pointer]:
+        - /url: https://fr.spartoo.ch
+        - generic [ref=e1973]:
+          - img "Spartoo CH FR" [ref=e1974]
+          - img "Spartoo CH FR" [ref=e1975]
+      - link "Spartoo CH IT Spartoo CH IT" [ref=e1976] [cursor=pointer]:
+        - /url: https://it.spartoo.ch
+        - generic [ref=e1977]:
+          - img "Spartoo CH IT" [ref=e1978]
+          - img "Spartoo CH IT" [ref=e1979]
+      - link "Spartoo AT" [ref=e1980] [cursor=pointer]:
+        - /url: https://www.spartoo.de
+        - img "Spartoo AT" [ref=e1981]
+      - link "Spartoo GR" [ref=e1982] [cursor=pointer]:
+        - /url: https://www.spartoo.gr
+        - img "Spartoo GR" [ref=e1983]
+      - link "Spartoo CY" [ref=e1984] [cursor=pointer]:
+        - /url: https://www.spartoo.gr
+        - img "Spartoo CY" [ref=e1985]
+      - link "Spartoo CZ" [ref=e1986] [cursor=pointer]:
+        - /url: https://www.spartoo.cz
+        - img "Spartoo CZ" [ref=e1987]
+      - link "Spartoo DK" [ref=e1988] [cursor=pointer]:
+        - /url: https://www.spartoo.dk
+        - img "Spartoo DK" [ref=e1989]
+      - link "Spartoo EE" [ref=e1990] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo EE" [ref=e1991]
+      - link "Spartoo FI" [ref=e1992] [cursor=pointer]:
+        - /url: https://www.spartoo.fi
+        - img "Spartoo FI" [ref=e1993]
+      - link "Spartoo HU" [ref=e1994] [cursor=pointer]:
+        - /url: https://www.spartoo.hu
+        - img "Spartoo HU" [ref=e1995]
+      - link "Spartoo IE" [ref=e1996] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo IE" [ref=e1997]
+      - link "Spartoo LV" [ref=e1998] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo LV" [ref=e1999]
+      - link "Spartoo LT" [ref=e2000] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo LT" [ref=e2001]
+      - link "Spartoo MT" [ref=e2002] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo MT" [ref=e2003]
+      - link "Spartoo HR" [ref=e2004] [cursor=pointer]:
+        - /url: https://www.spartoo.com.hr
+        - img "Spartoo HR" [ref=e2005]
+      - link "Spartoo NL" [ref=e2006] [cursor=pointer]:
+        - /url: https://www.spartoo.nl
+        - img "Spartoo NL" [ref=e2007]
+      - link "Spartoo PL" [ref=e2008] [cursor=pointer]:
+        - /url: https://www.spartoo.pl
+        - img "Spartoo PL" [ref=e2009]
+      - link "Spartoo PT" [ref=e2010] [cursor=pointer]:
+        - /url: https://www.spartoo.pt
+        - img "Spartoo PT" [ref=e2011]
+      - link "Spartoo RO" [ref=e2012] [cursor=pointer]:
+        - /url: https://www.spartoo.ro
+        - img "Spartoo RO" [ref=e2013]
+      - link "Spartoo SK" [ref=e2014] [cursor=pointer]:
+        - /url: https://www.spartoo.sk
+        - img "Spartoo SK" [ref=e2015]
+      - link "Spartoo SI" [ref=e2016] [cursor=pointer]:
+        - /url: https://www.spartoo.si
+        - img "Spartoo SI" [ref=e2017]
+      - link "Spartoo SE" [ref=e2018] [cursor=pointer]:
+        - /url: https://www.spartoo.se
+        - img "Spartoo SE" [ref=e2019]
+      - link "Spartoo BG" [ref=e2020] [cursor=pointer]:
+        - /url: https://www.spartoo.eu
+        - img "Spartoo BG" [ref=e2021]
+      - link "Spartoo CN" [ref=e2022] [cursor=pointer]:
+        - /url: https://www.spartoo.cn
+        - img "Spartoo CN" [ref=e2023]
+    - generic [ref=e2024]:
+      - img "visa" [ref=e2025]
+      - img "visa electron" [ref=e2026]
+      - img "mastercard" [ref=e2027]
+      - img "maestro" [ref=e2028]
+      - img "paypal" [ref=e2029]
+      - img "ups" [ref=e2030]
+      - img "bpost" [ref=e2031]
+    - link "TOOPOST" [ref=e2033] [cursor=pointer]:
+      - /url: http://www.toopost.net
+      - img "TOOPOST" [ref=e2034]
+  - text: 
