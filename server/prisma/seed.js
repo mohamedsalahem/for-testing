@@ -637,16 +637,16 @@ async function main() {
 
   // ── Trends (homepage inspirations) ──
   const trendsData = [
-    { id: 'trend-1', title: 'Summer Essentials', subtitle: 'Light and breezy', image: '/images/trends/summer.jpg' },
-    { id: 'trend-2', title: 'Street Style', subtitle: 'Urban looks', image: '/images/trends/street.jpg' },
-    { id: 'trend-3', title: 'Eco Friendly', subtitle: 'Sustainable choices', image: '/images/trends/eco.jpg' },
-    { id: 'trend-4', title: 'Premium Leather', subtitle: 'Crafted quality', image: '/images/trends/leather.jpg' },
-    { id: 'trend-5', title: 'Sport Chic', subtitle: 'Active lifestyle', image: '/images/trends/sport.jpg' },
-    { id: 'trend-6', title: 'Evening Elegance', subtitle: 'Dress to impress', image: '/images/trends/evening.jpg' },
-    { id: 'trend-7', title: 'Minimalist', subtitle: 'Clean lines', image: '/images/trends/minimal.jpg' },
-    { id: 'trend-8', title: 'Bold Colors', subtitle: 'Make a statement', image: '/images/trends/bold.jpg' },
-    { id: 'trend-9', title: 'Vintage Revival', subtitle: 'Retro vibes', image: '/images/trends/vintage.jpg' },
-    { id: 'trend-10', title: 'Beach Ready', subtitle: 'Vacation mode', image: '/images/trends/beach.jpg' },
+    { id: 'trend-1', title: 'Sunny looks', subtitle: null, image: '/images/trends/sunny-looks.jpg' },
+    { id: 'trend-2', title: 'Summer romance', subtitle: null, image: '/images/trends/summer-romance.jpg' },
+    { id: 'trend-3', title: 'Under the sea', subtitle: null, image: '/images/trends/under-the-sea.jpg' },
+    { id: 'trend-4', title: 'Sportswear', subtitle: null, image: '/images/trends/sportswear.jpg' },
+    { id: 'trend-5', title: 'Sporty spirit', subtitle: null, image: '/images/trends/sporty-spirit.jpg' },
+    { id: 'trend-6', title: 'Summer fashion', subtitle: null, image: '/images/trends/summer-fashion.jpg' },
+    { id: 'trend-7', title: 'Striped clothing', subtitle: null, image: '/images/trends/striped-clothing.jpg' },
+    { id: 'trend-8', title: 'Boho style', subtitle: null, image: '/images/trends/boho-style.jpg' },
+    { id: 'trend-9', title: 'Flower mania', subtitle: null, image: '/images/trends/flower-mania.jpg' },
+    { id: 'trend-10', title: '90s minimalist', subtitle: null, image: '/images/trends/90s-minimalist.jpg' },
   ]
 
   await prisma.trend.createMany({ data: trendsData })

@@ -36,26 +36,54 @@ function InfluencerCard({ inf }) {
   )
 }
 
-function TrendCard({ trend }) {
-    return (
-      <div>
-        <Link to={`/trends/${trend.id}`}>
-          <picture>
-            <source media="(max-width:699px)" srcSet={trend.image} />
-            <LazyImage src={trend.image} alt={trend.title} width="313" height="400" />
-          </picture>
-        </Link>
-        <div className="home_tendance_text dark" onClick={() => { navigate(`/trends/${trend.id}`) }}>
-          <div className="home_tendance_text_subtitle">{trend.title}</div>
-          <div className="home_tendance_buttons">
-            <div>
-              <Link to={`/trends/${trend.id}`}>Shop <i className="icon-flecheDroite"></i></Link>
+function TrendsCarousel({ trends }) {
+  const { carouselRef, scroll } = useCarousel()
+  const n = useNavigate()
+  return (
+    <div className="home_carousel categories">
+      <div className="home_title">Inspirations</div>
+      <div className="carousel" id="carousel_tendance" ref={carouselRef}>
+        {trends.map((trend) => (
+          <TrendCard key={trend.id} trend={trend} />
+        ))}
+        <div style={{ justifyContent: 'center' }}>
+          <div className="home_tendance_text dark" onClick={() => { n('/trends') }}>
+            <div className="home_tendance_buttons">
+              <div>
+                <Link to="/trends">See all trends <i className="icon-flecheDroite"></i></Link>
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+      <i className="icon-flecheDroite suiv" onClick={() => scroll('next')}></i>
+      <i className="icon-flecheGauche preced" onClick={() => scroll('prev')}></i>
+    </div>
+  )
+}
+
+function TrendCard({ trend }) {
+  const n = useNavigate()
+  const buttonText = {
+    'Boho style': "I've been won over",
+    '90s minimalist': 'See models',
+  }[trend.title] || 'Shop'
+  return (
+    <div>
+      <a href={`/trends/${trend.id}`} onClick={(e) => { e.preventDefault(); n(`/trends/${trend.id}`) }}>
+        <LazyImage src={trend.image} alt={trend.title} width="313" height="400" />
+      </a>
+      <div className="home_tendance_text dark" onClick={() => { n(`/trends/${trend.id}`) }}>
+        <div className="home_tendance_text_subtitle">{trend.title}</div>
+        <div className="home_tendance_buttons">
+          <div>
+            <a href={`/trends/${trend.id}`} onClick={(e) => { e.preventDefault(); n(`/trends/${trend.id}`) }}>{buttonText} <i className="icon-flecheDroite"></i></a>
+          </div>
+        </div>
       </div>
     </div>
   )
-  }
+}
 
 function BrandCard({ brand }) {
   const imgSrc = brand.image || brand.logoUrl || brand.heroImage || null
@@ -140,23 +168,7 @@ function HomePage() {
         </CarouselWrapper>
       </div>}
 
-      {trends.length > 0 && <div className="home_focus tendance_home">
-        <div className="home_title">Inspirations</div>
-        <CarouselWrapper>
-          {trends.map((trend) => (
-            <TrendCard key={trend.id} trend={trend} />
-          ))}
-          <div style={{ justifyContent: 'center' }}>
-            <div className="home_tendance_text dark" onClick={() => { navigate('/trends') }}>
-              <div className="home_tendance_buttons">
-                <div>
-                  <Link to="/trends">See all trends <i className="icon-flecheDroite"></i></Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </CarouselWrapper>
-      </div>}
+      {trends.length > 0 && <TrendsCarousel trends={trends} />}
 
       <HeroBanner banner={{
         image: '/images/home_sacs.webp',
@@ -168,7 +180,7 @@ function HomePage() {
         link: '/bags',
       }} />
 
-      <LastViewedCarousel title="Last viewed items - Shoes" />
+      <LastViewedCarousel title="Last viewed items - Shoes" categoryFilter="shoes" />
 
       {brands.length > 0 && <div className="home_op_bg_carousel_marques">
         <div className="home_title">Latest Brands</div>
@@ -209,7 +221,7 @@ function HomePage() {
         link: '/brands/moony-mood',
       }} />
 
-      <LastViewedCarousel title="Last viewed items - Clothes" />
+      <LastViewedCarousel title="Last viewed items - Clothes" categoryFilter="clothes" />
 
       <div className="home_types" style={{ maxWidth: '1200px', margin: '2em auto' }}>
         <div className="home_type">

@@ -82,7 +82,7 @@ function ProductDetailPage({ product: propProduct }) {
     try {
       const key = 'recentlyViewed'
       const raw = JSON.parse(localStorage.getItem(key) || '[]')
-      const next = [{ id: product.id, name: product.name, slug: product.slug, price: product.price, originalPrice: product.originalPrice, brandName: product.brandName, image: product.image, isNew: product.isNew, isEco: product.isEco }]
+      const next = [{ id: product.id, name: product.name, slug: product.slug, price: product.price, originalPrice: product.originalPrice, brandName: product.brandName, image: product.image, isNew: product.isNew, isEco: product.isEco, categorySlug: product.categorySlug, categoryId: product.categoryId }]
         .concat(raw.filter(p => p.id !== product.id))
         .slice(0, 10)
       localStorage.setItem(key, JSON.stringify(next))

@@ -65,7 +65,7 @@ function productToDTO(product) {
       compareAtPrice: v.compareAtPrice,
       stock: v.stock,
       sku: v.sku,
-      images: (v.ProductVariantImage || []).map(vi => ({
+      images: (v.images || []).map(vi => ({
         url: vi.url,
         alt: vi.alt,
         sortOrder: vi.sortOrder,

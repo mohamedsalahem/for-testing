@@ -32,7 +32,7 @@ const PROD_DETAIL_SELECT = {
     select: {
       id: true, color: true, size: true, price: true, compareAtPrice: true,
       stock: true, sku: true,
-      ProductVariantImage: { orderBy: { sortOrder: 'asc' }, select: { id: true, url: true, alt: true, sortOrder: true } },
+      images: { orderBy: { sortOrder: 'asc' }, select: { id: true, url: true, alt: true, sortOrder: true } },
     },
   },
 }
@@ -699,6 +699,7 @@ async function getRecentlyViewed(userId, limit = RECENTLY_VIEWED_MAX) {
           id: true, name: true, slug: true, price: true, compareAtPrice: true,
           isNew: true, isEco: true,
           Brand: { select: { name: true } },
+          Category: { select: { id: true, slug: true } },
           ProductImage: { take: 1, orderBy: { sortOrder: 'asc' }, select: { url: true } },
         },
       },
@@ -717,6 +718,8 @@ async function getRecentlyViewed(userId, limit = RECENTLY_VIEWED_MAX) {
       image: item.Product.ProductImage?.[0]?.url || null,
       isNew: item.Product.isNew || false,
       isEco: item.Product.isEco || false,
+      categoryId: item.Product.Category?.id || null,
+      categorySlug: item.Product.Category?.slug || null,
       viewedAt: item.viewedAt,
     }))
 }

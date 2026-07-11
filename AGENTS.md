@@ -247,14 +247,16 @@ Align all UI components with Spartoo HTML/CSS references — ProductCard structu
 |---------|-------|
 | Cloud name | `dal4dijej` |
 | Upload folder | `family-spirit/products` |
-| Migration folder | `spartoo-migration` |
+| Migration folder | `spartoo-migration` (deleted) |
 
-- 276 total images migrated to Cloudinary (160 newly uploaded, 112 already Cloudinary).
-- All ProductImage records have `publicId` backfilled (needed for Cloudinary cleanup on delete).
+- **All images replaced July 2026**: Old Cloudinary resources (210 in `spartoo-migration/`, 1 in `family-spirit/`) deleted and replaced with fresh uploads of Spartoo reference images.
+- **273 images uploaded** across: products (164+ alt views), trends (10), influencers (8), banners (5), home brands (8), new arrival banners (3), and direct `/images/` assets.
+- All database records (ProductImage, Trend, Influencer, Banner, HomeBrand, Brand, Category, NewArrivalBanner) updated with Cloudinary URLs.
+- `ProductImage.publicId` backfilled with Cloudinary public ID for cleanup support.
 - CSRF middleware exempts `Authorization: Bearer` requests (JWT auth = no CSRF risk).
 - `imageUrlValidationMiddleware` exempts `/api/admin/*` routes.
 - Admin upload/create/delete product → Cloudinary image is cleaned up on product delete.
-- Store frontend receives Cloudinary URLs from API; no `q_auto,f_auto` transforms applied yet.
+- `optimizeCloudinaryUrl()` in `client/src/utils/cloudinary.js` auto-applies `q_auto,f_auto` + width params for all Cloudinary URLs.
 
 ## Pixel reference
 
